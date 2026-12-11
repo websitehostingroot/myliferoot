@@ -8,13 +8,14 @@
  * phoneTel       Digits only, with country code, for the tap-to-call link.
  *                Example: "+16318805003".
  * formEndpoint   A Formspree form URL, such as "https://formspree.io/f/abcdwxyz".
- *                Leave "" and the form opens the visitor's email app instead.
+ *                Paste that URL here when you have the form id. Leave "" until
+ *                then and the homepage form opens the visitor's email app.
+ *                A URL makes the form POST FormData to Formspree instead.
  *
- * policy         The billing and cancellation wording shown on the homepage.
- *                This is the ONE place to change it (for example, to switch
- *                back to "bills on the 1st of each month"). The same text is
- *                in index.html as a fallback for visitors without scripts;
- *                keep the two in step if you change it.
+ * policy         Billing and cancellation wording shown on the homepage.
+ *                Plans renew on each client's signup date. The same sentences
+ *                are in index.html for visitors without scripts. Keep the two
+ *                in step if you change them.
  */
 export const site = {
   name: "Life Root",
