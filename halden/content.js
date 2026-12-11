@@ -1,0 +1,146 @@
+/**
+ * HALDEN & CO. — edit this file
+ * -------------------------------------------------------
+ * listings drive the grid, the filters, and the showing form.
+ * price is a number. beds 0 marks land. type must match the filter labels.
+ */
+
+export const business = {
+  name: "Halden & Co.",
+  phone: "(518) 555-0162",
+  phoneTel: "+15185550162",
+  email: "mara@halden.example",
+  street: "9 Warren Street, Suite 2",
+  city: "Hudson, NY 12534",
+  agent: "Mara Halden",
+};
+
+const img = (file) => `../assets/images/halden/${file}`;
+
+export const listings = [
+  {
+    id: "maple",
+    address: "18 Maple Avenue",
+    city: "Hudson",
+    price: 725000,
+    beds: 3,
+    baths: 2,
+    sqft: 1840,
+    type: "House",
+    image: img("02.jpg"),
+    alt: "A modern house with a wide front lawn",
+    blurb: "A quiet block off the park. New roof in the sample notes, and a kitchen that faces the yard.",
+  },
+  {
+    id: "partition",
+    address: "6 Partition Street",
+    city: "Hudson",
+    price: 615000,
+    beds: 2,
+    baths: 2,
+    sqft: 1420,
+    type: "Condo",
+    image: img("06.jpg"),
+    alt: "A bright living room with a sofa and tall windows",
+    blurb: "Second floor, one shared wall. The sample listing includes a deeded storage cage.",
+  },
+  {
+    id: "spring",
+    address: "44 Spring Street",
+    city: "Catskill",
+    price: 489000,
+    beds: 3,
+    baths: 2,
+    sqft: 1680,
+    type: "House",
+    image: img("04.jpg"),
+    alt: "A traditional house with a front porch and lawn",
+    blurb: "Walk to the creek path. The porch is the reason people stop.",
+  },
+  {
+    id: "garden",
+    address: "12 Garden Lane",
+    city: "Athens",
+    price: 389000,
+    beds: 2,
+    baths: 1,
+    sqft: 1100,
+    type: "House",
+    image: img("08.jpg"),
+    alt: "A small cottage-style house with a garden",
+    blurb: "A small house with a useful shed. Heating is in the sample disclosures.",
+  },
+  {
+    id: "river",
+    address: "210 River Road",
+    city: "Rhinebeck",
+    price: 1250000,
+    beds: 4,
+    baths: 3.5,
+    sqft: 2800,
+    type: "House",
+    image: img("05.jpg"),
+    alt: "A large modern house photographed at dusk",
+    blurb: "Set back from the road. The sample notes mention a studio over the garage.",
+  },
+  {
+    id: "mill",
+    address: "9 Mill Street",
+    city: "Kingston",
+    price: 329000,
+    beds: 1,
+    baths: 1,
+    sqft: 740,
+    type: "Condo",
+    image: img("03.jpg"),
+    alt: "A pale modern house exterior used here as a condo building",
+    blurb: "A one-bedroom near the trail. The sample fee is $280 a month.",
+  },
+  {
+    id: "allen",
+    address: "77 Allen Street",
+    city: "Hudson",
+    price: 880000,
+    beds: 5,
+    baths: 3,
+    sqft: 3100,
+    type: "Multi-family",
+    image: img("07.jpg"),
+    alt: "A two-story house with a driveway",
+    blurb: "Two units, both occupied in this sample. Numbers are invented.",
+  },
+  {
+    id: "orchard",
+    address: "3 Orchard Hill",
+    city: "Tivoli",
+    price: 210000,
+    beds: 0,
+    baths: 0,
+    sqft: 0,
+    type: "Land",
+    image: img("09.jpg"),
+    alt: "An open green field under a pale sky",
+    blurb: "Four acres in the sample deed. Perc test not included — say so when you customize.",
+  },
+  {
+    id: "church",
+    address: "15 Church Street",
+    city: "Saugerties",
+    price: 549000,
+    beds: 3,
+    baths: 2,
+    sqft: 1760,
+    type: "Townhouse",
+    image: img("01.jpg"),
+    alt: "A white house with a blue sky and a green lawn",
+    blurb: "End unit, a small yard, and a garage the sample floor plan calls a studio.",
+  },
+];
+
+export const showingTimes = ["9:00 am", "10:30 am", "12:00 pm", "1:30 pm", "3:30 pm", "5:00 pm"];
+
+export const starterReviews = [
+  { name: "Ellen K.", rating: 5, text: "Mara told us to wait on the brick house. She was right.", when: "November 2026" },
+  { name: "Noah F.", rating: 5, text: "We saw three places on a Saturday and never felt rushed.", when: "October 2026" },
+  { name: "Sasha V.", rating: 4, text: "Plain answers about the taxes and the roof. That is what we needed.", when: "July 2026" },
+];

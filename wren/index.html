@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta property="og:title" content="Little Wren Vintage · Hudson"><meta property="og:description" content="Fictional vintage shop with a catalog, cart, delivery checkout, and an order-tracking demo."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0E5560">
+  <title>Little Wren Vintage · Hudson</title>
+  <meta name="description" content="Fictional vintage shop with a catalog, cart, delivery checkout, and an order-tracking demo.">
+  <script>
+    document.documentElement.classList.add("js");
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.documentElement.classList.add("is-embed");
+    }
+  </script>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/switcher.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-site="wren">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p class="noscript">Turn on JavaScript to filter the shop, check out, and track a demo order.</p></noscript>
+
+  <header class="site-header">
+    <a class="logo" href="#shop">Little Wren</a>
+    <nav class="desk-nav" aria-label="On this page">
+      <a href="#shop">Shop</a>
+      <a href="#about">The owners</a>
+      <a href="#hours">Hours</a>
+      <a href="#track">Track</a>
+    </nav>
+    <div class="header-actions">
+      <details class="section-menu">
+        <summary>Sections</summary>
+        <nav aria-label="On this page">
+          <a href="#shop">Shop</a>
+          <a href="#about">The owners</a>
+          <a href="#hours">Hours</a>
+          <a href="#track">Track</a>
+          <a href="#reviews">Reviews</a>
+        </nav>
+      </details>
+      <a class="btn" href="#cart">Cart <span id="cart-count">0</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <div class="hero-frame">
+          <img src="../assets/images/wren/shop.jpg" alt="A small shop interior with clothing on racks" fetchpriority="high">
+        </div>
+        <div class="hero-card">
+          <span class="badge">Est. 1998 · Hudson</span>
+          <h1>Old things, still useful.</h1>
+          <p class="lede">June Calder and Ellis Wren keep a one-room shop and a short delivery route. Filter the shelves, check out, and follow a demo order. Every object here is invented.</p>
+          <div class="hours-strip" id="hours-strip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHOP ============ -->
+    <section class="section" id="shop">
+      <div class="wrap">
+        <div id="shop-block">
+          <div class="section-head">
+            <p class="kicker">The floor</p>
+            <h2>What is in the shop</h2>
+          </div>
+          <div id="filters"></div>
+          <div class="products" id="grid"></div>
+        </div>
+        <div id="panel" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ OWNERS ============ -->
+    <section class="section" id="about" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The owners</p>
+          <h2>June buys. Ellis delivers.</h2>
+        </div>
+        <div class="owners">
+          <figure>
+            <img src="../assets/images/wren/june.jpg" alt="Portrait of a woman, used as the fictional co-owner June" width="900" height="1100">
+            <figcaption><strong>June Calder</strong><br>Knows the furniture and the clothing. She will talk you out of a piece that will not fit.</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/images/wren/ellis.jpg" alt="Portrait of a man, used as the fictional co-owner Ellis" width="900" height="1100">
+            <figcaption><strong>Ellis Wren</strong><br>Runs the local route in a van that smells faintly of cedar shavings.</figcaption>
+          </figure>
+          <div>
+            <p>They opened the shop in 1998 with a table, a lamp, and a lease on Warren Street. The story is fictional. Replace the portraits with the real owners, and only if you have permission to use the photographs.</p>
+            <p>Delivery in this demo covers a short list of ZIP codes. Pickup is at the shop, Wednesday through Sunday.</p>
+            <p><a data-bind="phone" href="tel:+15185550133">(518) 555-0133</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOURS ============ -->
+    <section class="section" id="hours" data-reveal>
+      <div class="wrap visit-grid">
+        <div>
+          <p class="kicker">Hours and the route</p>
+          <h2>Come by, or we will come by.</h2>
+          <p data-bind="street">14 Warren Street</p>
+          <p data-bind="city">Hudson, NY 12534</p>
+          <ul class="hours" id="hours-list"></ul>
+          <p class="fine" id="zone-note"></p>
+        </div>
+        <figure class="map">
+          <svg viewBox="0 0 640 380" role="img" aria-label="Illustrated map placeholder for 14 Warren Street, Hudson. Not a live map.">
+            <rect width="640" height="380" fill="#F3E4B0"/>
+            <path d="M0 220 H640" stroke="#E8D28F" stroke-width="34"/>
+            <path d="M180 0 V380" stroke="#EDDCA6" stroke-width="18"/>
+            <path d="M0 100 H640" stroke="#F0E2B6" stroke-width="10"/>
+            <circle cx="198" cy="206" r="8" fill="#D2553A"/>
+            <circle cx="198" cy="206" r="16" fill="none" stroke="#D2553A" stroke-width="2"/>
+          </svg>
+          <figcaption>
+            <strong>Little Wren</strong>
+            <span data-bind="street">14 Warren Street</span>
+            <span data-bind="city">Hudson, NY 12534</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ TRACK ============ -->
+    <section class="section" id="track">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Order status</p>
+          <h2>Follow a demo order.</h2>
+          <p class="lede">Try a sample number, or the one from a checkout you just placed. The “next update” button moves the story along. It is not a carrier feed.</p>
+        </div>
+        <form id="track-form" class="form-grid" style="max-width: 520px">
+          <label class="field">
+            <span>Order number</span>
+            <input name="order" placeholder="WR-1842" aria-describedby="track-hint">
+          </label>
+          <button class="btn" type="submit">Look up</button>
+          <p class="fine" id="track-hint">Sample orders:</p>
+        </form>
+        <div class="samples" id="track-samples"></div>
+        <div id="track-result"></div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section" id="reviews">
+      <div class="wrap" id="review-root"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Little Wren Vintage</strong>
+        <p class="fine">A fictional shop. Orders, reviews, and the owners are invented.</p>
+      </div>
+      <div>
+        <a data-bind="email" href="mailto:hello@littlewren.example">hello@littlewren.example</a>
+      </div>
+      <div><a href="../">All Life Root templates</a></div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="../src/switcher.js"></script>
+</body>
+</html>

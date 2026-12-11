@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta property="og:title" content="The Copper Finch · Bistro in Hudson"><meta property="og:description" content="Fictional Hudson bistro template with a sample menu, table reservations, and pickup ordering."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2A0E16">
+  <title>The Copper Finch · Bistro in Hudson</title>
+  <meta name="description" content="Fictional Hudson bistro template with a sample menu, table reservations, and pickup ordering.">
+  <script>
+    document.documentElement.classList.add("js");
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.documentElement.classList.add("is-embed");
+    }
+  </script>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/switcher.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-site="finch">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p class="noscript">Turn on JavaScript to book a table, order pickup, and post a review. The rest of the page is still readable.</p></noscript>
+
+  <header class="site-header">
+    <a class="logo" href="#top" data-bind="name">The Copper Finch</a>
+    <nav class="desk-nav" aria-label="On this page">
+      <a href="#menu">Menu</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <div class="header-actions">
+      <details class="section-menu">
+        <summary>Sections</summary>
+        <nav aria-label="On this page">
+          <a href="#menu">Menu</a>
+          <a href="#reserve">Reserve</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#visit">Visit</a>
+        </nav>
+      </details>
+      <button class="btn" type="button" data-open-cart>Pickup <span data-cart-count hidden>0</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <img src="../assets/images/finch/hero.jpg" alt="Dining room with set tables and warm lights" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="kicker">Bistro · Hudson, New York</p>
+        <h1>The Copper Finch</h1>
+        <p class="lede">A wood-fired neighborhood room. This is a sample site: the menu, the bookings, and the pickup tickets all work in the browser.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#reserve">Reserve a table</a>
+          <a class="btn secondary" href="#menu">Order for pickup</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTRO ============ -->
+    <section class="section" style="padding-top: 0">
+      <div class="wrap intro">
+        <div class="chef">
+          <img src="../assets/images/finch/chef.jpg" alt="A chef in a white coat, standing in a kitchen" width="900" height="1100">
+          <div>
+            <p class="kicker">The room</p>
+            <h2>Supper, most nights. Brunch on Sunday.</h2>
+            <p>Anton Keller cooks a short card that moves with the market. The sample menu below is what a regular might see in late autumn: rye, hearth chicken, a chocolate pot.</p>
+            <p class="fine">Replace the portrait, the dishes, and the hours in <code>content.js</code>.</p>
+          </div>
+        </div>
+        <div>
+          <p class="kicker">Hours</p>
+          <ul class="hours" id="hours-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="section" id="menu" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Menu</p>
+          <h2>A sample card</h2>
+          <p class="lede">Add a dish to a pickup ticket. Pay at the counter in this demo — nothing is charged.</p>
+        </div>
+        <div class="choices diet" id="diet">
+          <label class="choice"><input type="radio" name="diet" value="all" checked><span>Full menu</span></label>
+          <label class="choice"><input type="radio" name="diet" value="vegetarian"><span>Vegetarian</span></label>
+        </div>
+        <nav class="cat-bar" id="cat-nav" aria-label="Menu categories"></nav>
+        <div id="menu-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ RESERVE ============ -->
+    <section class="section" id="reserve">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Reservations</p>
+          <h2>Hold a table</h2>
+          <p class="lede">Pick a day, a seating, and a party size. Monday is dark. Parties larger than 8 should call.</p>
+        </div>
+        <div class="panel">
+          <form id="reserve-form" novalidate>
+            <fieldset>
+              <legend>Day</legend>
+              <div id="reserve-days" class="choices days" data-group="date" tabindex="-1"></div>
+              <small class="lrx-error" data-error-for="date"></small>
+            </fieldset>
+            <fieldset>
+              <legend>Time</legend>
+              <div id="reserve-times" class="choices" data-group="time" tabindex="-1"></div>
+              <small class="lrx-error" data-error-for="time"></small>
+            </fieldset>
+            <div class="form-grid two" style="margin-top: 0.8rem">
+              <label class="field">
+                <span>Party size</span>
+                <select name="party" aria-describedby="err-party">
+                  <option value="1">1 guest</option>
+                  <option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option>
+                  <option value="4">4 guests</option>
+                  <option value="5">5 guests</option>
+                  <option value="6">6 guests</option>
+                  <option value="7">7 guests</option>
+                  <option value="8">8 guests</option>
+                </select>
+                <small class="lrx-error" id="err-party" data-error-for="party"></small>
+              </label>
+              <label class="field">
+                <span>Name</span>
+                <input name="name" required autocomplete="name" aria-describedby="err-rname">
+                <small class="lrx-error" id="err-rname" data-error-for="name"></small>
+              </label>
+              <label class="field">
+                <span>Phone</span>
+                <input name="phone" required autocomplete="tel" inputmode="tel" aria-describedby="err-rphone">
+                <small class="lrx-error" id="err-rphone" data-error-for="phone"></small>
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input name="email" required autocomplete="email" inputmode="email" aria-describedby="err-remail">
+                <small class="lrx-error" id="err-remail" data-error-for="email"></small>
+              </label>
+              <label class="field full">
+                <span>Special requests</span>
+                <textarea name="notes" rows="3" placeholder="Anniversary, high chair, an allergy we should know about"></textarea>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button class="btn" type="submit">Request the table</button>
+              <p class="fine">Demo only. The request stays in this browser.</p>
+            </div>
+          </form>
+          <div id="reserve-success" class="success" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section" id="gallery" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Gallery</p>
+          <h2>The room and the plate</h2>
+        </div>
+        <div class="gallery" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section" id="reviews" data-reveal>
+      <div class="wrap" id="review-root"></div>
+    </section>
+
+    <!-- ============ VISIT ============ -->
+    <section class="section" id="visit" data-reveal>
+      <div class="wrap visit-grid">
+        <div>
+          <p class="kicker">Visit</p>
+          <h2>On Partition Street</h2>
+          <p data-bind="street">18 Partition Street</p>
+          <p data-bind="city">Hudson, NY 12534</p>
+          <p><a data-bind="phone" href="tel:+15185550148">(518) 555-0148</a></p>
+          <p><a data-bind="email" href="mailto:hello@copperfinch.example">hello@copperfinch.example</a></p>
+          <ul class="hours" id="hours-visit"></ul>
+        </div>
+        <figure class="map">
+          <svg viewBox="0 0 640 380" role="img" aria-label="Illustrated map placeholder for 18 Partition Street, Hudson. Not a live map.">
+            <rect width="640" height="380" fill="#F1E2DD"/>
+            <path d="M0 200 H640" stroke="#E8D0C6" stroke-width="36"/>
+            <path d="M230 0 V380" stroke="#EBD7CF" stroke-width="22"/>
+            <path d="M0 80 H640" stroke="#EEDDD6" stroke-width="12"/>
+            <path d="M420 0 V380" stroke="#EEDDD6" stroke-width="8"/>
+            <circle cx="248" cy="188" r="9" fill="#7B1E34"/>
+            <circle cx="248" cy="188" r="18" fill="none" stroke="#7B1E34" stroke-width="2"/>
+          </svg>
+          <figcaption>
+            <strong>The Copper Finch</strong>
+            <span data-bind="street">18 Partition Street</span>
+            <span data-bind="city">Hudson, NY 12534</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dark">
+    <div class="wrap footer-grid">
+      <div>
+        <strong data-bind="name">The Copper Finch</strong>
+        <p class="fine">A fictional bistro in a Life Root template. Not a real restaurant.</p>
+      </div>
+      <div>
+        <a data-bind="phone" href="tel:+15185550148">(518) 555-0148</a>
+        <p class="fine"><a data-bind="email" href="mailto:hello@copperfinch.example">hello@copperfinch.example</a></p>
+      </div>
+      <div>
+        <a href="../">All Life Root templates</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="drawer" id="order-dialog" aria-labelledby="order-title">
+    <form id="order-form" novalidate>
+      <div class="drawer-head">
+        <h2 id="order-title">Pickup order</h2>
+        <button class="icon-btn" type="button" data-close-order aria-label="Close">×</button>
+      </div>
+      <div id="order-lines"></div>
+      <p id="order-total"></p>
+      <div id="order-rest">
+        <fieldset>
+          <legend>Pickup day</legend>
+          <div id="pickup-days" class="choices days" data-group="date" tabindex="-1"></div>
+          <small class="lrx-error" data-error-for="date"></small>
+        </fieldset>
+        <fieldset>
+          <legend>Pickup time</legend>
+          <div id="pickup-times" class="choices" data-group="time" tabindex="-1"></div>
+          <small class="lrx-error" data-error-for="time"></small>
+        </fieldset>
+        <div class="form-grid" style="margin-top: 0.8rem">
+          <label class="field">
+            <span>Name</span>
+            <input name="name" required autocomplete="name" aria-describedby="err-oname">
+            <small class="lrx-error" id="err-oname" data-error-for="name"></small>
+          </label>
+          <label class="field">
+            <span>Phone</span>
+            <input name="phone" required autocomplete="tel" inputmode="tel" aria-describedby="err-ophone">
+            <small class="lrx-error" id="err-ophone" data-error-for="phone"></small>
+          </label>
+          <label class="field">
+            <span>Note for the kitchen</span>
+            <textarea name="notes" rows="2" placeholder="No onion, extra sauce, call when it's ready"></textarea>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="btn" type="submit">Place pickup order</button>
+        </div>
+        <p class="fine">Pay at the counter. This demo does not take a card.</p>
+      </div>
+    </form>
+    <div id="order-success" class="success" hidden></div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="../src/switcher.js"></script>
+</body>
+</html>
