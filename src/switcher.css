@@ -1,0 +1,100 @@
+html:not(.is-embed) { --chrome: 52px; }
+html:not(.is-embed) body { padding-top: var(--chrome); }
+
+.lr-switch {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0 max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left));
+  background: #1F3A2E;
+  color: #F6F1E7;
+  font-family: var(--sans, "Avenir Next", "Segoe UI", sans-serif);
+  font-size: 0.84rem;
+}
+.lr-switch a,
+.lr-switch button {
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  min-height: 36px;
+  padding: 0.3rem 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  font: inherit;
+}
+.lr-switch a[aria-current="page"],
+.lr-switch a[aria-pressed="true"] {
+  background: #F6F1E7;
+  color: #1F3A2E;
+}
+.lr-switch a:hover,
+.lr-switch button:hover { background: rgba(246, 241, 231, 0.14); }
+.lr-switch a[aria-current="page"]:hover,
+.lr-switch a[aria-pressed="true"]:hover { background: #fff; color: #1F3A2E; }
+.lr-switch a:focus-visible,
+.lr-switch button:focus-visible {
+  outline: 2px solid #F6F1E7;
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.lr-brand { font-weight: 600; letter-spacing: 0.01em; flex: none; }
+.lr-full {
+  display: none;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow-x: auto;
+}
+.lr-full a { white-space: nowrap; }
+.lr-more { position: relative; }
+.lr-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 230px;
+  padding: 0.35rem;
+  background: #1F3A2E;
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+.lr-pop[hidden] { display: none; }
+.lr-pop a {
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  min-height: 44px;
+}
+.lr-pop small { color: #cfd8c4; font-size: 0.75rem; }
+.lr-pop a[aria-current="page"] small { color: #4A4A42; }
+.lr-devices {
+  margin-left: auto;
+  display: flex;
+  flex: none;
+  background: #2B4A3B;
+  border-radius: 999px;
+  padding: 3px;
+}
+.lr-devices a { padding-inline: 0.65rem; }
+.lr-devices svg { width: 16px; height: 16px; }
+.lr-devices span { display: none; }
+
+@media (min-width: 980px) {
+  .lr-full { display: flex; }
+  .lr-more { display: none; }
+  .lr-devices span { display: inline; }
+}

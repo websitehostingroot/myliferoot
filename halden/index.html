@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta property="og:title" content="Halden &amp; Co. · Homes"><meta property="og:description" content="Fictional Hudson Valley brokerage with sample listings, filters, saved homes, and a mortgage estimate."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0F2D52">
+  <title>Halden &amp; Co. · Homes</title>
+  <meta name="description" content="Fictional Hudson Valley brokerage with sample listings, filters, saved homes, and a mortgage estimate.">
+  <script>
+    document.documentElement.classList.add("js");
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.documentElement.classList.add("is-embed");
+    }
+  </script>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/switcher.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-site="halden">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p class="noscript">Turn on JavaScript to filter listings, save homes, and use the mortgage estimate.</p></noscript>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Halden &amp; Co.</a>
+    <nav class="desk-nav" aria-label="On this page">
+      <a href="#homes">Homes</a>
+      <a href="#mortgage">Estimate</a>
+      <a href="#agent">Mara</a>
+      <a href="#showing">Showing</a>
+    </nav>
+    <div class="header-actions">
+      <details class="section-menu">
+        <summary>Sections</summary>
+        <nav aria-label="On this page">
+          <a href="#homes">Homes</a>
+          <a href="#mortgage">Estimate</a>
+          <a href="#towns">Towns</a>
+          <a href="#agent">Mara</a>
+          <a href="#showing">Showing</a>
+          <a href="#reviews">Reviews</a>
+        </nav>
+      </details>
+      <a class="btn" href="#showing">Schedule</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ INTRO ============ -->
+    <section class="mast" id="top">
+      <div class="wrap">
+        <p class="kicker">Brokerage · Hudson and the river towns</p>
+        <h1>Homes, shown plainly.</h1>
+        <hr class="rule">
+        <p class="lede">Sample listings for a template. Filters, saved homes, a monthly estimate, and a showing request all work in the browser. None of these houses are for sale.</p>
+      </div>
+    </section>
+
+    <!-- ============ FILTERS + GRID ============ -->
+    <section id="homes">
+      <div class="filters">
+        <div class="wrap filter-row">
+          <label class="field">
+            <span>Type</span>
+            <select id="f-type" aria-label="Home type"></select>
+          </label>
+          <label class="field">
+            <span>Beds</span>
+            <select id="f-beds">
+              <option value="0">Any beds</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Price</span>
+            <select id="f-price">
+              <option value="any">Any price</option>
+              <option value="400">Under $400k</option>
+              <option value="700">Under $700k</option>
+              <option value="1000">Under $1 million</option>
+              <option value="1000p">$1 million and up</option>
+            </select>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="f-saved">
+            <span id="saved-label">Saved only</span>
+          </label>
+        </div>
+        <div class="wrap count-row">
+          <p class="count" id="result-count" aria-live="polite"></p>
+          <button class="text-btn" type="button" id="reset-filters">Reset filters</button>
+        </div>
+      </div>
+      <div class="wrap" style="padding: 1.2rem 0 3rem">
+        <div class="listings" id="listings"></div>
+        <div class="empty" id="empty" hidden>
+          <p>No sample homes match. Reset the filters to see the full sample.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MORTGAGE + AGENT ============ -->
+    <section class="section" id="mortgage" data-reveal>
+      <div class="wrap split">
+        <article class="calc">
+          <p class="kicker">Mortgage estimate</p>
+          <h2>A monthly number, before taxes.</h2>
+          <form id="mortgage-form" class="form-grid">
+            <label class="field">
+              <span>Home price</span>
+              <input id="m-price" name="price" type="number" min="10000" step="1000" value="549000" inputmode="numeric">
+            </label>
+            <label class="field">
+              <span>Down payment <span id="down-readout">20%</span></span>
+              <input id="m-down" name="down" type="range" min="0" max="50" value="20">
+            </label>
+            <label class="field">
+              <span>Interest rate</span>
+              <input id="m-rate" name="rate" type="number" min="0" max="20" step="0.1" value="6.5" inputmode="decimal">
+            </label>
+            <label class="field">
+              <span>Term</span>
+              <select id="m-years" name="years">
+                <option value="15">15 years</option>
+                <option value="20">20 years</option>
+                <option value="30" selected>30 years</option>
+              </select>
+            </label>
+          </form>
+          <p class="payment" id="m-payment" aria-live="polite">$0</p>
+          <p class="fine" id="m-detail">Principal and interest only. Taxes and insurance are not included.</p>
+        </article>
+        <article class="agent" id="agent">
+          <img src="../assets/images/halden/agent.jpg" alt="Portrait of a woman in a dark blazer, used as the fictional broker" width="1000" height="1200">
+          <p class="kicker">The broker</p>
+          <h2>Mara Halden</h2>
+          <p>Mara works Hudson and the towns up and down the river. She would rather talk you out of a house than rush a contract. Fifteen years in the sample bio, and a license number you should replace before this page represents a real broker.</p>
+          <p><a href="tel:+15185550162">(518) 555-0162</a> · <a href="mailto:mara@halden.example">mara@halden.example</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TOWNS ============ -->
+    <section class="section" id="towns" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Towns</p>
+          <h2>Where the sample homes sit</h2>
+        </div>
+        <div class="neighborhoods" id="town-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ SHOWING ============ -->
+    <section class="section" id="showing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Showings</p>
+          <h2>Ask for a time.</h2>
+          <p class="lede">Pick a sample home, a weekday or Saturday, and a time. Sunday is left open on purpose.</p>
+        </div>
+        <form id="showing-form" class="calc" novalidate>
+          <label class="field">
+            <span>Home</span>
+            <select name="listing" id="showing-listing" aria-describedby="err-home"></select>
+            <small class="lrx-error" id="err-home" data-error-for="listing"></small>
+          </label>
+          <fieldset>
+            <legend>Day</legend>
+            <div id="showing-days" class="choices days" data-group="date" tabindex="-1"></div>
+            <small class="lrx-error" data-error-for="date"></small>
+          </fieldset>
+          <fieldset>
+            <legend>Time</legend>
+            <div id="showing-times" class="choices" data-group="time" tabindex="-1"></div>
+            <small class="lrx-error" data-error-for="time"></small>
+          </fieldset>
+          <div class="form-grid two">
+            <label class="field">
+              <span>Name</span>
+              <input name="name" required autocomplete="name" aria-describedby="err-hname">
+              <small class="lrx-error" id="err-hname" data-error-for="name"></small>
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input name="phone" required autocomplete="tel" inputmode="tel" aria-describedby="err-hphone">
+              <small class="lrx-error" id="err-hphone" data-error-for="phone"></small>
+            </label>
+            <label class="field full">
+              <span>Email</span>
+              <input name="email" required autocomplete="email" inputmode="email" aria-describedby="err-hemail">
+              <small class="lrx-error" id="err-hemail" data-error-for="email"></small>
+            </label>
+            <label class="field full">
+              <span>Note</span>
+              <textarea name="notes" rows="3" placeholder="We can only come after 3, or we need a ramp"></textarea>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="submit">Request the showing</button>
+            <p class="fine">Demo only. Mara does not receive this.</p>
+          </div>
+        </form>
+        <div id="showing-success" class="success" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section" id="reviews">
+      <div class="wrap" id="review-root"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Halden &amp; Co.</strong>
+        <p class="fine">A fictional brokerage. Listings, reviews, and the broker are invented.</p>
+      </div>
+      <div>
+        <span data-bind="street">9 Warren Street, Suite 2</span><br>
+        <span data-bind="city">Hudson, NY 12534</span>
+      </div>
+      <div><a href="../">All Life Root templates</a></div>
+    </div>
+  </footer>
+
+  <dialog id="listing-dialog" aria-labelledby="listing-title">
+    <div class="dialog-body">
+      <div class="dialog-head">
+        <h2 id="listing-title">Home</h2>
+        <button class="icon-btn" type="button" data-close-listing aria-label="Close">×</button>
+      </div>
+      <div class="detail" id="listing-detail"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="../src/switcher.js"></script>
+</body>
+</html>

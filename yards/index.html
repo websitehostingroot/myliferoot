@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta property="og:title" content="Fieldwork Yards · Garden and grounds"><meta property="og:description" content="Fictional Hudson Valley landscaper with a visit estimate, scheduling, and before-and-after photos."><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2F6B16">
+  <title>Fieldwork Yards · Garden and grounds</title>
+  <meta name="description" content="Fictional Hudson Valley landscaper with a visit estimate, scheduling, and before-and-after photos.">
+  <script>
+    document.documentElement.classList.add("js");
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.documentElement.classList.add("is-embed");
+    }
+  </script>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,650;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/switcher.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-site="yards">
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="announce" class="visually-hidden" aria-live="polite"></div>
+  <noscript><p class="noscript">Turn on JavaScript for the visit estimate, scheduling, and the before-and-after slider.</p></noscript>
+
+  <header class="site-header">
+    <a class="logo" href="#top">Fieldwork</a>
+    <nav class="desk-nav" aria-label="On this page">
+      <a href="#services">Services</a>
+      <a href="#estimate">Estimate</a>
+      <a href="#work">Work</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="header-actions">
+      <details class="section-menu">
+        <summary>Sections</summary>
+        <nav aria-label="On this page">
+          <a href="#services">Services</a>
+          <a href="#estimate">Estimate</a>
+          <a href="#work">Work</a>
+          <a href="#area">Service area</a>
+          <a href="#reviews">Reviews</a>
+        </nav>
+      </details>
+      <a class="btn" href="tel:+18455550196">Call</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section id="top">
+      <div class="wrap hero-split">
+        <div class="hero-copy">
+          <p class="kicker">Garden &amp; grounds · Hudson Valley</p>
+          <h1>Care for the ground you actually live on.</h1>
+          <p class="lede">Lawn, beds, and seasonal cleanup for the river towns. Estimate a visit, then put a crew window on the calendar. Andre Pell runs the sample company.</p>
+          <p><a class="call-link" data-bind="phone" href="tel:+18455550196">(845) 555-0196</a></p>
+          <div class="hero-actions" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+            <a class="btn" href="#estimate">Estimate a visit</a>
+            <a class="btn secondary" href="#area">Check your ZIP</a>
+          </div>
+        </div>
+        <figure class="hero-frame">
+          <img src="../assets/images/yards/house.jpg" alt="A modern house with a lawn, a large tree, and planted beds" fetchpriority="high">
+          <figcaption>A sample yard. Swap in a client's own.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Services</p>
+          <h2>What the crew actually does</h2>
+        </div>
+        <div class="services" id="service-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ ESTIMATE + SCHEDULE ============ -->
+    <section class="section estimate-band" id="estimate">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Instant estimate</p>
+          <h2>Price the visit, then ask for the day.</h2>
+          <p class="lede">The number updates as you choose. Sending the form saves a demo request. No crew is dispatched.</p>
+        </div>
+        <form id="schedule-form" class="estimate" novalidate>
+          <div>
+            <fieldset>
+              <legend>Service</legend>
+              <div id="choice-service" class="choices" data-group="service" tabindex="-1"></div>
+              <small class="lrx-error" data-error-for="service"></small>
+            </fieldset>
+            <fieldset>
+              <legend>Property</legend>
+              <div id="choice-size" class="choices" data-group="size" tabindex="-1"></div>
+              <small class="lrx-error" data-error-for="size"></small>
+            </fieldset>
+            <fieldset>
+              <legend>How often</legend>
+              <div id="choice-cadence" class="choices" data-group="cadence" tabindex="-1"></div>
+              <small class="lrx-error" data-error-for="cadence"></small>
+            </fieldset>
+            <fieldset>
+              <legend>Add-ons</legend>
+              <div id="choice-addons" class="choices"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Day</legend>
+              <div id="visit-days" class="choices days" data-group="date" tabindex="-1"></div>
+              <small class="lrx-error" data-error-for="date"></small>
+            </fieldset>
+            <fieldset>
+              <legend>Arrival window</legend>
+              <div id="visit-windows" class="choices" data-group="window" tabindex="-1"></div>
+              <small class="lrx-error" data-error-for="window"></small>
+            </fieldset>
+            <div class="form-grid two" style="margin-top:.8rem">
+              <label class="field">
+                <span>Name</span>
+                <input name="name" required autocomplete="name" aria-describedby="err-yname">
+                <small class="lrx-error" id="err-yname" data-error-for="name"></small>
+              </label>
+              <label class="field">
+                <span>Phone</span>
+                <input name="phone" required autocomplete="tel" inputmode="tel" aria-describedby="err-yphone">
+                <small class="lrx-error" id="err-yphone" data-error-for="phone"></small>
+              </label>
+              <label class="field full">
+                <span>Property address</span>
+                <input name="address" required autocomplete="street-address" aria-describedby="err-yaddr">
+                <small class="lrx-error" id="err-yaddr" data-error-for="address"></small>
+              </label>
+              <label class="field full">
+                <span>Notes</span>
+                <textarea name="notes" rows="3" placeholder="Gate code, a dog in the yard, where to leave the clippings"></textarea>
+              </label>
+            </div>
+          </div>
+          <aside class="quote-card">
+            <p class="kicker">Estimated visit</p>
+            <p class="quote-price" id="quote-amount" aria-live="polite">$72</p>
+            <p class="fine" id="quote-note">Town lot · lawn care · one visit</p>
+            <button class="btn" type="submit">Request this visit</button>
+            <p class="fine">A sample price. The crew would confirm it on site.</p>
+          </aside>
+        </form>
+        <div id="schedule-success" class="success" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="section" id="work" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Before and after</p>
+          <h2>Drag the slider.</h2>
+          <p class="lede">These are stand-in photographs, labeled honestly. A real client page uses their own pair.</p>
+        </div>
+        <div class="compares" id="compares"></div>
+      </div>
+    </section>
+
+    <!-- ============ PACKAGES ============ -->
+    <section class="section" id="packages" style="padding-top:0" data-reveal>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Packages</p>
+          <h2>Starting points</h2>
+        </div>
+        <div class="packages" id="package-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ AREA ============ -->
+    <section class="section" id="area" data-reveal>
+      <div class="wrap area-grid">
+        <div>
+          <p class="kicker">Service area</p>
+          <h2>The river towns, mostly.</h2>
+          <p class="lede">The crew is based in Catskill. The chips are the sample route. Try a ZIP — 12534 is on it, 10001 is not.</p>
+          <ul class="chips" id="town-chips"></ul>
+          <form id="area-form" class="form-grid" style="max-width: 420px">
+            <label class="field">
+              <span>ZIP code</span>
+              <input name="zip" inputmode="numeric" maxlength="5" pattern="[0-9]*" placeholder="12534" aria-describedby="area-result">
+            </label>
+            <button class="btn" type="submit">Check ZIP</button>
+            <p class="notice" id="area-result" aria-live="polite" hidden></p>
+          </form>
+        </div>
+        <div class="owner">
+          <img src="../assets/images/yards/owner.jpg" alt="Portrait of a smiling man used as the fictional founder" width="900" height="1100">
+          <div>
+            <p class="kicker">The crew</p>
+            <h2>Andre Pell</h2>
+            <p>Andre started Fieldwork after a decade on other people's crews. He still walks every new yard before quoting the season. This bio is fictional, ready to swap for the real owner.</p>
+            <p><a class="call-link" data-bind="phone" href="tel:+18455550196">(845) 555-0196</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section" id="reviews">
+      <div class="wrap" id="review-root"></div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <a class="phone-banner" href="tel:+18455550196">
+          <span>Call the crew</span>
+          <strong data-bind="phone">(845) 555-0196</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <strong>Fieldwork Yards</strong>
+        <p class="fine">A fictional crew in a Life Root template.</p>
+      </div>
+      <div>
+        <span data-bind="street">42 Spring Street</span><br>
+        <span data-bind="city">Catskill, NY 12414</span>
+        <p class="fine"><a data-bind="email" href="mailto:hello@fieldworkyards.example">hello@fieldworkyards.example</a></p>
+      </div>
+      <div><a href="../">All Life Root templates</a></div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+  <script type="module" src="../src/switcher.js"></script>
+</body>
+</html>
