@@ -7,10 +7,8 @@
  * phone          Shown in the footer, as visitors should read it.
  * phoneTel       Digits only, with country code, for the tap-to-call link.
  *                Example: "+16318805003".
- * formEndpoint   A Formspree form URL, such as "https://formspree.io/f/abcdwxyz".
- *                Paste that URL here when you have the form id. Leave "" until
- *                then and the homepage form opens the visitor's email app.
- *                A URL makes the form POST FormData to Formspree instead.
+ * formEndpoint   The Formspree URL the homepage draft form POSTs to.
+ *                Set it to "" and the form opens the visitor's email app instead.
  *
  * policy         Billing and cancellation wording shown on the homepage.
  *                Plans renew on each client's signup date. The same sentences
@@ -24,7 +22,7 @@ export const site = {
   email: "websitehostingroot@gmail.com",
   phone: "(631) 880-5003",
   phoneTel: "+16318805003",
-  formEndpoint: "",
+  formEndpoint: "https://formspree.io/f/xnpvpbre",
   policy: {
     plansIntro: "Plans renew monthly on your signup date.",
     billingTitle: "Monthly renewal",
