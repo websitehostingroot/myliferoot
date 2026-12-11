@@ -202,7 +202,9 @@ body { background: var(--bg); }
   padding: 1rem;
 }
 #draft-form { display: grid; gap: 0.8rem; }
+#draft-form[hidden] { display: none; }
 #form-error:empty { display: none; }
+#form-error a { color: inherit; }
 
 @media (min-width: 860px) {
   .home-header { padding-inline: 1.4rem; }
@@ -215,7 +217,7 @@ body { background: var(--bg); }
   .shot img { height: 100%; aspect-ratio: auto; min-height: 240px; }
   .price-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
   .policy-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-  .policy-grid li:last-child { grid-column: 1 / -1; }
+  .policy-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .draft-grid { grid-template-columns: 0.8fr 1.2fr; gap: 2rem; }
 }
 

@@ -48,9 +48,14 @@ const success = document.getElementById("draft-success");
 const formError = document.getElementById("form-error");
 const note = document.getElementById("form-note");
 const hasEndpoint = Boolean(site.formEndpoint && site.formEndpoint.startsWith("http"));
+const FORM_SUBJECT = "New request from myliferoot.com";
 
-if (hasEndpoint && note) {
-  note.textContent = "The request is sent through the form address in site.config.js. No payment is taken here.";
+if (form.elements["_subject"]) form.elements["_subject"].value = FORM_SUBJECT;
+
+if (hasEndpoint) {
+  form.action = site.formEndpoint;
+  form.method = "post";
+  if (note) note.textContent = "This form comes straight to us. No payment is taken here.";
 }
 
 document.querySelectorAll("[data-package]").forEach((link) => {
@@ -113,13 +118,24 @@ function showSuccess(kind) {
   success.hidden = false;
   const sent = kind === "sent";
   success.innerHTML = sent
-    ? `<h3>Request sent.</h3><p>We’ll use it to start the free draft. There is no payment on this form.</p>`
+    ? `<h3>Thank you.</h3><p>We received your request and will use it to start the free draft. There is no payment on this form.</p>`
     : `<h3>Your email app should open.</h3><p>The message is addressed to <a href="mailto:${email}">${email}</a>. Send it to finish the request. If nothing opened, write to that address yourself.</p>`;
   success.tabIndex = -1;
   success.focus();
   document.getElementById("announce").textContent = sent
-    ? "Request sent."
+    ? "Thank you. We received your request."
     : "Email draft ready to send.";
+}
+
+function showSendError() {
+  const link = document.createElement("a");
+  link.href = `mailto:${email}`;
+  link.textContent = email;
+  formError.replaceChildren(
+    "We couldn’t send that through the form. Email ",
+    link,
+    " instead, and we’ll take it from there.",
+  );
 }
 
 form.addEventListener("submit", async (event) => {
@@ -128,7 +144,8 @@ form.addEventListener("submit", async (event) => {
   if (String(form.elements._gotcha.value || "").trim()) return;
 
   const payload = new FormData(form);
-  payload.set("_subject", `Free draft request from ${payload.get("business")}`);
+  payload.set("email", String(form.elements.email.value || "").trim());
+  payload.set("_subject", FORM_SUBJECT);
 
   if (!hasEndpoint) {
     const lines = [
@@ -159,7 +176,7 @@ form.addEventListener("submit", async (event) => {
     if (!response.ok) throw new Error(String(response.status));
     showSuccess("sent");
   } catch {
-    formError.textContent = `The form service didn’t accept that. Write to ${email} instead.`;
+    showSendError();
     button.disabled = false;
   }
 });
