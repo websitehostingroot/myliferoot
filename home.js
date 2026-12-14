@@ -35,7 +35,7 @@ document.querySelectorAll("[data-policy]").forEach((el) => {
   if (text) el.textContent = text;
 });
 
-document.title = `${site.name} · Websites for small businesses`;
+document.title = `${site.name} · Custom Website Design & Hosting`;
 
 document.querySelectorAll(".section-menu").forEach((menu) => {
   menu.addEventListener("click", (event) => {
@@ -55,7 +55,7 @@ if (form.elements["_subject"]) form.elements["_subject"].value = FORM_SUBJECT;
 if (hasEndpoint) {
   form.action = site.formEndpoint;
   form.method = "post";
-  if (note) note.textContent = "This form comes straight to us. No payment is taken here.";
+  if (note) note.textContent = "This comes straight to us. Nothing is charged from this form.";
 }
 
 document.querySelectorAll("[data-package]").forEach((link) => {
@@ -80,12 +80,12 @@ function validate() {
   let ok = true;
   const required = [
     ["name", "Enter your name."],
-    ["business", "Enter the business name."],
+    ["business", "Enter the project name."],
     ["email", "Enter your email."],
     ["phone", "Enter a phone number."],
-    ["type", "Choose a business type."],
+    ["type", "Choose what it's for."],
     ["package", "Choose a package, or “Not sure yet.”"],
-    ["message", "Tell us a little about the business."],
+    ["message", "Tell us a little about the project."],
   ];
   required.forEach(([name]) => setError(name, ""));
   formError.textContent = "";
@@ -118,8 +118,8 @@ function showSuccess(kind) {
   success.hidden = false;
   const sent = kind === "sent";
   success.innerHTML = sent
-    ? `<h3>Thank you.</h3><p>We received your request and will use it to start the free draft. There is no payment on this form.</p>`
-    : `<h3>Your email app should open.</h3><p>The message is addressed to <a href="mailto:${email}">${email}</a>. Send it to finish the request. If nothing opened, write to that address yourself.</p>`;
+    ? `<h3>Thank you.</h3><p>We have your note, and we'll use it to start the free draft. Nothing is charged from this form.</p>`
+    : `<h3>Your email app should open.</h3><p>The note is addressed to <a href="mailto:${email}">${email}</a>. Send it when you're ready. If nothing opened, you're welcome to write to that address yourself.</p>`;
   success.tabIndex = -1;
   success.focus();
   document.getElementById("announce").textContent = sent
@@ -138,6 +138,67 @@ function showSendError() {
   );
 }
 
+function watchHeader() {
+  const header = document.querySelector(".home-header");
+  if (!header) return;
+  let ticking = false;
+  const update = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
+    ticking = false;
+  };
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+}
+
+function watchReveals() {
+  const nodes = [...document.querySelectorAll("[data-reveal]")];
+  if (!nodes.length) return;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reduce) {
+    nodes.forEach((node) => node.classList.add("is-in"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-in");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px 8% 0px" });
+  nodes.forEach((node) => observer.observe(node));
+}
+
+watchHeader();
+watchReveals();
+
+const templateNames = {
+  "restaurant/": "vt-finch",
+  "yards/": "vt-yards",
+  "halden/": "vt-halden",
+  "rowe/": "vt-rowe",
+  "wren/": "vt-wren",
+};
+
+function armTemplateLink(event) {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+  const name = templateNames[link.getAttribute("href")];
+  if (!name) return;
+  document.querySelectorAll("[data-vt]").forEach((img) => {
+    img.style.viewTransitionName = "none";
+  });
+  const img = link.closest(".work-card")?.querySelector("[data-vt]");
+  if (img) img.style.viewTransitionName = name;
+  try { sessionStorage.setItem("lr-vt", name); } catch (e) {}
+}
+
+document.addEventListener("pointerdown", armTemplateLink, true);
+document.addEventListener("click", armTemplateLink, true);
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!validate()) return;
@@ -150,7 +211,7 @@ form.addEventListener("submit", async (event) => {
   if (!hasEndpoint) {
     const lines = [
       `Name: ${payload.get("name")}`,
-      `Business: ${payload.get("business")}`,
+      `Project: ${payload.get("business")}`,
       `Email: ${payload.get("email")}`,
       `Phone: ${payload.get("phone")}`,
       `Type: ${payload.get("type")}`,

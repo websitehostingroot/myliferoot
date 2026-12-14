@@ -10,6 +10,7 @@
   <meta name="description" content="Fictional Hudson bistro template with a sample menu, table reservations, and pickup ordering.">
   <script>
     document.documentElement.classList.add("js");
+    try { sessionStorage.setItem("lr-vt", "vt-finch"); } catch (e) {}
     if (new URLSearchParams(location.search).get("embed") === "1") {
       document.documentElement.classList.add("is-embed");
     }
@@ -51,7 +52,7 @@
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="top">
-      <img src="../assets/images/finch/hero.jpg" alt="Dining room with set tables and warm lights" fetchpriority="high">
+      <img class="vt-hero" src="../assets/images/finch/hero.jpg" alt="Dining room with set tables and warm lights" fetchpriority="high">
       <div class="hero-copy">
         <p class="kicker">Bistro · Hudson, New York</p>
         <h1>The Copper Finch</h1>

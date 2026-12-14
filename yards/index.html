@@ -10,6 +10,7 @@
   <meta name="description" content="Fictional Hudson Valley landscaper with a visit estimate, scheduling, and before-and-after photos.">
   <script>
     document.documentElement.classList.add("js");
+    try { sessionStorage.setItem("lr-vt", "vt-yards"); } catch (e) {}
     if (new URLSearchParams(location.search).get("embed") === "1") {
       document.documentElement.classList.add("is-embed");
     }
@@ -64,7 +65,7 @@
           </div>
         </div>
         <figure class="hero-frame">
-          <img src="../assets/images/yards/house.jpg" alt="A modern house with a lawn, a large tree, and planted beds" fetchpriority="high">
+          <img class="vt-hero" src="../assets/images/yards/house.jpg" alt="A modern house with a lawn, a large tree, and planted beds" fetchpriority="high">
           <figcaption>A sample yard. Swap in a client's own.</figcaption>
         </figure>
       </div>

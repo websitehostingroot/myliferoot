@@ -10,6 +10,7 @@
   <meta name="description" content="Fictional family law template with consultation booking, a confidential intake, and an FAQ.">
   <script>
     document.documentElement.classList.add("js");
+    try { sessionStorage.setItem("lr-vt", "vt-rowe"); } catch (e) {}
     if (new URLSearchParams(location.search).get("embed") === "1") {
       document.documentElement.classList.add("is-embed");
     }
@@ -52,7 +53,7 @@
 
   <main id="main">
     <!-- ============ MASTHEAD ============ -->
-    <section class="mast" id="top">
+    <section class="mast vt-hero" id="top">
       <div class="wrap">
         <p class="kicker">Family law · Hudson, New York</p>
         <h1>A calm voice for a hard season.</h1>

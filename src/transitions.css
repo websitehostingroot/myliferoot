@@ -1,0 +1,42 @@
+/* Cross-document page transitions.
+   web.dev: @view-transition { navigation: auto } plus a shared view-transition-name
+   so one image can move from the homepage card into the template hero.
+   Browsers without the API just load the next page. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: 480ms cubic-bezier(0.22, 1, 0.36, 1) both lr-fade-out;
+}
+::view-transition-new(root) {
+  animation: 560ms cubic-bezier(0.22, 1, 0.36, 1) both lr-fade-in;
+}
+
+::view-transition-group(vt-finch),
+::view-transition-group(vt-yards),
+::view-transition-group(vt-halden),
+::view-transition-group(vt-rowe),
+::view-transition-group(vt-wren) {
+  animation-duration: 680ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes lr-fade-out {
+  to { opacity: 0; transform: scale(0.985); }
+}
+@keyframes lr-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

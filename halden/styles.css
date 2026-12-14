@@ -1,3 +1,4 @@
+@import "../src/transitions.css";
 @import "../src/widgets.css";
 
 :root {
@@ -111,4 +112,37 @@
 }
 @media (min-width: 1040px) {
   .listings { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* A sideways page-turn into the listings, then the cards arrive in a
+   staggered row. Editorial grids on Awwwards, and a CSS underline draw. */
+.vt-hero { view-transition-name: vt-halden; }
+::view-transition-new(root) {
+  animation: 680ms cubic-bezier(0.22, 1, 0.36, 1) both halden-turn;
+}
+@keyframes halden-turn {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .rule {
+    transform-origin: left center;
+    animation: halden-draw 0.7s ease both;
+  }
+  html.js .listing {
+    animation: halden-card 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  html.js .listing:nth-child(2) { animation-delay: 0.06s; }
+  html.js .listing:nth-child(3) { animation-delay: 0.12s; }
+  html.js .listing:nth-child(4) { animation-delay: 0.18s; }
+  html.js .listing:nth-child(5) { animation-delay: 0.24s; }
+  html.js .listing:nth-child(n + 6) { animation-delay: 0.3s; }
+}
+@keyframes halden-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes halden-card {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
