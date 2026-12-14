@@ -1,4 +1,5 @@
-/* Scroll-scrubbed motion with GSAP ScrollTrigger.
+/* scrolly-timing-2
+   Scroll motion with GSAP ScrollTrigger.
    CSS view() timelines do not run on iOS Safari, so this file drives
    the movement from scroll position instead. Nothing is hidden in CSS:
    if these scripts fail, the page stays as written. prefers-reduced-motion
@@ -43,21 +44,23 @@
   function enter(targets, vars) {
     const list = gsap.utils.toArray(targets);
     if (!list.length) return;
-    const trigger = vars.trigger || list[0];
     const rest = Object.assign({}, vars);
     delete rest.trigger;
-    gsap.from(list, Object.assign({
-      y: 140,
-      autoAlpha: 0,
-      scale: 0.82,
-      ease: "none",
-      scrollTrigger: {
-        trigger,
-        start: "top 96%",
-        end: "top 48%",
-        scrub: 0.45,
-      },
-    }, rest));
+    list.forEach((el) => {
+      const top = el.getBoundingClientRect().top;
+      const onScreen = top < window.innerHeight * 0.92 && el.getBoundingClientRect().bottom > 0;
+      gsap.from(el, Object.assign({
+        y: 90,
+        autoAlpha: 0,
+        duration: 0.55,
+        ease: "power2.out",
+        scrollTrigger: onScreen ? undefined : {
+          trigger: el,
+          start: "top 90%",
+          toggleActions: "play none none none",
+        },
+      }, rest, onScreen ? { scrollTrigger: undefined } : {}));
+    });
   }
 
   function progressBar() {
@@ -82,14 +85,8 @@
   function home() {
     const words = splitWords(document.querySelector(".hero h1"));
     if (words.length) {
-      gsap.from(words, { y: 110, autoAlpha: 0, stagger: 0.12, duration: 0.85, ease: "power3.out" });
+      gsap.from(words, { y: 70, autoAlpha: 0, stagger: 0.04, duration: 0.5, ease: "power2.out" });
     }
-    gsap.to(".hero .lede, .hero-actions", {
-      y: -50,
-      autoAlpha: 0.35,
-      ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-    });
 
     const steps = gsap.utils.toArray(".steps li");
     if (steps.length > 1) {
@@ -99,17 +96,18 @@
         scrollTrigger: {
           trigger: ".steps",
           start: pinStart,
-          end: () => "+=" + window.innerHeight * (steps.length - 1) * 0.85,
+          end: () => "+=" + window.innerHeight * 0.42 * (steps.length - 1),
           pin: true,
-          scrub: 0.5,
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
       steps.forEach((step, i) => {
         if (i === 0) return;
-        tl.to(steps[i - 1], { autoAlpha: 0.12, y: -70, scale: 0.9, duration: 1 }, i);
-        tl.to(step, { autoAlpha: 1, y: 0, scale: 1, duration: 1 }, i);
+        const at = i - 1;
+        tl.to(step, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: "power1.out" }, at);
+        tl.to(steps[i - 1], { autoAlpha: 0, y: -28, duration: 0.28 }, at);
       });
     }
 
@@ -123,21 +121,11 @@
         scrollTrigger: {
           trigger: pin,
           pin: true,
-          scrub: 0.55,
+          scrub: true,
           start: pinStart,
           end: () => "+=" + Math.max(1, track.scrollWidth - pin.clientWidth),
           invalidateOnRefresh: true,
           anticipatePin: 1,
-        },
-      });
-      gsap.from(".h-pin .shot img", {
-        scale: 1.18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: pin,
-          start: pinStart,
-          end: () => "+=" + Math.max(1, track.scrollWidth - pin.clientWidth),
-          scrub: 0.55,
         },
       });
     }
@@ -176,7 +164,7 @@
       gsap.fromTo(el, { backgroundColor: "#F6F3EC" }, {
         backgroundColor: color,
         ease: "none",
-        scrollTrigger: { trigger: el, start: "top 75%", end: "top 25%", scrub: true },
+        scrollTrigger: { trigger: el, start: "top 95%", end: "top 70%", scrub: true },
       });
     });
   }
@@ -185,17 +173,17 @@
     const hero = document.querySelector(".hero");
     const img = hero && hero.querySelector("img");
     const words = splitWords(hero && hero.querySelector("h1"));
-    if (words.length) gsap.from(words, { y: 120, autoAlpha: 0, stagger: 0.12, duration: 0.85, ease: "power3.out" });
+    if (words.length) gsap.from(words, { y: 70, autoAlpha: 0, stagger: 0.04, duration: 0.5, ease: "power2.out" });
     if (hero && img) {
-      gsap.fromTo(img, { scale: 1.35 }, {
+      gsap.fromTo(img, { scale: 1.12 }, {
         scale: 1,
         ease: "none",
         scrollTrigger: {
           trigger: hero,
           start: pinStart,
-          end: "+=110%",
+          end: () => "+=" + Math.round(window.innerHeight * 0.4),
           pin: true,
-          scrub: 0.5,
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
@@ -213,15 +201,16 @@
     const frame = document.querySelector(".hero-frame");
     const img = frame && frame.querySelector("img");
     if (img) {
-      gsap.fromTo(img, { yPercent: -12, scale: 1.18 }, {
-        yPercent: 12,
+      gsap.fromTo(img, { yPercent: 6, scale: 1.08 }, {
+        yPercent: 0,
         scale: 1,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero-split", start: "top bottom", end: "bottom top", scrub: true },
+        duration: 0.55,
+        ease: "power2.out",
+        scrollTrigger: { trigger: frame, start: "top 90%", toggleActions: "play none none none" },
       });
     }
     const words = splitWords(document.querySelector(".hero-copy h1"));
-    if (words.length) gsap.from(words, { y: 100, autoAlpha: 0, stagger: 0.1, duration: 0.8, ease: "power3.out" });
+    if (words.length) gsap.from(words, { y: 70, autoAlpha: 0, stagger: 0.04, duration: 0.5, ease: "power2.out" });
     gsap.utils.toArray("#service-grid .service").forEach((card, i) => {
       enter(card, { trigger: card, y: 130, x: (i % 2 ? 1 : -1) * Math.min(window.innerWidth * 0.4, 200), scale: 0.7 });
     });
@@ -232,12 +221,13 @@
 
   function halden() {
     const words = splitWords(document.querySelector(".mast h1"));
-    if (words.length) gsap.from(words, { y: 110, autoAlpha: 0, stagger: 0.12, duration: 0.85, ease: "power3.out" });
+    if (words.length) gsap.from(words, { y: 70, autoAlpha: 0, stagger: 0.04, duration: 0.5, ease: "power2.out" });
     gsap.from(".rule", {
       scaleX: 0,
       transformOrigin: "left center",
-      ease: "none",
-      scrollTrigger: { trigger: ".mast", start: "top 70%", end: "top 30%", scrub: 0.4 },
+      duration: 0.45,
+      ease: "power2.out",
+      scrollTrigger: { trigger: ".rule", start: "top 90%", toggleActions: "play none none none" },
     });
     gsap.utils.toArray("#listings .listing").forEach((card, i) => {
       enter(card, {
@@ -251,7 +241,7 @@
 
   function rowe() {
     const words = splitWords(document.querySelector(".mast h1"));
-    if (words.length) gsap.from(words, { y: 90, autoAlpha: 0, stagger: 0.1, duration: 0.9, ease: "power3.out" });
+    if (words.length) gsap.from(words, { y: 70, autoAlpha: 0, stagger: 0.04, duration: 0.5, ease: "power2.out" });
     const cards = gsap.utils.toArray(".practices .practice");
     if (cards.length > 1) {
       root.classList.add("is-scrolly-practices");
@@ -260,17 +250,18 @@
         scrollTrigger: {
           trigger: ".practices",
           start: pinStart,
-          end: () => "+=" + window.innerHeight * (cards.length - 1) * 0.8,
+          end: () => "+=" + window.innerHeight * 0.38 * (cards.length - 1),
           pin: true,
-          scrub: 0.55,
+          scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
       cards.forEach((card, i) => {
         if (i === 0) return;
-        tl.to(cards[i - 1], { autoAlpha: 0, x: -80, duration: 1 }, i);
-        tl.to(card, { autoAlpha: 1, x: 0, y: 0, duration: 1 }, i);
+        const at = i - 1;
+        tl.to(card, { autoAlpha: 1, x: 0, y: 0, duration: 0.28, ease: "power1.out" }, at);
+        tl.to(cards[i - 1], { autoAlpha: 0, x: -60, duration: 0.28 }, at);
       });
     }
   }
@@ -278,15 +269,16 @@
   function wren() {
     const img = document.querySelector(".hero-frame img");
     if (img) {
-      gsap.fromTo(img, { clipPath: "inset(22% 22% 22% 22%)", scale: 1.2 }, {
+      gsap.fromTo(img, { clipPath: "inset(12% 12% 12% 12%)", scale: 1.06 }, {
         clipPath: "inset(0% 0% 0% 0%)",
         scale: 1,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top 80%", end: "bottom top", scrub: 0.5 },
+        duration: 0.55,
+        ease: "power2.out",
+        scrollTrigger: { trigger: ".hero", start: "top 90%", toggleActions: "play none none none" },
       });
     }
     const words = splitWords(document.querySelector(".hero-card h1"));
-    if (words.length) gsap.from(words, { y: 90, autoAlpha: 0, stagger: 0.08, duration: 0.8, ease: "power3.out" });
+    if (words.length) gsap.from(words, { y: 70, autoAlpha: 0, stagger: 0.04, duration: 0.5, ease: "power2.out" });
     gsap.utils.toArray("#grid .product").forEach((card, i) => {
       enter(card, {
         trigger: card,
@@ -310,11 +302,19 @@
     ScrollTrigger.refresh();
   }
 
+  function refresh() {
+    ScrollTrigger.refresh();
+  }
+
   window.addEventListener("load", () => {
     try { build(); }
     catch (error) {
       root.classList.remove("is-scrolly", "is-scrolly-steps", "is-scrolly-h", "is-scrolly-practices");
       showReveals();
+      return;
     }
+    refresh();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    requestAnimationFrame(() => requestAnimationFrame(refresh));
   });
 })();
