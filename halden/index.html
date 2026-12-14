@@ -10,6 +10,7 @@
   <meta name="description" content="Fictional Hudson Valley brokerage with sample listings, filters, saved homes, and a mortgage estimate.">
   <script>
     document.documentElement.classList.add("js");
+    try { sessionStorage.setItem("lr-vt", "vt-halden"); } catch (e) {}
     if (new URLSearchParams(location.search).get("embed") === "1") {
       document.documentElement.classList.add("is-embed");
     }
@@ -52,7 +53,7 @@
 
   <main id="main">
     <!-- ============ INTRO ============ -->
-    <section class="mast" id="top">
+    <section class="mast vt-hero" id="top">
       <div class="wrap">
         <p class="kicker">Brokerage · Hudson and the river towns</p>
         <h1>Homes, shown plainly.</h1>

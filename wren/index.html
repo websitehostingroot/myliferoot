@@ -10,6 +10,7 @@
   <meta name="description" content="Fictional vintage shop with a catalog, cart, delivery checkout, and an order-tracking demo.">
   <script>
     document.documentElement.classList.add("js");
+    try { sessionStorage.setItem("lr-vt", "vt-wren"); } catch (e) {}
     if (new URLSearchParams(location.search).get("embed") === "1") {
       document.documentElement.classList.add("is-embed");
     }
@@ -54,7 +55,7 @@
     <section class="hero" id="top">
       <div class="wrap">
         <div class="hero-frame">
-          <img src="../assets/images/wren/shop.jpg" alt="A small shop interior with clothing on racks" fetchpriority="high">
+          <img class="vt-hero" src="../assets/images/wren/shop.jpg" alt="A small shop interior with clothing on racks" fetchpriority="high">
         </div>
         <div class="hero-card">
           <span class="badge">Est. 1998 · Hudson</span>
@@ -64,6 +65,15 @@
         </div>
       </div>
     </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Little Wren · Hudson · Est. 1998 · Old things, still useful ·</span>
+        <span>Little Wren · Hudson · Est. 1998 · Old things, still useful ·</span>
+        <span>Little Wren · Hudson · Est. 1998 · Old things, still useful ·</span>
+        <span>Little Wren · Hudson · Est. 1998 · Old things, still useful ·</span>
+      </div>
+    </div>
 
     <!-- ============ SHOP ============ -->
     <section class="section" id="shop">

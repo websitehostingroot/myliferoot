@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,650&family=Outfit:wght@380;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/widgets.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="src/transitions.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -92,7 +93,7 @@
         <div class="portfolio">
           <article class="work-card" data-reveal>
             <a class="shot" href="restaurant/">
-              <img src="assets/images/previews/restaurant.jpg" alt="Screenshot of the Restaurant Template" width="1280" height="800">
+              <img data-vt="vt-finch" src="assets/images/previews/restaurant.jpg" alt="Screenshot of the Restaurant Template" width="1280" height="800">
             </a>
             <div>
               <h3>Restaurant Template</h3>
@@ -106,7 +107,7 @@
           </article>
           <article class="work-card" data-reveal>
             <a class="shot" href="yards/">
-              <img src="assets/images/previews/yard-service.jpg" alt="Screenshot of the Yard Service Template" width="1280" height="800" loading="lazy">
+              <img data-vt="vt-yards" src="assets/images/previews/yard-service.jpg" alt="Screenshot of the Yard Service Template" width="1280" height="800" loading="lazy">
             </a>
             <div>
               <h3>Yard Service Template</h3>
@@ -120,7 +121,7 @@
           </article>
           <article class="work-card" data-reveal>
             <a class="shot" href="halden/">
-              <img src="assets/images/previews/real-estate.jpg" alt="Screenshot of the Real Estate Template" width="1280" height="800" loading="lazy">
+              <img data-vt="vt-halden" src="assets/images/previews/real-estate.jpg" alt="Screenshot of the Real Estate Template" width="1280" height="800" loading="lazy">
             </a>
             <div>
               <h3>Real Estate Template</h3>
@@ -134,7 +135,7 @@
           </article>
           <article class="work-card" data-reveal>
             <a class="shot" href="rowe/">
-              <img src="assets/images/previews/family-law.jpg" alt="Screenshot of the Family Law Template" width="1280" height="800" loading="lazy">
+              <img data-vt="vt-rowe" src="assets/images/previews/family-law.jpg" alt="Screenshot of the Family Law Template" width="1280" height="800" loading="lazy">
             </a>
             <div>
               <h3>Family Law Template</h3>
@@ -148,7 +149,7 @@
           </article>
           <article class="work-card" data-reveal>
             <a class="shot" href="wren/">
-              <img src="assets/images/previews/vintage-store.jpg" alt="Screenshot of the Vintage Store Template" width="1280" height="800" loading="lazy">
+              <img data-vt="vt-wren" src="assets/images/previews/vintage-store.jpg" alt="Screenshot of the Vintage Store Template" width="1280" height="800" loading="lazy">
             </a>
             <div>
               <h3>Vintage Store Template</h3>
@@ -457,6 +458,16 @@
     </div>
   </footer>
 
+  <script>
+    (function () {
+      try {
+        var name = sessionStorage.getItem("lr-vt");
+        if (!name) return;
+        var img = document.querySelector('[data-vt="' + name + '"]');
+        if (img) img.style.viewTransitionName = name;
+      } catch (e) {}
+    })();
+  </script>
   <script type="module" src="home.js"></script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+@import "../src/transitions.css";
 @import "../src/widgets.css";
 
 :root {
@@ -173,4 +174,31 @@
   .dish.has-photo { grid-template-columns: 64px 1fr; }
   .dish-buy { grid-column: 2; flex-direction: row; justify-content: space-between; align-items: center; }
   .dish img { grid-row: 1 / span 3; width: 64px; height: 84px; }
+}
+
+/* Film dissolve in, then a slow Ken Burns drift. Inspired by restaurant
+   films on Awwwards and Codrops image-zoom demos. */
+.vt-hero { view-transition-name: vt-finch; }
+::view-transition-new(root) {
+  animation: 700ms ease both finch-in;
+}
+@keyframes finch-in {
+  from { opacity: 0; filter: saturate(0.7); }
+  to { opacity: 1; filter: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.js .hero h1 {
+    animation: finch-title 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  html.js .hero img {
+    animation: finch-drift 28s ease-in-out infinite alternate;
+  }
+}
+@keyframes finch-title {
+  from { opacity: 0; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0 0 0 0); }
+}
+@keyframes finch-drift {
+  from { transform: scale(1); }
+  to { transform: scale(1.08) translate3d(0, -1.5%, 0); }
 }

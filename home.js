@@ -175,6 +175,30 @@ function watchReveals() {
 watchHeader();
 watchReveals();
 
+const templateNames = {
+  "restaurant/": "vt-finch",
+  "yards/": "vt-yards",
+  "halden/": "vt-halden",
+  "rowe/": "vt-rowe",
+  "wren/": "vt-wren",
+};
+
+function armTemplateLink(event) {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+  const name = templateNames[link.getAttribute("href")];
+  if (!name) return;
+  document.querySelectorAll("[data-vt]").forEach((img) => {
+    img.style.viewTransitionName = "none";
+  });
+  const img = link.closest(".work-card")?.querySelector("[data-vt]");
+  if (img) img.style.viewTransitionName = name;
+  try { sessionStorage.setItem("lr-vt", name); } catch (e) {}
+}
+
+document.addEventListener("pointerdown", armTemplateLink, true);
+document.addEventListener("click", armTemplateLink, true);
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!validate()) return;
