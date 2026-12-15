@@ -1,64 +1,67 @@
 import { rootPrefix, sites } from "./sites.js";
 
+const NAMES = {
+  finch: "Restaurant",
+  yards: "Yard Service",
+  halden: "Real Estate",
+  rowe: "Family Law",
+  wren: "Vintage Store",
+};
+
 if (!document.documentElement.classList.contains("is-embed") && document.body?.dataset.site) {
   const current = document.body.dataset.site;
-  const site = sites.find((item) => item.id === current);
-  if (site) {
+  const index = sites.findIndex((item) => item.id === current);
+  const site = sites[index];
+  if (site && NAMES[current]) {
+    if (!document.querySelector("link[data-lr-fonts]")) {
+      const fonts = document.createElement("link");
+      fonts.rel = "stylesheet";
+      fonts.href = "https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600&family=Sora:wght@500;600&display=swap";
+      fonts.setAttribute("data-lr-fonts", "");
+      document.head.append(fonts);
+    }
+
     const pre = rootPrefix();
+    const prev = sites[(index - 1 + sites.length) % sites.length];
+    const next = sites[(index + 1) % sites.length];
     const nav = document.createElement("nav");
     nav.className = "lr-switch";
-    nav.setAttribute("aria-label", "Template switcher");
-    const full = sites
-      .map(
-        (item) =>
-          `<a href="${pre}${item.path}" ${item.id === current ? 'aria-current="page"' : ""}>${item.label}</a>`
-      )
-      .join("");
-    const pop = sites
-      .map(
-        (item) =>
-          `<a href="${pre}${item.path}" ${item.id === current ? 'aria-current="page"' : ""}><span>${item.label}</span></a>`
-      )
-      .join("");
-    nav.innerHTML = `
-      <a class="lr-brand" href="${pre}">Life Root</a>
-      <div class="lr-full">${full}</div>
-      <div class="lr-more">
-        <button type="button" aria-expanded="false" aria-haspopup="true">${site.label}</button>
-        <div class="lr-pop" hidden>${pop}</div>
-      </div>
-      <div class="lr-devices" role="group" aria-label="Preview width">
-        <a href="${pre}${site.path}" aria-pressed="true" aria-label="Desktop preview">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 20h8M12 16v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span>Desktop</span>
-        </a>
-        <a href="${pre}preview.html#site=${current}&device=mobile" aria-pressed="false" aria-label="Mobile preview">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <span>Mobile</span>
-        </a>
-      </div>`;
-    document.body.append(nav);
+    nav.setAttribute("aria-label", "Template Switcher");
 
-    const more = nav.querySelector(".lr-more");
-    const button = more.querySelector("button");
-    const popEl = more.querySelector(".lr-pop");
-    const close = () => {
-      button.setAttribute("aria-expanded", "false");
-      popEl.hidden = true;
-    };
-    button.addEventListener("click", () => {
-      const open = button.getAttribute("aria-expanded") === "true";
-      if (open) close();
-      else {
-        button.setAttribute("aria-expanded", "true");
-        popEl.hidden = false;
-      }
+    const back = document.createElement("a");
+    back.className = "lr-back";
+    back.href = `${pre}#work`;
+    back.textContent = "Back to Life Root";
+
+    const previous = document.createElement("a");
+    previous.className = "lr-step";
+    previous.href = `${pre}${prev.path}`;
+    previous.textContent = "Previous";
+    previous.setAttribute("aria-label", `Previous: ${NAMES[prev.id]}`);
+
+    const following = document.createElement("a");
+    following.className = "lr-step";
+    following.href = `${pre}${next.path}`;
+    following.textContent = "Next";
+    following.setAttribute("aria-label", `Next: ${NAMES[next.id]}`);
+
+    const label = document.createElement("label");
+    label.className = "lr-pick";
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Choose a Template");
+    sites.forEach((item) => {
+      const option = document.createElement("option");
+      option.value = `${pre}${item.path}`;
+      option.textContent = NAMES[item.id] || item.label;
+      option.selected = item.id === current;
+      select.append(option);
     });
-    document.addEventListener("click", (event) => {
-      if (!more.contains(event.target)) close();
+    select.addEventListener("change", () => {
+      if (select.value) location.href = select.value;
     });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") close();
-    });
+    label.append(select);
+
+    nav.append(back, previous, label, following);
+    document.body.append(nav);
   }
 }
