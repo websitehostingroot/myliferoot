@@ -15,8 +15,8 @@
   --btn: #1F3A2E;
   --btn-hover: #2A4A3C;
   --btn-ink: #F7F6F2;
-  --serif: "Fraunces", Georgia, serif;
-  --sans: "Outfit", "Avenir Next", sans-serif;
+  --serif: "Inter", "Avenir Next", sans-serif;
+  --sans: "Inter", "Avenir Next", sans-serif;
   --header-h: 64px;
   --shadow: none;
 }
