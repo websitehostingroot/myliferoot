@@ -11,7 +11,7 @@
   <link rel="icon" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/widgets.css">
   <link rel="stylesheet" href="home.css">
   <link rel="stylesheet" href="src/transitions.css">
@@ -24,6 +24,7 @@
     <a class="logo" href="#top">Life Root</a>
     <nav class="desk-nav" aria-label="On this page">
       <a href="#work">Templates</a>
+      <a href="features/">Features</a>
       <a href="#packages">Packages</a>
       <a href="#care">Monthly Plans</a>
       <a href="#policies">Policies</a>
@@ -34,6 +35,7 @@
         <summary>Menu</summary>
         <nav aria-label="On this page">
           <a href="#work">Templates</a>
+          <a href="features/">Features</a>
           <a href="#packages">Packages</a>
           <a href="#care">Monthly Plans</a>
           <a href="#policies">Policies</a>
@@ -124,6 +126,17 @@
           </li>
         </ul>
         <p class="fine sample-note">A bar at the top of each demo lets you switch between them.</p>
+      </div>
+    </section>
+
+    <section class="section" id="features-teaser">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2>Explore Site Features</h2>
+          <p class="lede">Look through transitions, scroll effects, and small interactions. Select the ones you want, and they are added to your request.</p>
+          <p class="teaser-action"><a class="btn" href="features/">Browse Features</a></p>
+        </div>
       </div>
     </section>
 
@@ -334,29 +347,30 @@
         </div>
         <div class="form-card" data-reveal>
           <form id="draft-form" novalidate>
+            <p class="fine">A star marks a required field.</p>
             <div class="form-grid two">
               <label class="field">
-                <span>Your name</span>
+                <span>Your name <abbr class="req" title="required">*</abbr></span>
                 <input name="name" required autocomplete="name" aria-describedby="err-name">
                 <small class="lrx-error" id="err-name" data-error-for="name"></small>
               </label>
               <label class="field">
                 <span>Project name</span>
-                <input name="business" required aria-describedby="err-business">
+                <input name="business" autocomplete="organization" aria-describedby="err-business">
                 <small class="lrx-error" id="err-business" data-error-for="business"></small>
               </label>
               <label class="field">
-                <span>Email</span>
+                <span>Email <abbr class="req" title="required">*</abbr></span>
                 <input name="email" type="email" required autocomplete="email" inputmode="email" aria-describedby="err-email">
                 <small class="lrx-error" id="err-email" data-error-for="email"></small>
               </label>
               <label class="field">
                 <span>Phone</span>
-                <input name="phone" type="tel" required autocomplete="tel" inputmode="tel" aria-describedby="err-phone">
+                <input name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-phone">
                 <small class="lrx-error" id="err-phone" data-error-for="phone"></small>
               </label>
               <label class="field">
-                <span>What it's for</span>
+                <span>What it's for <abbr class="req" title="required">*</abbr></span>
                 <select name="type" required aria-describedby="err-type">
                   <option value="">Choose one</option>
                   <option>Restaurant</option>
@@ -369,7 +383,7 @@
                 <small class="lrx-error" id="err-type" data-error-for="type"></small>
               </label>
               <label class="field">
-                <span>Package interest</span>
+                <span>Package interest <abbr class="req" title="required">*</abbr></span>
                 <select name="package" required aria-describedby="err-package">
                   <option value="">Choose one</option>
                   <option value="basic">Basic Website — $499.99</option>
@@ -381,14 +395,21 @@
                 <small class="lrx-error" id="err-package" data-error-for="package"></small>
               </label>
               <label class="field full">
-                <span>Current website, if you have one</span>
+                <span>Current Website (if you have one)</span>
                 <input name="website" type="url" inputmode="url" placeholder="https://" autocomplete="url">
               </label>
               <label class="field full">
-                <span>Message</span>
-                <textarea name="message" required rows="5" aria-describedby="err-message" placeholder="What the project is, and what you'd like the site to do."></textarea>
+                <span>Features</span>
+                <textarea name="features" id="features-field" rows="4" aria-describedby="features-hint" placeholder="Selected features show up here. You can edit this list."></textarea>
+                <small class="field-hint" id="features-hint">From the Features page. Edit or remove any line.</small>
+              </label>
+              <label class="field full">
+                <span>Message <abbr class="req" title="required">*</abbr></span>
+                <textarea name="message" required rows="5" aria-describedby="message-hint err-message" placeholder="What the project is, and what you'd like the site to do."></textarea>
+                <small class="field-hint" id="message-hint">What the project is, and what you'd like the site to do. The more detail the better.</small>
                 <small class="lrx-error" id="err-message" data-error-for="message"></small>
               </label>
+              <p class="fine photo-note full">Have photos you'd like included? Email them separately to <a data-bind="email" href="mailto:websitehostingroot@gmail.com">websitehostingroot@gmail.com</a>.</p>
             </div>
             <p class="visually-hidden" aria-hidden="true">
               <label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
@@ -417,6 +438,7 @@
       </div>
       <div>
         <a href="#work">Templates</a><br>
+        <a href="features/">Features</a><br>
         <a href="#packages">Packages</a><br>
         <a href="#policies">Policies</a><br>
         <a href="#draft">Contact Us</a>

@@ -76,18 +76,37 @@ function setError(name, message) {
   else field.removeAttribute("aria-invalid");
 }
 
+const FEATURES_KEY = "lr-features";
+
+function selectedFeatureNames() {
+  try {
+    const data = JSON.parse(localStorage.getItem(FEATURES_KEY) || "[]");
+    if (!Array.isArray(data)) return [];
+    return data.map((item) => (typeof item === "string" ? item : item && item.name)).filter(Boolean);
+  } catch (e) {
+    return [];
+  }
+}
+
+function fillFeatures() {
+  const field = form.elements.features;
+  if (!field) return;
+  field.value = selectedFeatureNames().join("\n");
+}
+
+fillFeatures();
+window.addEventListener("pageshow", fillFeatures);
+
 function validate() {
   let ok = true;
   const required = [
-    ["name", "Enter your name."],
-    ["business", "Enter the project name."],
-    ["email", "Enter your email."],
-    ["phone", "Enter a phone number."],
-    ["type", "Choose what it's for."],
-    ["package", "Choose a package, or “Not sure yet.”"],
-    ["message", "Tell us a little about the project."],
+    ["name", "Please enter your name."],
+    ["email", "Please enter your email."],
+    ["type", "Please choose what it's for."],
+    ["package", "Please choose a package, or “Not sure yet.”"],
+    ["message", "Please tell us a little about the project."],
   ];
-  required.forEach(([name]) => setError(name, ""));
+  ["name", "business", "email", "phone", "type", "package", "message"].forEach((name) => setError(name, ""));
   formError.textContent = "";
   for (const [name, message] of required) {
     const value = String(form.elements[name].value || "").trim();
@@ -101,9 +120,10 @@ function validate() {
     setError("email", "Enter an email like name@example.com.");
     ok = false;
   }
-  const phoneDigits = String(form.elements.phone.value || "").replace(/\D/g, "");
-  if (form.elements.phone.value.trim() && phoneDigits.length < 10) {
-    setError("phone", "Enter a 10-digit phone number.");
+  const phoneRaw = String(form.elements.phone.value || "").trim();
+  const phoneDigits = phoneRaw.replace(/\D/g, "");
+  if (phoneRaw && phoneDigits.length < 10) {
+    setError("phone", "If you add a phone number, use 10 digits. Or leave it blank.");
     ok = false;
   }
   if (!ok) {
@@ -217,6 +237,7 @@ form.addEventListener("submit", async (event) => {
       `Type: ${payload.get("type")}`,
       `Package: ${payload.get("package")}`,
       `Website: ${payload.get("website") || "(none)"}`,
+      `Features:\n${payload.get("features") || "(none)"}`,
       "",
       String(payload.get("message") || ""),
     ];
