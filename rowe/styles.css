@@ -134,13 +134,3 @@ h1, h2, h3 { font-weight: 500; }
   from { background-size: 0 1px; }
   to { background-size: 100% 1px; }
 }
-html.is-scrolly-practices .practices {
-  position: relative;
-  min-height: 52vh;
-}
-html.is-scrolly-practices .practice {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-}

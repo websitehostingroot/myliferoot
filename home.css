@@ -47,8 +47,8 @@ h1, h2, h3, h4 {
   color: var(--pine);
 }
 
-.section { padding: 4.8rem 0; }
-.section-head { margin-bottom: 2rem; }
+.section { padding: 2.6rem 0; }
+.section-head { margin-bottom: 1.1rem; }
 .section-head h2 {
   font-size: clamp(1.75rem, 3vw, 2.35rem);
   font-weight: 520;
@@ -94,8 +94,8 @@ h1, h2, h3, h4 {
 }
 .btn.secondary:hover { background: var(--btn-hover); }
 
-.hero { padding: 3.4rem 0 1.2rem; }
-.hero-grid { display: grid; gap: 2.4rem; align-items: end; }
+.hero { padding: 1.7rem 0 0.4rem; }
+.hero-grid { display: grid; gap: 1.4rem; align-items: end; }
 .hero h1 {
   margin: 0;
   max-width: 14em;
@@ -286,13 +286,13 @@ h1, h2, h3, h4 {
 .success h3 { font-size: 1.5rem; }
 
 @media (min-width: 800px) {
-  .section { padding: 6.25rem 0; }
+  .section { padding: 3.4rem 0; }
 }
 
 @media (min-width: 860px) {
   .home-header { padding-inline: 1.5rem; }
-  .hero { padding: 4.6rem 0 1.6rem; }
-  .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 3.5rem; align-items: center; }
+  .hero { padding: 2.2rem 0 0.5rem; }
+  .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center; }
   .portfolio { gap: 1.4rem; }
   .work-card { grid-template-columns: 1.15fr 0.85fr; align-items: stretch; }
   .work-card:nth-child(even) .shot { order: 2; }
@@ -323,32 +323,6 @@ h1, h2, h3, h4 {
 .contact-lines a { color: var(--pine); font-weight: 500; }
 
 ::selection { background: #F3E6DE; color: var(--ink); }
-
-html.is-scrolly-steps .steps {
-  position: relative;
-  min-height: 48vh;
-}
-html.is-scrolly-steps .steps li {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0.4rem;
-}
-html.is-scrolly-h .h-pin { overflow: hidden; width: 100%; }
-html.is-scrolly-h .h-pin .portfolio {
-  display: flex;
-  flex-wrap: nowrap;
-  width: max-content;
-  gap: 1rem;
-  padding: 0 1.1rem 0.4rem;
-}
-html.is-scrolly-h .h-pin .work-card {
-  width: min(84vw, 560px);
-  flex: none;
-  display: grid;
-  grid-template-columns: 1fr;
-}
-html.is-scrolly-h .h-pin .shot img { min-height: 0; height: auto; aspect-ratio: 16 / 10; }
 
 /* Motion stays on the compositor: opacity and transform only.
    Without the js class, nothing starts hidden, so the page is usable if scripts fail.
