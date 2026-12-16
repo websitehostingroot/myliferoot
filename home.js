@@ -62,12 +62,16 @@ prepareForm(questionForm, QUESTION_SUBJECT);
 prepareForm(orderForm, ORDER_SUBJECT);
 if (hasEndpoint && note) note.textContent = "This comes straight to us. Nothing is charged from this form.";
 
-document.querySelectorAll("[data-package]").forEach((link) => {
+document.querySelectorAll("[data-website], [data-plan]").forEach((link) => {
   link.addEventListener("click", () => {
-    const select = orderForm?.elements.package;
-    if (select && [...select.options].some((option) => option.value === link.dataset.package)) {
-      select.value = link.dataset.package;
-    }
+    const pick = (name, value) => {
+      const select = orderForm?.elements[name];
+      if (select && value && [...select.options].some((option) => option.value === value)) {
+        select.value = value;
+      }
+    };
+    pick("website_package", link.dataset.website);
+    pick("monthly_plan", link.dataset.plan);
   });
 });
 
@@ -146,11 +150,11 @@ function validateOrder() {
   const required = [
     ["name", "Please enter your name."],
     ["email", "Please enter your email."],
-    ["type", "Please choose what it's for."],
-    ["package", "Please choose a package, or “Not sure yet.”"],
+    ["website_package", "Please choose a website."],
+    ["monthly_plan", "Please choose a monthly plan."],
     ["message", "Please tell us a little about the project."],
   ];
-  ["name", "business", "email", "phone", "type", "package", "message"].forEach((name) => setError(orderForm, name, ""));
+  ["name", "business", "email", "phone", "website_package", "monthly_plan", "message"].forEach((name) => setError(orderForm, name, ""));
   document.getElementById("form-error").textContent = "";
   for (const [name, message] of required) {
     if (!String(orderForm.elements[name].value || "").trim()) {
@@ -252,9 +256,9 @@ if (orderForm) {
       `Project: ${payload.get("business")}`,
       `Email: ${payload.get("email")}`,
       `Phone: ${payload.get("phone")}`,
-      `Type: ${payload.get("type")}`,
-      `Package: ${payload.get("package")}`,
-      `Website: ${payload.get("website") || "(none)"}`,
+      `Website package: ${payload.get("website_package")}`,
+      `Monthly plan: ${payload.get("monthly_plan")}`,
+      `Current website: ${payload.get("website") || "(none)"}`,
       `Features:\n${payload.get("features") || "(none)"}`,
       "",
       String(payload.get("message") || ""),

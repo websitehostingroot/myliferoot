@@ -158,7 +158,7 @@
               <li>Pages that tell visitors who you are and how to reach you</li>
               <li>Mobile-ready</li>
             </ul>
-            <a class="btn secondary" href="#order" data-package="basic">Ask About Basic</a>
+            <a class="btn secondary" href="#order" data-website="basic">Ask About Basic</a>
           </article>
           <article class="price-card is-featured" data-reveal>
             <h3>Advanced Storefront</h3>
@@ -170,7 +170,7 @@
               <li>User accounts</li>
               <li>A free draft first, then up to 3 revisions</li>
             </ul>
-            <a class="btn" href="#order" data-package="storefront">Ask About Advanced</a>
+            <a class="btn" href="#order" data-website="storefront">Ask About Advanced</a>
           </article>
           <article class="price-card" data-reveal>
             <h3>Custom</h3>
@@ -181,7 +181,7 @@
               <li>Deeper customization</li>
               <li>A free draft first, then up to 10 revisions</li>
             </ul>
-            <a class="btn secondary" href="#order" data-package="custom">Tell Us What You Need</a>
+            <a class="btn secondary" href="#order" data-website="custom">Tell Us What You Need</a>
           </article>
         </div>
       </div>
@@ -241,7 +241,7 @@
             <h3>Design Only <span class="amount-inline">No Monthly Plan</span></h3>
             <p>You pay only for the website design. There is no hosting and no maintenance service with this choice.</p>
           </div>
-          <a class="btn secondary" href="#order" data-package="care">Ask About Plans</a>
+          <a class="btn secondary" href="#order" data-plan="design-only">Ask About Plans</a>
         </article>
         <p class="fine plan-note">Plan prices are in US dollars. See the <a href="#policies">policies</a> for billing, upgrades, downgrades, and canceling.</p>
       </div>
@@ -431,30 +431,26 @@
                 <small class="lrx-error" id="err-phone" data-error-for="phone"></small>
               </label>
               <label class="field">
-                <span>What it's for <abbr class="req" title="required">*</abbr></span>
-                <select name="type" required aria-describedby="err-type">
-                  <option value="">Choose one</option>
-                  <option>Restaurant</option>
-                  <option>Yard service</option>
-                  <option>Real estate</option>
-                  <option>Family law</option>
-                  <option>Shop</option>
-                  <option>Something else</option>
-                </select>
-                <small class="lrx-error" id="err-type" data-error-for="type"></small>
-              </label>
-              <label class="field">
-                <span>Package interest <abbr class="req" title="required">*</abbr></span>
-                <select name="package" required aria-describedby="err-package">
+                <span>Website <abbr class="req" title="required">*</abbr></span>
+                <select name="website_package" required aria-describedby="err-website-package">
                   <option value="">Choose one</option>
                   <option value="basic">Basic Website — $499.99</option>
                   <option value="storefront">Advanced Storefront — $999.99</option>
-                  <option value="custom">Custom — quote</option>
-                  <option value="care">A monthly plan</option>
-                  <option value="premium-plus">Premium+</option>
-                  <option value="unsure">Not sure yet</option>
+                  <option value="custom">Custom Website — Quote</option>
                 </select>
-                <small class="lrx-error" id="err-package" data-error-for="package"></small>
+                <small class="lrx-error" id="err-website-package" data-error-for="website_package"></small>
+              </label>
+              <label class="field">
+                <span>Monthly Plan <abbr class="req" title="required">*</abbr></span>
+                <select name="monthly_plan" required aria-describedby="err-monthly-plan">
+                  <option value="">Choose one</option>
+                  <option value="basic">Basic — $29.99 / month</option>
+                  <option value="standard">Standard — $49.99 / month</option>
+                  <option value="premium">Premium — $99.99 / month</option>
+                  <option value="premium-plus">Premium+ — from $159.99 / month</option>
+                  <option value="design-only">Design Only — No Plan</option>
+                </select>
+                <small class="lrx-error" id="err-monthly-plan" data-error-for="monthly_plan"></small>
               </label>
               <label class="field full">
                 <span>Current Website (if you have one)</span>
