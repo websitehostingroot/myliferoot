@@ -192,7 +192,7 @@
         <div class="section-head" data-reveal>
           <p class="kicker">Monthly Plans</p>
           <h2>A Monthly Plan, if You'd Like One</h2>
-          <p class="lede">When you buy a website, you can choose one of the three monthly plans below, or Design Only. <span data-policy="plansIntro">Plans renew monthly on your signup date.</span> A plan is not a new website.</p>
+          <p class="lede">When you buy a website, you can choose one of the four monthly plans below, or Design Only. <span data-policy="plansIntro">Plans renew monthly on your signup date.</span> A plan is not a new website.</p>
         </div>
         <div class="price-grid">
           <article class="price-card" data-reveal>
@@ -201,6 +201,7 @@
             <ul>
               <li>Your domain name and the server that hosts your website</li>
               <li>Bug fixes any time, for problems in our design or our work</li>
+              <li>No monthly work hours included (changes billed at $75 per hour)</li>
             </ul>
           </article>
           <article class="price-card is-quiet" data-reveal>
@@ -208,7 +209,7 @@
             <p class="amount"><span>$49.99</span> <small>/ month</small></p>
             <ul>
               <li>Everything in Basic</li>
-              <li>Regular updates and changes to your website</li>
+              <li>2 hours of work per month for updates, changes, and improvements</li>
             </ul>
           </article>
           <article class="price-card is-featured" data-reveal>
@@ -216,8 +217,23 @@
             <p class="amount"><span>$99.99</span> <small>/ month</small></p>
             <ul>
               <li>Everything in Standard</li>
+              <li>6 hours of work per month for updates, changes, and improvements</li>
               <li>A custom AI agent on your site, tailored to you, within fair use</li>
             </ul>
+          </article>
+          <article class="price-card" data-reveal>
+            <h3>Premium+</h3>
+            <p class="amount"><span id="plus-from">From </span><span id="plus-price">$159.99</span> <small>/ month</small></p>
+            <ul>
+              <li>Everything in Premium</li>
+              <li>Add extra monthly hours, up to 20 hours per month in total</li>
+              <li>Pricing: $99.99 plus $60 for each extra hour above 6</li>
+            </ul>
+            <label class="hours-pick">
+              <span>Hours <output id="plus-hours" for="plus-range">7</output></span>
+              <input id="plus-range" type="range" min="7" max="20" step="1" value="7" aria-label="Hours per Month">
+            </label>
+            <p class="fine">Example: 10 hours per month is $339.99. The full 20 hours is $939.99.</p>
           </article>
         </div>
         <article class="price-card design-only" data-reveal>
@@ -256,12 +272,16 @@
             <p data-policy="billing">Plans renew monthly on your signup date. Each successful charge pays for that month.</p>
           </details>
           <details class="fold">
+            <summary data-policy="hoursTitle">Monthly Work Hours</summary>
+            <p data-policy="hours">Standard includes 2 hours of work per month, Premium includes 6, and Premium+ includes from 7 up to 20. Hours cover updates, changes, and improvements to your website, such as new text, photos, pages, sections, or features. Time is tracked in 15-minute steps. Unused hours do not carry over to the next month. Bug fixes are always free and never count against your hours. Work beyond your monthly hours, or any changes on the Basic plan, is billed at $75 per hour, and we always tell you the estimate first. Large projects, such as a full redesign or a new online store, are quoted separately.</p>
+          </details>
+          <details class="fold">
             <summary>Upgrading a Plan</summary>
-            <p>To move up, you pay the full monthly price difference for the current month, even if only one day is left. Example: if you paid $29.99 for Basic and upgrade to Standard at $49.99, you pay $20.00 more for that month.</p>
+            <p>To move up, you pay the full monthly price difference for the current month, even if only one day is left. Example: if you paid $29.99 for Basic and upgrade to Standard at $49.99, you pay $20.00 more for that month. Adding hours on Premium+ works the same way.</p>
           </details>
           <details class="fold">
             <summary>Downgrading a Plan</summary>
-            <p>Switching to a lower plan takes effect on your next renewal date. You keep the plan you already paid for until that date.</p>
+            <p>Switching to a lower plan takes effect on your next renewal date. You keep the plan you already paid for until that date. Lowering your Premium+ hours also takes effect on your next renewal date.</p>
           </details>
           <details class="fold">
             <summary>Canceling a Plan</summary>
@@ -304,11 +324,11 @@
           </details>
           <details class="faq fold">
             <summary>What Does the Monthly Plan Pay For?</summary>
-            <p>Your monthly plan pays for the domain name and the server that hosts the website. Basic ($29.99) adds bug fixes. Standard ($49.99) adds regular updates and changes. Premium ($99.99) adds a custom AI agent on your site, within fair use. A plan is not a new website. A brand-new site or a large new feature is a separate quote.</p>
+            <p>Your monthly plan pays for the domain name and the server that hosts the website. Basic ($29.99) adds bug fixes and includes no monthly work hours (changes billed at $75 per hour). Standard ($49.99) includes 2 hours of work per month. Premium ($99.99) includes 6 hours of work per month and a custom AI agent on your site, within fair use. Premium+ starts at $159.99 for 7 hours and can go up to 20. A plan is not a new website. A brand-new site or a large new feature is a separate quote.</p>
           </details>
           <details class="faq fold">
             <summary>What Counts as a Bug Fix?</summary>
-            <p>Any bug can be fixed any time, on any monthly plan. There is no time limit. A bug is something wrong with our design or our work. Fixing it means putting that problem right. A change or an improvement to the site is separate from a bug fix. Regular updates and changes are part of Standard and Premium. We take pride in the quality of our work, and we stand behind it.</p>
+            <p>Any bug can be fixed any time, on any monthly plan. There is no time limit. A bug is something wrong with our design or our work. Fixing it means putting that problem right. A change or an improvement to the site is separate from a bug fix. Updates, changes, and improvements use your monthly hours on Standard, Premium, and Premium+. Basic has no monthly hours, so those changes are billed at $75 per hour. We take pride in the quality of our work, and we stand behind it.</p>
           </details>
           <details class="faq fold">
             <summary>Do I Own My Website, and Can I Get the Files?</summary>
@@ -390,6 +410,7 @@
                   <option value="storefront">Advanced Storefront — $999.99</option>
                   <option value="custom">Custom — quote</option>
                   <option value="care">A monthly plan</option>
+                  <option value="premium-plus">Premium+</option>
                   <option value="unsure">Not sure yet</option>
                 </select>
                 <small class="lrx-error" id="err-package" data-error-for="package"></small>

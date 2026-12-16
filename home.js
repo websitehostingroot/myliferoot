@@ -192,6 +192,23 @@ function watchReveals() {
   nodes.forEach((node) => observer.observe(node));
 }
 
+const plusRange = document.getElementById("plus-range");
+const plusPrice = document.getElementById("plus-price");
+const plusHours = document.getElementById("plus-hours");
+const plusFrom = document.getElementById("plus-from");
+if (plusRange && plusPrice && plusHours) {
+  const showPlus = () => {
+    const hours = Number(plusRange.value);
+    const price = 99.99 + 60 * (hours - 6);
+    plusHours.textContent = String(hours);
+    plusPrice.textContent = `$${price.toFixed(2)}`;
+    plusRange.setAttribute("aria-valuenow", String(hours));
+    if (plusFrom) plusFrom.hidden = hours !== 7;
+  };
+  plusRange.addEventListener("input", showPlus);
+  showPlus();
+}
+
 watchHeader();
 watchReveals();
 
