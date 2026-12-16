@@ -1,12 +1,5 @@
 import { site } from "../site.config.js";
 
-const endpoint = String(site.chatEndpoint || "").trim();
-if (!endpoint) {
-  // Chat stays off until a worker URL is set.
-} else {
-  mountChat(endpoint);
-}
-
 const STORE = "lr-chat";
 const GREETING = "Hi! Ask me anything about Life Root websites, prices, or plans.";
 const CHIPS = [
@@ -14,6 +7,9 @@ const CHIPS = [
   "What is in a monthly plan?",
   "How do I place an order?",
 ];
+
+const endpoint = String(site.chatEndpoint || "").trim();
+if (endpoint) mountChat(endpoint);
 
 function mountChat(url) {
   const fonts = document.createElement("link");

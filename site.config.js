@@ -25,7 +25,7 @@ export const site = {
   phone: "(631) 880-5003",
   phoneTel: "+16318805003",
   formEndpoint: "https://formspree.io/f/xnpvpbre",
-  chatEndpoint: "",
+  chatEndpoint: "https://myliferoot-chat.myliferoot.workers.dev/chat",
   policy: {
     plansIntro: "Plans renew monthly on your signup date.",
     billingTitle: "Monthly Renewal",
