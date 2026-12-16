@@ -23,7 +23,7 @@
   <header class="home-header">
     <a class="logo" href="#top">Life Root</a>
     <nav class="desk-nav" aria-label="On this page">
-      <a href="#work">Templates</a>
+      <a href="restaurant/">Templates</a>
       <a href="features/">Features</a>
       <a href="#packages">Packages</a>
       <a href="#care">Monthly Plans</a>
@@ -34,7 +34,7 @@
       <details class="section-menu">
         <summary>Menu</summary>
         <nav aria-label="On this page">
-          <a href="#work">Templates</a>
+          <a href="restaurant/">Templates</a>
           <a href="features/">Features</a>
           <a href="#packages">Packages</a>
           <a href="#care">Monthly Plans</a>
@@ -55,7 +55,7 @@
           <h1>Custom Website Design &amp; Hosting</h1>
           <p class="lede">We can also look after it each month, if that would help. You'll see a working draft before you pay anything, and you only pay if you decide to buy.</p>
           <div class="hero-actions">
-            <a class="btn" href="#draft">Request a Free Draft</a>
+            <a class="btn" href="#order">Request a Free Draft</a>
             <a class="btn secondary" href="#packages">See Pricing</a>
           </div>
           <p class="hero-phone"><a data-bind="phone" href="tel:+16318805003">(631) 880-5003</a></p>
@@ -158,7 +158,7 @@
               <li>Pages that tell visitors who you are and how to reach you</li>
               <li>Mobile-ready</li>
             </ul>
-            <a class="btn secondary" href="#draft" data-package="basic">Ask About Basic</a>
+            <a class="btn secondary" href="#order" data-package="basic">Ask About Basic</a>
           </article>
           <article class="price-card is-featured" data-reveal>
             <h3>Advanced Storefront</h3>
@@ -170,7 +170,7 @@
               <li>User accounts</li>
               <li>A free draft first, then up to 3 revisions</li>
             </ul>
-            <a class="btn" href="#draft" data-package="storefront">Ask About Advanced</a>
+            <a class="btn" href="#order" data-package="storefront">Ask About Advanced</a>
           </article>
           <article class="price-card" data-reveal>
             <h3>Custom</h3>
@@ -181,7 +181,7 @@
               <li>Deeper customization</li>
               <li>A free draft first, then up to 10 revisions</li>
             </ul>
-            <a class="btn secondary" href="#draft" data-package="custom">Tell Us What You Need</a>
+            <a class="btn secondary" href="#order" data-package="custom">Tell Us What You Need</a>
           </article>
         </div>
       </div>
@@ -241,7 +241,7 @@
             <h3>Design Only <span class="amount-inline">No Monthly Plan</span></h3>
             <p>You pay only for the website design. There is no hosting and no maintenance service with this choice.</p>
           </div>
-          <a class="btn secondary" href="#draft" data-package="care">Ask About Plans</a>
+          <a class="btn secondary" href="#order" data-package="care">Ask About Plans</a>
         </article>
         <p class="fine plan-note">Plan prices are in US dollars. See the <a href="#policies">policies</a> for billing, upgrades, downgrades, and canceling.</p>
       </div>
@@ -355,18 +355,59 @@
     </section>
 
     <section class="section band" id="draft">
-      <div class="wrap draft-grid">
-        <div data-reveal>
+      <div class="wrap">
+        <div class="section-head" data-reveal>
           <p class="kicker">Contact</p>
-          <h2>Tell Us About Your Project</h2>
-          <p class="lede">Share a little about the project, and we'll use it to shape the draft. There's no payment on this form.</p>
+          <h2>Contact Us</h2>
           <p class="contact-lines">You're welcome to reach us directly.<br>
             <a data-bind="email" href="mailto:websitehostingroot@gmail.com">websitehostingroot@gmail.com</a><br>
             <a data-bind="phone" href="tel:+16318805003">(631) 880-5003</a></p>
           <p class="fine" id="form-note">Until a form service is connected, sending this opens your email app.</p>
         </div>
-        <div class="form-card" data-reveal>
-          <form id="draft-form" novalidate>
+        <div class="contact-split">
+        <div class="form-card" id="question" data-reveal>
+          <h3>Ask a Question</h3>
+          <p class="lede">Have a question about our websites, plans, or how it all works? Ask away.</p>
+          <form id="question-form" class="contact-form" novalidate>
+            <p class="fine">A star marks a required field.</p>
+            <div class="form-grid">
+              <label class="field">
+                <span>Name <abbr class="req" title="required">*</abbr></span>
+                <input name="name" required autocomplete="name" aria-describedby="err-q-name">
+                <small class="lrx-error" id="err-q-name" data-error-for="name"></small>
+              </label>
+              <label class="field">
+                <span>Email <abbr class="req" title="required">*</abbr></span>
+                <input name="email" type="email" required autocomplete="email" inputmode="email" aria-describedby="err-q-email">
+                <small class="lrx-error" id="err-q-email" data-error-for="email"></small>
+              </label>
+              <label class="field">
+                <span>Phone</span>
+                <input name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-q-phone">
+                <small class="lrx-error" id="err-q-phone" data-error-for="phone"></small>
+              </label>
+              <label class="field">
+                <span>Your Question <abbr class="req" title="required">*</abbr></span>
+                <textarea name="question" required rows="5" aria-describedby="err-q-question"></textarea>
+                <small class="lrx-error" id="err-q-question" data-error-for="question"></small>
+              </label>
+            </div>
+            <p class="visually-hidden" aria-hidden="true">
+              <label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+            </p>
+            <input type="hidden" name="_subject" value="Question from myliferoot.com">
+            <div class="form-actions">
+              <button class="btn" type="submit">Send Question</button>
+            </div>
+            <p class="lrx-error" id="question-error" role="alert"></p>
+          </form>
+          <div id="question-success" class="success" hidden></div>
+        </div>
+        <div class="form-card" id="order" data-reveal>
+          <h3>Place an Order</h3>
+          <p class="lede">Before you order, take a look at our <a href="features/">Features page</a> and check off any features you'd like included. If you don't pick any, we'll use our best judgement to choose what fits your site.</p>
+          <p class="order-features"><a class="btn secondary" href="features/">Browse Features</a></p>
+          <form id="draft-form" class="contact-form" novalidate>
             <p class="fine">A star marks a required field.</p>
             <div class="form-grid two">
               <label class="field">
@@ -435,13 +476,14 @@
             <p class="visually-hidden" aria-hidden="true">
               <label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
             </p>
-            <input type="hidden" name="_subject" value="New request from myliferoot.com">
+            <input type="hidden" name="_subject" value="New Order from myliferoot.com">
             <div class="form-actions">
-              <button class="btn" type="submit">Send This to Us</button>
+              <button class="btn" type="submit">Place Order</button>
             </div>
             <p class="lrx-error" id="form-error" role="alert"></p>
           </form>
           <div id="draft-success" class="success" hidden></div>
+        </div>
         </div>
       </div>
     </section>
