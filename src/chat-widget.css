@@ -1,0 +1,174 @@
+.lr-chat-btn,
+.lr-chat-panel,
+.lr-chat-panel button,
+.lr-chat-panel input {
+  font-family: "DM Sans", "Avenir Next", sans-serif;
+}
+.lr-chat-btn {
+  position: fixed;
+  z-index: 250;
+  right: max(0.85rem, env(safe-area-inset-right));
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: #1F3A2E;
+  color: #F7F6F2;
+  font-family: "Sora", "Avenir Next", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(31, 58, 46, 0.22);
+  cursor: pointer;
+}
+.lr-chat-panel {
+  position: fixed;
+  z-index: 250;
+  right: max(0.85rem, env(safe-area-inset-right));
+  bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  width: min(380px, calc(100vw - 1.5rem));
+  height: min(520px, calc(100dvh - 6rem));
+  display: none;
+  flex-direction: column;
+  background: #F7F6F2;
+  color: #1C2420;
+  border: 1px solid #E4E0D6;
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(31, 58, 46, 0.16);
+  overflow: hidden;
+}
+.lr-chat-panel.is-open { display: flex; }
+.lr-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.7rem 0.8rem;
+  background: #1F3A2E;
+  color: #F7F6F2;
+}
+.lr-chat-head h2 {
+  margin: 0;
+  font-family: "Sora", "Avenir Next", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #F7F6F2;
+}
+.lr-chat-close {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.lr-chat-log {
+  flex: 1;
+  overflow: auto;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.lr-chat-msg {
+  max-width: 92%;
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  line-height: 1.45;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+}
+.lr-chat-msg a { color: #1F3A2E; }
+.lr-chat-msg.user {
+  align-self: flex-end;
+  background: #1F3A2E;
+  color: #F7F6F2;
+}
+.lr-chat-msg.user a { color: #F7F6F2; }
+.lr-chat-msg.assistant { align-self: flex-start; background: #fff; border: 1px solid #E4E0D6; }
+.lr-chat-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.lr-chat-chips button {
+  min-height: 44px;
+  border: 1px solid #C5CFC6;
+  border-radius: 999px;
+  background: #fff;
+  color: #1F3A2E;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.lr-chat-typing { align-self: flex-start; color: #4A564F; font-size: 0.88rem; }
+.lr-chat-form {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.65rem;
+  border-top: 1px solid #E4E0D6;
+  background: #fff;
+}
+.lr-chat-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid #D9D3C8;
+  border-radius: 999px;
+  padding: 0 0.8rem;
+  font-size: 16px;
+  background: #fff;
+  color: #1C2420;
+}
+.lr-chat-form button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  background: #1F3A2E;
+  color: #F7F6F2;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body[data-site] .lr-chat-btn {
+  bottom: calc(var(--lr-bar, 4.75rem) + env(safe-area-inset-bottom) + 0.75rem);
+}
+body[data-site] .lr-chat-panel {
+  bottom: calc(var(--lr-bar, 4.75rem) + env(safe-area-inset-bottom) + 4.4rem);
+}
+body.features-page .lr-chat-btn {
+  bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+body.features-page .lr-chat-panel {
+  bottom: calc(6.5rem + env(safe-area-inset-bottom) + 3.6rem);
+}
+
+@media (min-width: 900px) {
+  body[data-site] .lr-chat-btn {
+    bottom: max(0.85rem, env(safe-area-inset-bottom));
+  }
+  body[data-site] .lr-chat-panel {
+    bottom: calc(4.6rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 640px) {
+  .lr-chat-panel {
+    left: 0;
+    right: 0;
+    width: auto;
+    height: min(78dvh, calc(100dvh - var(--lr-bar, 0px) - 1rem));
+    border-radius: 16px 16px 0 0;
+    bottom: 0;
+  }
+  body[data-site] .lr-chat-panel {
+    bottom: calc(var(--lr-bar, 4.75rem) + env(safe-area-inset-bottom));
+    height: min(72dvh, calc(100dvh - var(--lr-bar, 4.75rem) - 1rem));
+  }
+  body.features-page .lr-chat-panel {
+    bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    height: min(70dvh, calc(100dvh - 6.5rem));
+  }
+}

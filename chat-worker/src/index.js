@@ -1,0 +1,148 @@
+import knowledge from "./knowledge.md";
+
+const PRIMARY_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const FALLBACK_MODEL = "@cf/meta/llama-3.1-8b-instruct";
+const MAX_MESSAGES = 12;
+const MAX_CHARS = 1000;
+const MAX_TOKENS = 400;
+const RATE_LIMIT = 20;
+const RATE_WINDOW_MS = 10 * 60 * 1000;
+
+const hits = new Map();
+
+const SYSTEM = `You are Ask Life Root, the assistant on myliferoot.com for Life Root LLC.
+Be friendly, concise, and use plain words.
+Answer only about Life Root and about websites, hosting, and the services described below.
+Never invent prices, policies, hours, revision counts, or promises that are not in the knowledge.
+If you are unsure, say so and point the person to the Ask a Question form (https://myliferoot.com/#question), the phone (631) 880-5003, or websitehostingroot@gmail.com.
+When someone wants to buy or start a site, point them to the Features page (https://myliferoot.com/features/) and the Place an Order form (https://myliferoot.com/#order).
+Never ask for or accept payment information, card numbers, or bank details.
+Do not mention any other company or business.
+Anyone can get a website from Life Root, not only a business.
+Use markdown links when you share a Life Root page.
+
+Knowledge:
+${knowledge}`;
+
+function allowedOrigin(origin) {
+  if (!origin) return "";
+  if (origin === "https://myliferoot.com" || origin === "https://www.myliferoot.com") return origin;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return origin;
+  return "";
+}
+
+function corsHeaders(origin) {
+  const allow = allowedOrigin(origin);
+  const headers = {
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+  if (allow) headers["Access-Control-Allow-Origin"] = allow;
+  return headers;
+}
+
+function json(body, status, origin) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...corsHeaders(origin),
+    },
+  });
+}
+
+function clientIp(request) {
+  return request.headers.get("CF-Connecting-IP") || "unknown";
+}
+
+function rateLimited(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((time) => now - time < RATE_WINDOW_MS);
+  if (recent.length >= RATE_LIMIT) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) {
+    for (const [key, times] of hits) {
+      if (!times.some((time) => now - time < RATE_WINDOW_MS)) hits.delete(key);
+    }
+  }
+  return false;
+}
+
+function cleanMessages(input) {
+  if (!Array.isArray(input)) return [];
+  return input
+    .filter((item) => item && (item.role === "user" || item.role === "assistant"))
+    .map((item) => ({
+      role: item.role,
+      content: String(item.content || "").slice(0, MAX_CHARS).trim(),
+    }))
+    .filter((item) => item.content)
+    .slice(-MAX_MESSAGES);
+}
+
+function replyText(result) {
+  if (!result) return "";
+  if (typeof result === "string") return result.trim();
+  if (typeof result.response === "string") return result.response.trim();
+  if (result.result && typeof result.result.response === "string") return result.result.response.trim();
+  return "";
+}
+
+async function ask(env, messages) {
+  const payload = {
+    messages: [{ role: "system", content: SYSTEM }, ...messages],
+    max_tokens: MAX_TOKENS,
+  };
+  try {
+    return replyText(await env.AI.run(PRIMARY_MODEL, payload));
+  } catch (error) {
+    const fallback = replyText(await env.AI.run(FALLBACK_MODEL, payload));
+    if (!fallback) throw error;
+    return fallback;
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("Origin") || "";
+    if (request.method === "OPTIONS") {
+      if (!allowedOrigin(origin)) return new Response(null, { status: 403 });
+      return new Response(null, { status: 204, headers: corsHeaders(origin) });
+    }
+
+    const url = new URL(request.url);
+    if (request.method !== "POST" || url.pathname !== "/chat") {
+      return json({ error: "Not found" }, 404, origin);
+    }
+    if (!allowedOrigin(origin)) return json({ error: "Origin not allowed" }, 403, origin);
+    if (rateLimited(clientIp(request))) {
+      return json({ error: "Too many messages. Please try again in a few minutes." }, 429, origin);
+    }
+
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return json({ error: "Send JSON." }, 400, origin);
+    }
+
+    const messages = cleanMessages(body.messages);
+    if (!messages.length || messages[messages.length - 1].role !== "user") {
+      return json({ error: "Send a user message." }, 400, origin);
+    }
+
+    try {
+      const reply = await ask(env, messages);
+      if (!reply) return json({ error: "No reply." }, 502, origin);
+      return json({ reply }, 200, origin);
+    } catch {
+      return json({ error: "The assistant is unavailable right now." }, 502, origin);
+    }
+  },
+};

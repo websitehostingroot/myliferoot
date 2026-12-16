@@ -9,6 +9,8 @@
  *                Example: "+16318805003".
  * formEndpoint   The Formspree URL the homepage draft form POSTs to.
  *                Set it to "" and the form opens the visitor's email app instead.
+ * chatEndpoint   The Cloudflare Worker URL for the Ask Life Root chat.
+ *                Leave it "" and the chat button is not added to the page.
  *
  * policy         Billing and cancellation wording shown on the homepage.
  *                Plans renew on each client's signup date. The same sentences
@@ -23,6 +25,7 @@ export const site = {
   phone: "(631) 880-5003",
   phoneTel: "+16318805003",
   formEndpoint: "https://formspree.io/f/xnpvpbre",
+  chatEndpoint: "",
   policy: {
     plansIntro: "Plans renew monthly on your signup date.",
     billingTitle: "Monthly Renewal",
