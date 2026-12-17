@@ -95,13 +95,14 @@ If you paid for the website design, it is yours to keep. Life Root does not send
 
 ## Sample templates
 
-The homepage has five sample templates. The names and photos inside are samples. A bar on each demo lets you switch between them and go back to Life Root.
+The homepage has six sample templates. The names and photos inside are samples. A bar on each demo lets you switch between them and go back to Life Root.
 
 - Restaurant: https://myliferoot.com/restaurant/
 - Yard Service: https://myliferoot.com/yards/
 - Real Estate: https://myliferoot.com/halden/
 - Family Law: https://myliferoot.com/rowe/
 - Vintage Store: https://myliferoot.com/wren/
+- Children's Daycare: https://myliferoot.com/daycare/
 
 ## Features page
 

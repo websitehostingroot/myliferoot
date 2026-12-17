@@ -17,7 +17,8 @@
 ::view-transition-group(vt-yards),
 ::view-transition-group(vt-halden),
 ::view-transition-group(vt-rowe),
-::view-transition-group(vt-wren) {
+::view-transition-group(vt-wren),
+::view-transition-group(vt-daycare) {
   animation-duration: 680ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

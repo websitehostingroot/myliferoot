@@ -1,0 +1,164 @@
+@import "../src/transitions.css";
+@import "../src/widgets.css";
+
+:root {
+  --bg: #FFFDF7;
+  --ink: #2C3338;
+  --muted: #5C6560;
+  --paper: #FFFFFF;
+  --accent: #E86B5C;
+  --line: #F3E4C4;
+  --btn: #FF7A6E;
+  --btn-hover: #F06458;
+  --btn-ink: #FFFFFF;
+  --serif: "Fredoka", "Avenir Next", sans-serif;
+  --sans: "Nunito", "Avenir Next", sans-serif;
+  --radius: 22px;
+  --header-h: 68px;
+  --sun: #FFD15C;
+  --sky: #7EC8E3;
+  --coral: #FF8B7B;
+  --leaf: #7BC67E;
+}
+
+body { overflow-x: clip; }
+h1, h2, h3 { font-weight: 600; }
+.kicker { color: #C46B4A; letter-spacing: 0.12em; }
+.lede { color: var(--muted); font-size: 1.08rem; }
+.field > span {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+input, select, textarea { font-size: 16px; }
+
+.hero { padding: 1.2rem 0 0.4rem; }
+.hero-grid {
+  display: grid;
+  gap: 1.2rem;
+  align-items: center;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4.6rem);
+  line-height: 1.02;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.scene-frame {
+  background: #E7F6FB;
+  border-radius: 32px;
+  overflow: hidden;
+}
+.vt-hero { view-transition-name: vt-daycare; }
+.scene { display: block; width: 100%; height: auto; }
+.float { animation: bob 5.5s ease-in-out infinite; }
+.float-late { animation-delay: -2s; }
+.plane { animation-duration: 4.5s; }
+.rays { transform-box: fill-box; transform-origin: center; animation: spin 16s linear infinite; }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.section { padding: 2.6rem 0; }
+.section-head { max-width: 36rem; margin-bottom: 1.2rem; }
+.section-head h2 { margin: 0 0 0.4rem; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.band { background: #FFF6DE; }
+
+.cards, .why {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.play-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 1rem 1rem 1.1rem;
+  box-shadow: 0 10px 24px rgba(255, 180, 120, 0.12);
+}
+.play-card h3 { margin: 0.35rem 0 0.15rem; font-size: 1.35rem; }
+.play-card p { margin: 0; color: var(--muted); }
+.play-card .age { color: var(--ink); font-weight: 700; margin-bottom: 0.25rem; }
+.play-card svg { width: 56px; height: 56px; display: block; }
+.play-card.sky { background: #E7F6FB; }
+.play-card.sun { background: #FFF4CC; }
+.play-card.coral { background: #FFE4DE; }
+.play-card.leaf { background: #E7F6E4; }
+.play-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.play-card:hover { transform: translateY(-6px); }
+.play-card:active { transform: translateY(-2px) scale(0.99); }
+
+.rhythm {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+.rhythm li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 0.8rem;
+  align-items: center;
+  background: #fff;
+  border-radius: 22px;
+  padding: 0.75rem 0.9rem;
+}
+.rhythm svg { width: 64px; height: 64px; }
+.rhythm h3 { margin: 0 0 0.15rem; font-size: 1.2rem; }
+.rhythm p { margin: 0; color: var(--muted); }
+
+.tour-grid { display: grid; gap: 1rem; align-items: start; }
+.tour-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 1rem;
+  border: 1px solid var(--line);
+}
+.hours-note { margin: 1rem 0 0; }
+.thanks h3 { margin: 0 0 0.4rem; }
+.thanks p { margin: 0 0 0.8rem; }
+
+.site-footer {
+  padding: 1.6rem 0 0.4rem;
+  color: var(--muted);
+}
+.footer-grid { display: grid; gap: 1rem; }
+.footer-grid strong { color: var(--ink); font-family: var(--serif); font-size: 1.15rem; }
+.fine { margin: 0.35rem 0 0; font-size: 0.92rem; }
+
+[data-rise].will-rise {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-rise].is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+@media (max-width: 700px) {
+  .scene { max-height: 185px; width: auto; margin-inline: auto; }
+  .scene-frame { display: flex; justify-content: center; }
+}
+
+@media (min-width: 800px) {
+  .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 2rem; }
+  .cards, .why { grid-template-columns: 1fr 1fr; }
+  .tour-grid { grid-template-columns: 0.8fr 1.2fr; gap: 2rem; }
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float, .rays, .play-card { animation: none; transition: none; }
+  [data-rise].will-rise,
+  [data-rise].is-in { opacity: 1; transform: none; transition: none; }
+}

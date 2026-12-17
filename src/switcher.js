@@ -6,6 +6,7 @@ const NAMES = {
   halden: "Real Estate",
   rowe: "Family Law",
   wren: "Vintage Store",
+  daycare: "Children's Daycare",
 };
 
 if (!document.documentElement.classList.contains("is-embed") && document.body?.dataset.site) {

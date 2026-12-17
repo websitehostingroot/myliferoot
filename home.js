@@ -327,6 +327,7 @@ const templateNames = {
   "halden/": "vt-halden",
   "rowe/": "vt-rowe",
   "wren/": "vt-wren",
+  "daycare/": "vt-daycare",
 };
 
 function armTemplateLink(event) {

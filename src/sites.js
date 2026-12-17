@@ -35,10 +35,17 @@ export const sites = [
     kind: "Vintage shop",
     path: "wren/",
   },
+  {
+    id: "daycare",
+    label: "Children's Daycare",
+    name: "Little Sunbeams Daycare",
+    kind: "Daycare",
+    path: "daycare/",
+  },
 ];
 
 export function rootPrefix() {
   const path = location.pathname;
-  if (/\/(restaurant|yards|halden|rowe|wren)(\/|$)/.test(path)) return "../";
+  if (/\/(restaurant|yards|halden|rowe|wren|daycare)(\/|$)/.test(path)) return "../";
   return "./";
 }
