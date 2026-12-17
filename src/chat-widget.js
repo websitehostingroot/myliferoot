@@ -1,7 +1,8 @@
 import { site } from "../site.config.js";
 
 const STORE = "lr-chat";
-const GREETING = "Hi! Ask me anything about Life Root websites, prices, or plans.";
+const GREETING = "Hi, I'm Sprocket, Life Root's assistant. Ask me about websites, pricing, plans, or how to get started.";
+const AVATAR = new URL("../assets/images/sprocket.png", import.meta.url).href;
 const CHIPS = [
   "What does a website cost?",
   "What is in a monthly plan?",
@@ -24,17 +25,23 @@ function mountChat(url) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "lr-chat-btn";
-  button.textContent = "Ask";
-  button.setAttribute("aria-label", "Ask Life Root");
+  button.innerHTML = `<img src="${AVATAR}" alt="" width="256" height="256">`;
+  button.setAttribute("aria-label", "Ask Sprocket");
   button.setAttribute("aria-expanded", "false");
 
   const panel = document.createElement("section");
   panel.className = "lr-chat-panel";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Ask Life Root");
+  panel.setAttribute("aria-label", "Ask Sprocket");
   panel.innerHTML = `
     <div class="lr-chat-head">
-      <h2>Ask Life Root</h2>
+      <div class="lr-chat-who">
+        <span class="lr-chat-face"><img src="${AVATAR}" alt="" width="256" height="256"></span>
+        <div>
+          <h2>Ask Sprocket</h2>
+          <p>Life Root Assistant</p>
+        </div>
+      </div>
       <button type="button" class="lr-chat-close" aria-label="Close">×</button>
     </div>
     <div class="lr-chat-log"></div>

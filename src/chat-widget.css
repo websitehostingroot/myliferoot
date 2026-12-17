@@ -16,10 +16,33 @@
   background: #1F3A2E;
   color: #F7F6F2;
   font-family: "Sora", "Avenir Next", sans-serif;
-  font-size: 1.35rem;
-  font-weight: 600;
+  padding: 0;
+  overflow: hidden;
+  line-height: 0;
   box-shadow: 0 10px 24px rgba(31, 58, 46, 0.22);
   cursor: pointer;
+}
+.lr-chat-btn img,
+.lr-chat-face img {
+  display: block;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center top;
+}
+.lr-chat-who {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.lr-chat-face {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex: none;
+  background: #F7F6F2;
 }
 .lr-chat-panel {
   position: fixed;
@@ -47,12 +70,20 @@
   background: #1F3A2E;
   color: #F7F6F2;
 }
-.lr-chat-head h2 {
+.lr-chat-head h2,
+.lr-chat-head p {
   margin: 0;
+}
+.lr-chat-head h2 {
   font-family: "Sora", "Avenir Next", sans-serif;
   font-size: 1.05rem;
   font-weight: 600;
   color: #F7F6F2;
+}
+.lr-chat-head p {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #E4E0D6;
 }
 .lr-chat-close {
   min-width: 44px;
