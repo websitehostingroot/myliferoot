@@ -2,7 +2,7 @@ import { site } from "../site.config.js";
 
 const STORE = "lr-chat";
 const GREETING = "Hi, I'm Sprocket, Life Root's assistant. Ask me about websites, pricing, plans, or how to get started.";
-const AVATAR = new URL("../assets/images/sprocket.png", import.meta.url).href;
+const AVATAR = new URL("../assets/images/sprocket.png", import.meta.url).href + "?v=2";
 const CHIPS = [
   "What does a website cost?",
   "What is in a monthly plan?",
