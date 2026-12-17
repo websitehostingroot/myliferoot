@@ -183,6 +183,24 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 .hours-pick input { width: 100%; min-height: 44px; accent-color: var(--pine); }
 #plus-from { font-family: var(--sans); font-size: 0.85rem; font-weight: 500; color: var(--muted); }
 .plan-note { margin: 0.85rem 0 0; }
+.addon-picks { border: 0; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.addon-picks legend {
+  padding: 0;
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.addon-picks label { display: flex; gap: 0.55rem; align-items: flex-start; min-height: 44px; font-size: 0.95rem; }
+.addon-picks input { width: 1.15rem; height: 1.15rem; margin-top: 0.2rem; flex: none; accent-color: var(--pine); }
+.legal { padding-bottom: 3rem; }
+.legal h1, .legal h2 { color: var(--pine); }
+.legal h1 { margin: 0 0 0.35rem; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.legal h2 { margin: 1.35rem 0 0.35rem; font-size: 1.2rem; }
+.legal p, .legal li { max-width: 65ch; }
+.legal ul { margin: 0.3rem 0 0.7rem; padding-left: 1.1rem; }
+.legal .back { color: var(--pine); }
 .plan-note a, .fine a { color: var(--pine); }
 
 .folds { border-top: 1px solid var(--line); }
@@ -251,7 +269,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
   .steps li { grid-template-columns: 1fr; }
   .price-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
-  #care .price-grid { grid-template-columns: 1fr 1fr; }
+  #care .price-grid, #addons .price-grid { grid-template-columns: 1fr 1fr; }
   .contact-split { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 }

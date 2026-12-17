@@ -75,6 +75,13 @@ document.querySelectorAll("[data-website], [data-plan]").forEach((link) => {
   });
 });
 
+document.querySelectorAll("[data-addon]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const box = orderForm?.querySelector(`input[name="addons"][value="${link.dataset.addon}"]`);
+    if (box) box.checked = true;
+  });
+});
+
 function setError(form, name, message) {
   const slot = form.querySelector(`[data-error-for="${name}"]`);
   if (slot) slot.textContent = message || "";
@@ -260,6 +267,7 @@ if (orderForm) {
       `Monthly plan: ${payload.get("monthly_plan")}`,
       `Current website: ${payload.get("website") || "(none)"}`,
       `Features:\n${payload.get("features") || "(none)"}`,
+      `Additional services: ${payload.getAll("addons").join(", ") || "(none)"}`,
       "",
       String(payload.get("message") || ""),
     ],
@@ -308,11 +316,11 @@ const plusFrom = document.getElementById("plus-from");
 if (plusRange && plusPrice && plusHours) {
   const showPlus = () => {
     const hours = Number(plusRange.value);
-    const price = 99.99 + 60 * (hours - 6);
+    const price = 99.99 + 60 * (hours - 4);
     plusHours.textContent = String(hours);
-    plusPrice.textContent = `$${price.toFixed(2)}`;
+    plusPrice.textContent = price.toLocaleString("en-US", { style: "currency", currency: "USD" });
     plusRange.setAttribute("aria-valuenow", String(hours));
-    if (plusFrom) plusFrom.hidden = hours !== 7;
+    if (plusFrom) plusFrom.hidden = hours !== 5;
   };
   plusRange.addEventListener("input", showPlus);
   showPlus();

@@ -10,11 +10,14 @@ Features catalog: https://myliferoot.com/features/
 Prices: https://myliferoot.com/#packages
 Monthly plans: https://myliferoot.com/#care
 Policies: https://myliferoot.com/#policies
+Additional Services: https://myliferoot.com/#addons
+Privacy Policy: https://myliferoot.com/privacy/
+Terms of Service: https://myliferoot.com/terms/
 
 How it works:
-1. Tell Life Root about the project.
-2. Life Root prepares a free draft, a real site you can click through, with your name on it.
-3. You choose what happens next. If you want to go ahead, Life Root publishes it. If it is not the right fit, you do not pay.
+1. Pick Your Style and Features. Browse templates, check off features, and submit an order.
+2. Review Your Draft. Life Root builds the custom site and refines it with feedback.
+3. Launch and Relax. Life Root connects the domain and handles hosting, updates, and bug fixes.
 
 You see a working draft before you pay anything, and you only pay if you decide to buy. A draft is usually ready within two weeks of the first conversation. Launch depends on photos, words, and how many revisions you use.
 
@@ -36,6 +39,8 @@ Includes a free draft first, then up to 10 revisions.
 
 The build is a one-time project: the design, the build, and the revisions that come with the package. It is priced flat so there are no hourly surprises. You know the price up front. After the included revisions, the site is released.
 
+No Upfront Option: $0 down and $119.99 per month, with a 12-month minimum, for a Basic Website plus Standard hosting and care. Storefronts are quoted separately.
+
 ## Monthly plans
 
 When you buy a website, you can choose one of the four monthly plans, or Design Only. Plans renew monthly on the signup date. Each successful charge pays for that month. A plan is not a new website. A brand-new site or a large new feature is a separate quote.
@@ -47,18 +52,20 @@ No monthly work hours included. Changes are billed at $75 per hour.
 
 Standard is $49.99 per month.
 Everything in Basic.
-2 hours of work per month for updates, changes, and improvements.
+1 hour of work per month for updates, changes, and improvements.
 
 Premium is $99.99 per month.
-Everything in Standard, but with 6 hours of work per month for updates, changes, and improvements instead of 2.
+Everything in Standard, but with 4 hours of work per month for updates, changes, and improvements instead of 1.
 A custom AI agent on the site, tailored to you, within fair use.
 
-Premium+ starts at $159.99 per month, which is 7 hours.
+Premium+ starts at $159.99 per month, which is 5 hours.
 Everything in Premium.
-Add extra monthly hours, up to 20 hours per month in total.
-Pricing is $99.99 plus $60 for each extra hour above 6.
-Example: 10 hours per month is $339.99. The full 20 hours is $939.99.
-Formula: price = 99.99 + 60 * (hours - 6), for hours from 7 through 20.
+Add extra monthly hours, from 5 up to 20 hours per month in total.
+Pricing is $99.99 plus $60 for each extra hour above 4.
+Example: 5 hours per month is $159.99. 10 hours per month is $459.99. The full 20 hours is $1,059.99.
+Formula: price = 99.99 + 60 * (hours - 4), for hours from 5 through 20.
+
+Annual prepay: pay for 10 months, get 12. That saves 2 months when a plan is billed once a year.
 
 Design Only has no monthly plan.
 You pay only for the website design. There is no hosting and no maintenance service with this choice.
@@ -67,7 +74,7 @@ Hosting means the website lives on a server that keeps it online 24/7. Visitors 
 
 ## Monthly work hours
 
-Standard includes 2 hours of work per month, Premium includes 6, and Premium+ includes from 7 up to 20. Hours cover updates, changes, and improvements to the website, such as new text, photos, pages, sections, or features. Time is tracked in 15-minute steps. Unused hours do not carry over to the next month. Bug fixes are always free and never count against the hours. Work beyond the monthly hours, or any changes on the Basic plan, is billed at $75 per hour, and Life Root always tells you the estimate first. Large projects, such as a full redesign or a new online store, are quoted separately.
+Standard includes 1 hour of work per month, Premium includes 4, and Premium+ includes from 5 up to 20. Hours cover updates, changes, and improvements to the website, such as new text, photos, pages, sections, or features. Time is tracked in 15-minute steps. Unused hours do not carry over to the next month. Bug fixes are always free and never count against the hours. Work beyond the monthly hours, or any changes on the Basic plan, is billed at $75 per hour, and Life Root always tells you the estimate first. Large projects, such as a full redesign or a new online store, are quoted separately.
 
 A bug is something wrong with Life Root's design or work. A change or an improvement is separate from a bug fix. Any bug can be fixed any time, on any monthly plan. There is no time limit.
 
@@ -93,6 +100,18 @@ Securing a domain. The website needs a domain name (like yourname.com). Look on 
 
 If you paid for the website design, it is yours to keep. Life Root does not send the files automatically. You can request a copy any time, and Life Root will send it.
 
+## Additional Services
+
+These are optional and sit outside day-to-day hosting. See https://myliferoot.com/#addons.
+
+Standalone AI Chat Assistant is $49 per month. It is a custom assistant, in the style of Sprocket, for any existing website, trained on that site's own information. Answers come only from information the client supplies. Fair-use limits apply. Life Root LLC is not liable if a visitor misreads or relies on an AI answer.
+
+Google Business Profile and Local SEO Starter is $249 one time. It covers tidying the Google listing, matching page details and a sitemap, lightweight analytics, and a printable review QR card.
+
+Domain and Branded Email Setup is $129 one time. It is email on the client's own domain, with Google Workspace or Microsoft 365, plus DNS, SPF, and DKIM.
+
+Custom Booking and Lead Capture Setup is quoted for what is needed. It is a booking flow or a lead form beyond a typical website. Life Root agrees on the price before any work.
+
 ## Sample templates
 
 The homepage has six sample templates. The names and photos inside are samples. A bar on each demo lets you switch between them and go back to Life Root.
@@ -115,6 +134,6 @@ A visitor can select effects on that page. The picks are saved on their device a
 ## Contact forms
 
 Ask a Question is for questions about websites, plans, or how it works. Fields are name, email, optional phone, and the question.
-Place an Order is the order form: name, optional project name, email, optional phone, website package, monthly plan, optional current website, features, and a message. The more detail the better.
+Place an Order is the order form: name, optional project name, email, optional phone, website package (including the $0-down Basic Website plus Standard plan), monthly plan, optional current website, features, optional Additional Services, and a message. The more detail the better.
 
-There is no charge from either form.
+There is no charge from either form. The forms are sent through Formspree. Ask Sprocket messages are processed through Cloudflare Workers AI so the assistant can answer. Life Root does not sell personal data. To ask for deletion, email websitehostingroot@gmail.com. The Privacy Policy is https://myliferoot.com/privacy/ and the Terms of Service are https://myliferoot.com/terms/.

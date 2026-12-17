@@ -2,7 +2,7 @@ import { site } from "../site.config.js";
 
 const STORE = "lr-chat";
 const GREETING = "Hi, I'm Sprocket, Life Root's assistant. Ask me about websites, pricing, plans, or how to get started.";
-const AVATAR = new URL("../assets/images/sprocket.png", import.meta.url).href + "?v=2";
+const AVATAR = new URL("../assets/images/sprocket.png", import.meta.url).href + "?v=3";
 const CHIPS = [
   "What does a website cost?",
   "What is in a monthly plan?",
@@ -19,7 +19,7 @@ function mountChat(url) {
   document.head.append(fonts);
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("./chat-widget.css", import.meta.url).href;
+  css.href = new URL("./chat-widget.css", import.meta.url).href + "?v=3";
   document.head.append(css);
 
   const button = document.createElement("button");

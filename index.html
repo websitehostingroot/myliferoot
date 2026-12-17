@@ -60,26 +60,26 @@
           </div>
           <p class="hero-phone"><a data-bind="phone" href="tel:+16318805003">(631) 880-5003</a></p>
         </div>
-        <ol class="steps" aria-label="How it works">
+        <ol class="steps" aria-label="How It Works">
           <li>
             <span>1</span>
             <div>
-              <h2>Tell Us About Your Project</h2>
-              <p>A few words on what you'd like to share, who you hope will visit, and whether you already have a site.</p>
+              <h2>Pick Your Style &amp; Features</h2>
+              <p>Browse templates, check off features you like, and submit your order.</p>
             </div>
           </li>
           <li>
             <span>2</span>
             <div>
-              <h2>We'll Prepare a Free Draft</h2>
-              <p>A real site you can click through, with your name on it.</p>
+              <h2>Review Your Draft</h2>
+              <p>We build your custom site and refine it with your feedback.</p>
             </div>
           </li>
           <li>
             <span>3</span>
             <div>
-              <h2>You Choose What Happens Next</h2>
-              <p>If you'd like to go ahead, we'll publish it. If it isn't the right fit, you don't pay.</p>
+              <h2>Launch &amp; Relax</h2>
+              <p>We connect your domain and handle hosting, updates, and bug fixes.</p>
             </div>
           </li>
         </ol>
@@ -190,6 +190,13 @@
             <a class="btn secondary" href="#order" data-website="custom">Tell Us What You Need</a>
           </article>
         </div>
+        <article class="price-card design-only" data-reveal>
+          <div>
+            <h3>No Upfront Option</h3>
+            <p>$0 down, $119.99 per month, with a 12-month minimum. That covers a Basic Website plus Standard hosting and care. Storefronts are quoted separately.</p>
+          </div>
+          <a class="btn secondary" href="#order" data-website="zero-down" data-plan="standard">Ask About $0 Down</a>
+        </article>
       </div>
     </section>
 
@@ -215,7 +222,7 @@
             <p class="amount"><span>$49.99</span> <small>/ month</small></p>
             <ul>
               <li>Everything in Basic</li>
-              <li>2 hours of work per month for updates, changes, and improvements</li>
+              <li>1 hour of work per month for updates, changes, and improvements</li>
             </ul>
           </article>
           <article class="price-card is-featured" data-reveal>
@@ -223,7 +230,7 @@
             <p class="amount"><span>$99.99</span> <small>/ month</small></p>
             <ul>
               <li>Everything in Standard</li>
-              <li>6 hours of work per month for updates, changes, and improvements</li>
+              <li>4 hours of work per month for updates, changes, and improvements</li>
               <li>A custom AI agent on your site, tailored to you, within fair use</li>
             </ul>
           </article>
@@ -232,16 +239,17 @@
             <p class="amount"><span id="plus-from">From </span><span id="plus-price">$159.99</span> <small>/ month</small></p>
             <ul>
               <li>Everything in Premium</li>
-              <li>Add extra monthly hours, up to 20 hours per month in total</li>
-              <li>Pricing: $99.99 plus $60 for each extra hour above 6</li>
+              <li>Add extra monthly hours, from 5 up to 20 hours per month</li>
+              <li>Pricing: $99.99 plus $60 for each extra hour above 4</li>
             </ul>
             <label class="hours-pick">
-              <span>Hours <output id="plus-hours" for="plus-range">7</output></span>
-              <input id="plus-range" type="range" min="7" max="20" step="1" value="7" aria-label="Hours per Month">
+              <span>Hours <output id="plus-hours" for="plus-range">5</output></span>
+              <input id="plus-range" type="range" min="5" max="20" step="1" value="5" aria-label="Hours per Month">
             </label>
-            <p class="fine">Example: 10 hours per month is $339.99. The full 20 hours is $939.99.</p>
+            <p class="fine">Example: 10 hours per month is $459.99. The full 20 hours is $1,059.99.</p>
           </article>
         </div>
+        <p class="fine plan-note"><strong>Pay for 10 Months, Get 12.</strong> Save 2 months when a plan is billed once a year.</p>
         <article class="price-card design-only" data-reveal>
           <div>
             <h3>Design Only <span class="amount-inline">No Monthly Plan</span></h3>
@@ -253,7 +261,43 @@
       </div>
     </section>
 
-    <section class="section band" id="policies">
+    <section class="section band" id="addons">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Beyond Hosting</p>
+          <h2>Additional Services</h2>
+          <p class="lede">Optional help that sits outside day-to-day hosting. Add one, or skip them.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card" data-reveal>
+            <h3>Standalone AI Chat Assistant</h3>
+            <p class="amount"><span>$49</span> <small>/ month</small></p>
+            <p>A custom assistant, in the style of Sprocket, for any existing website. It is trained on your own information.</p>
+            <a class="btn secondary" href="#order" data-addon="ai-chat">Add Chat Assistant</a>
+          </article>
+          <article class="price-card" data-reveal>
+            <h3>Google Business Profile &amp; Local SEO Starter</h3>
+            <p class="amount"><span>$249</span> <small>one time</small></p>
+            <p>We tidy your Google listing, add matching page details and a sitemap, set up lightweight analytics, and print a review QR card.</p>
+            <a class="btn secondary" href="#order" data-addon="local-seo">Add Local SEO</a>
+          </article>
+          <article class="price-card" data-reveal>
+            <h3>Domain &amp; Branded Email Setup</h3>
+            <p class="amount"><span>$129</span> <small>one time</small></p>
+            <p>Email on your own domain, with Google Workspace or Microsoft 365, plus DNS, SPF, and DKIM.</p>
+            <a class="btn secondary" href="#order" data-addon="branded-email">Add Branded Email</a>
+          </article>
+          <article class="price-card" data-reveal>
+            <h3>Custom Booking &amp; Lead Capture Setup</h3>
+            <p class="amount"><span>Quote</span></p>
+            <p>A booking flow or a lead form built for what you need. We agree on the price before any work.</p>
+            <a class="btn secondary" href="#order" data-addon="booking">Ask for a Quote</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="policies">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <p class="kicker">Policies</p>
@@ -279,7 +323,7 @@
           </details>
           <details class="fold">
             <summary data-policy="hoursTitle">Monthly Work Hours</summary>
-            <p data-policy="hours">Standard includes 2 hours of work per month, Premium includes 6, and Premium+ includes from 7 up to 20. Hours cover updates, changes, and improvements to your website, such as new text, photos, pages, sections, or features. Time is tracked in 15-minute steps. Unused hours do not carry over to the next month. Bug fixes are always free and never count against your hours. Work beyond your monthly hours, or any changes on the Basic plan, is billed at $75 per hour, and we always tell you the estimate first. Large projects, such as a full redesign or a new online store, are quoted separately.</p>
+            <p data-policy="hours">Standard includes 1 hour of work per month, Premium includes 4, and Premium+ includes from 5 up to 20. Hours cover updates, changes, and improvements to your website, such as new text, photos, pages, sections, or features. Time is tracked in 15-minute steps. Unused hours do not carry over to the next month. Bug fixes are always free and never count against your hours. Work beyond your monthly hours, or any changes on the Basic plan, is billed at $75 per hour, and we always tell you the estimate first. Large projects, such as a full redesign or a new online store, are quoted separately.</p>
           </details>
           <details class="fold">
             <summary>Upgrading a Plan</summary>
@@ -330,7 +374,7 @@
           </details>
           <details class="faq fold">
             <summary>What Does the Monthly Plan Pay For?</summary>
-            <p>Your monthly plan pays for the domain name and the server that hosts the website. Basic ($29.99) adds bug fixes and includes no monthly work hours (changes billed at $75 per hour). Standard ($49.99) includes 2 hours of work per month. Premium ($99.99) includes 6 hours of work per month and a custom AI agent on your site, within fair use. Premium+ starts at $159.99 for 7 hours and can go up to 20. A plan is not a new website. A brand-new site or a large new feature is a separate quote.</p>
+            <p>Your monthly plan pays for the domain name and the server that hosts the website. Basic ($29.99) adds bug fixes and includes no monthly work hours (changes billed at $75 per hour). Standard ($49.99) includes 1 hour of work per month. Premium ($99.99) includes 4 hours of work per month and a custom AI agent on your site, within fair use. Premium+ starts at $159.99 for 5 hours and can go up to 20. A plan is not a new website. A brand-new site or a large new feature is a separate quote.</p>
           </details>
           <details class="faq fold">
             <summary>What Counts as a Bug Fix?</summary>
@@ -443,6 +487,7 @@
                   <option value="basic">Basic Website — $499.99</option>
                   <option value="storefront">Advanced Storefront — $999.99</option>
                   <option value="custom">Custom Website — Quote</option>
+                  <option value="zero-down">$0 Down — Basic Website + Standard Plan ($119.99/mo, 12-mo min)</option>
                 </select>
                 <small class="lrx-error" id="err-website-package" data-error-for="website_package"></small>
               </label>
@@ -467,6 +512,13 @@
                 <textarea name="features" id="features-field" rows="4" aria-describedby="features-hint" placeholder="Selected features show up here. You can edit this list."></textarea>
                 <small class="field-hint" id="features-hint">From the Features page. Edit or remove any line.</small>
               </label>
+              <fieldset class="field full addon-picks">
+                <legend>Additional Services</legend>
+                <label><input type="checkbox" name="addons" value="ai-chat"> Standalone AI Chat Assistant — $49/mo</label>
+                <label><input type="checkbox" name="addons" value="local-seo"> Google Business Profile &amp; Local SEO Starter — $249</label>
+                <label><input type="checkbox" name="addons" value="branded-email"> Domain &amp; Branded Email Setup — $129</label>
+                <label><input type="checkbox" name="addons" value="booking"> Custom Booking &amp; Lead Capture Setup — Quote</label>
+              </fieldset>
               <label class="field full">
                 <span>Message <abbr class="req" title="required">*</abbr></span>
                 <textarea name="message" required rows="5" aria-describedby="message-hint err-message" placeholder="What the project is, and what you'd like the site to do."></textarea>
@@ -506,7 +558,9 @@
         <a href="features/">Features</a><br>
         <a href="#packages">Packages</a><br>
         <a href="#policies">Policies</a><br>
-        <a href="#draft">Contact Us</a>
+        <a href="#draft">Contact Us</a><br>
+        <a href="privacy/">Privacy Policy</a><br>
+        <a href="terms/">Terms of Service</a>
       </div>
     </div>
   </footer>
@@ -525,6 +579,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
   <script src="src/scrolly.js" defer></script>
   <script type="module" src="home.js"></script>
-  <script type="module" src="src/chat-widget.js"></script>
+  <script type="module" src="src/chat-widget.js?v=3"></script>
 </body>
 </html>
