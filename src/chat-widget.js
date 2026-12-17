@@ -9,6 +9,26 @@ const CHIPS = [
   "How do I place an order?",
 ];
 
+function getPageContext() {
+  const headings = [...document.querySelectorAll("h1, h2")].filter((el) => !el.closest(".lr-chat-panel"));
+  let section = "";
+  let nearest = Infinity;
+  headings.forEach((el) => {
+    const distance = Math.abs(el.getBoundingClientRect().top);
+    if (distance < nearest) {
+      nearest = distance;
+      section = el.textContent.replace(/\s+/g, " ").trim().slice(0, 80);
+    }
+  });
+  return {
+    path: window.location.pathname,
+    title: document.title,
+    site: document.body?.dataset.site || "",
+    hash: window.location.hash || "",
+    section,
+  };
+}
+
 const endpoint = String(site.chatEndpoint || "").trim();
 if (endpoint) mountChat(endpoint);
 
@@ -145,7 +165,7 @@ function mountChat(url) {
       const response = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ messages: messages.slice(-12) }),
+        body: JSON.stringify({ messages: messages.slice(-12), page: getPageContext() }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.reply) throw new Error(data.error || "unavailable");
