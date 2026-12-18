@@ -106,11 +106,9 @@ These are optional and sit outside day-to-day hosting. See https://myliferoot.co
 
 Standalone AI Chat Assistant is $49 per month. It is a custom assistant, in the style of Sprocket, for any existing website, trained on that site's own information. Answers come only from information the client supplies. Fair-use limits apply. Life Root LLC is not liable if a visitor misreads or relies on an AI answer.
 
-Google Business Profile and Local SEO Starter is $249 one time. It covers tidying the Google listing, matching page details and a sitemap, lightweight analytics, and a printable review QR card.
+Google Business Profile and Local SEO Starter is $249 one time. SEO means search engine optimization: it helps people find the site when they search on Google. The service also covers tidying the Google listing, matching page details and a sitemap, lightweight analytics, and a printable review QR card.
 
 Domain and Branded Email Setup is $129 one time. It is email on the client's own domain, with Google Workspace or Microsoft 365, plus DNS, SPF, and DKIM.
-
-Custom Booking and Lead Capture Setup is quoted for what is needed. It is a booking flow or a lead form beyond a typical website. Life Root agrees on the price before any work.
 
 ## Sample templates
 

@@ -75,11 +75,49 @@ document.querySelectorAll("[data-website], [data-plan]").forEach((link) => {
   });
 });
 
+const addonMenu = document.getElementById("addon-menu");
+const addonSummary = document.getElementById("addon-summary");
+
+function refreshAddons() {
+  if (!addonSummary || !orderForm) return;
+  const count = orderForm.querySelectorAll('input[name="addons"]:checked').length;
+  addonSummary.textContent = count
+    ? `Additional Services (${count} selected)`
+    : "Additional Services (Optional)";
+}
+
+orderForm?.querySelectorAll('input[name="addons"]').forEach((box) => {
+  box.addEventListener("change", refreshAddons);
+});
+
 document.querySelectorAll("[data-addon]").forEach((link) => {
   link.addEventListener("click", () => {
     const box = orderForm?.querySelector(`input[name="addons"][value="${link.dataset.addon}"]`);
     if (box) box.checked = true;
+    if (addonMenu) addonMenu.open = true;
+    refreshAddons();
   });
+});
+
+const seoModal = document.getElementById("seo-modal");
+let seoReturn = null;
+function closeSeo() {
+  if (!seoModal || seoModal.hidden) return;
+  seoModal.hidden = true;
+  if (seoReturn) seoReturn.focus();
+}
+document.querySelectorAll("[data-seo-open]").forEach((button) => {
+  button.addEventListener("click", () => {
+    seoReturn = button;
+    seoModal.hidden = false;
+    seoModal.querySelector(".seo-dialog")?.focus();
+  });
+});
+seoModal?.addEventListener("click", (event) => {
+  if (event.target.closest("[data-seo-close]")) closeSeo();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeSeo();
 });
 
 function setError(form, name, message) {

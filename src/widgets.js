@@ -306,7 +306,6 @@ export function mountReviews(root, { storageKey, seed, title, lede }) {
   const mine = loadStore(storageKey, []);
   root.innerHTML = `
     <div class="section-head">
-      <p class="kicker">Reviews</p>
       <h2>${escape(title)}</h2>
       <p class="lede">${escape(lede)}</p>
       <p class="review-avg" aria-live="polite"></p>
