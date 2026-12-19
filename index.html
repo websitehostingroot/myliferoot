@@ -201,20 +201,26 @@
         <div class="section-head" data-reveal>
           <h2>Hosting and Maintenance</h2>
           <p class="lede">Hosting and maintenance is what keeps the website online and looked after. <span data-policy="plansIntro">Plans renew monthly on your signup date.</span> A plan is not a new website.</p>
+          <div class="bill-toggle" role="group" aria-label="Billing Period">
+            <button type="button" class="is-on" data-bill="monthly">Monthly</button>
+            <button type="button" data-bill="annual">Annual</button>
+          </div>
         </div>
         <div class="price-grid">
           <article class="price-card" data-reveal>
             <h3>Basic</h3>
-            <p class="amount"><span>$29.99</span> <small>/ month</small></p>
+            <p class="amount" data-monthly="29.99"><span>$29.99</span> <small>/ month</small></p>
             <ul>
               <li>Your domain name and the server that hosts your website</li>
               <li>Bug fixes any time, for problems in our design or our work</li>
               <li>No monthly work hours included (changes billed at $75 per hour)</li>
+              <li>A 1-page monthly site health report: uptime, speed score, and any fixes or hours used</li>
+              <li>Free change history and rollbacks, which never count against monthly hours</li>
             </ul>
           </article>
           <article class="price-card is-quiet" data-reveal>
             <h3>Standard</h3>
-            <p class="amount"><span>$49.99</span> <small>/ month</small></p>
+            <p class="amount" data-monthly="49.99"><span>$49.99</span> <small>/ month</small></p>
             <ul>
               <li>Everything in Basic</li>
               <li>1 hour of work per month for updates, changes, and improvements</li>
@@ -222,7 +228,7 @@
           </article>
           <article class="price-card is-featured" data-reveal>
             <h3>Premium</h3>
-            <p class="amount"><span>$99.99</span> <small>/ month</small></p>
+            <p class="amount" data-monthly="99.99"><span>$99.99</span> <small>/ month</small></p>
             <ul>
               <li>Everything in Standard</li>
               <li>4 hours of work per month for updates, changes, and improvements</li>
@@ -231,7 +237,7 @@
           </article>
           <article class="price-card" data-reveal>
             <h3>Premium+</h3>
-            <p class="amount"><span id="plus-from">From </span><span id="plus-price">$159.99</span> <small>/ month</small></p>
+            <p class="amount" data-monthly="159.99"><span id="plus-from">From </span><span id="plus-price">$159.99</span> <small>/ month</small></p>
             <ul>
               <li>Everything in Premium</li>
               <li>Add extra monthly hours, from 5 up to 20 hours per month</li>
@@ -244,7 +250,13 @@
             <p class="fine">Example: 10 hours per month is $459.99. The full 20 hours is $1,059.99.</p>
           </article>
         </div>
-        <p class="fine plan-note"><strong>Pay for 10 Months, Get 12.</strong> Save 2 months when a plan is billed once a year.</p>
+        <p class="fine plan-note" id="annual-note"><strong>Pay for 10 Months, Get 12.</strong> Save 2 months when a plan is billed once a year. That is 2 months free.</p>
+        <article class="price-card design-only" data-reveal>
+          <div>
+            <h3>Refer a Friend, Get a Free Month</h3>
+            <p>For every person you refer who signs up for a website and a hosting plan, you get 1 free month of hosting credited to your plan.</p>
+          </div>
+        </article>
         <article class="price-card design-only" data-reveal>
           <div>
             <h3>Design Only <span class="amount-inline">No Hosting</span></h3>
@@ -256,7 +268,75 @@
       </div>
     </section>
 
-    <section class="section band" id="addons">
+    <section class="section band" id="estimate">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Pricing Estimator</h2>
+          <p class="lede">Choose how you want to pay, then see what is due now and across the first year.</p>
+        </div>
+        <div class="compare">
+          <article class="price-card">
+            <h3>Pay Once</h3>
+            <p>Basic Website is $499.99 up front, then Standard hosting is $49.99 a month.</p>
+          </article>
+          <article class="price-card">
+            <h3>$0 Down</h3>
+            <p>$119.99 a month for 12 months minimum. That includes the Basic Website and Standard hosting and care. Storefronts are quoted separately.</p>
+          </article>
+        </div>
+        <form id="estimate-form" class="estimate-form">
+          <label class="field">
+            <span>Payment Option</span>
+            <select id="est-pay">
+              <option value="once">Pay Once</option>
+              <option value="zero">$0 Down</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Website</span>
+            <select id="est-tier">
+              <option value="basic">Basic Website — $499.99</option>
+              <option value="storefront">Advanced Storefront — $999.99</option>
+              <option value="custom">Custom — Quoted</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Hosting and Maintenance</span>
+            <select id="est-plan">
+              <option value="basic">Basic — $29.99 / month</option>
+              <option value="standard" selected>Standard — $49.99 / month</option>
+              <option value="premium">Premium — $99.99 / month</option>
+              <option value="premium-plus">Premium+ — from $159.99 / month</option>
+              <option value="design-only">Design Only</option>
+            </select>
+          </label>
+          <label class="field" id="est-hours-wrap" hidden>
+            <span>Premium+ Hours</span>
+            <input id="est-hours" type="range" min="5" max="20" step="1" value="5" aria-label="Premium+ Hours">
+            <output id="est-hours-out" for="est-hours">5</output>
+          </label>
+          <div class="bill-toggle" role="group" aria-label="Estimator Billing Period">
+            <button type="button" class="is-on" data-bill="monthly">Monthly</button>
+            <button type="button" data-bill="annual">Annual</button>
+          </div>
+          <fieldset class="addon-picks">
+            <legend>Additional Services</legend>
+            <label><input type="checkbox" value="ai-chat"> Standalone AI Chat Assistant — $49/mo</label>
+            <label><input type="checkbox" value="local-seo"> Google Business Profile — $249</label>
+            <label><input type="checkbox" value="branded-email"> Domain &amp; Branded Email Setup — $129</label>
+          </fieldset>
+          <p class="fine" id="est-note" hidden>Storefronts are quoted separately. $0 Down is the Basic Website with Standard hosting and care.</p>
+          <dl class="estimate-readout">
+            <div><dt>Due Upfront</dt><dd id="est-upfront">$499.99</dd></div>
+            <div><dt id="est-recurring-label">Monthly Cost</dt><dd id="est-recurring">$49.99</dd></div>
+            <div><dt>Estimated First-Year Total</dt><dd id="est-year">$1,099.87</dd></div>
+          </dl>
+          <button class="btn" type="button" id="estimate-order">Use These Choices</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="addons">
       <div class="wrap">
         <div class="section-head" data-reveal>
           <h2>Additional Services</h2>
@@ -524,6 +604,49 @@
           </form>
           <div id="draft-success" class="success" hidden></div>
         </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="checkup">
+      <div class="wrap">
+        <div class="form-card">
+          <h2>Free Site Checkup</h2>
+          <p class="lede">Link your current website. We'll review it and send back a free draft showing a new, upgraded look.</p>
+          <form id="checkup-form" class="contact-form" novalidate>
+            <p class="fine">A star marks a required field.</p>
+            <div class="form-grid">
+              <label class="field">
+                <span>Current Website <abbr class="req" title="required">*</abbr></span>
+                <input name="website" type="text" inputmode="url" placeholder="https://yoursite.com" required autocomplete="url" aria-describedby="err-c-website">
+                <small class="lrx-error" id="err-c-website" data-error-for="website"></small>
+              </label>
+              <label class="field">
+                <span>Name <abbr class="req" title="required">*</abbr></span>
+                <input name="name" required autocomplete="name" aria-describedby="err-c-name">
+                <small class="lrx-error" id="err-c-name" data-error-for="name"></small>
+              </label>
+              <label class="field">
+                <span>Email <abbr class="req" title="required">*</abbr></span>
+                <input name="email" type="email" required autocomplete="email" inputmode="email" aria-describedby="err-c-email">
+                <small class="lrx-error" id="err-c-email" data-error-for="email"></small>
+              </label>
+              <label class="field">
+                <span>Notes</span>
+                <textarea name="notes" rows="4" placeholder="Anything you'd like improved?"></textarea>
+              </label>
+            </div>
+            <p class="visually-hidden" aria-hidden="true">
+              <label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+            </p>
+            <input type="hidden" name="_subject" value="New Free Site Checkup Request — Life Root">
+            <input type="hidden" name="request_type" value="Free Site Checkup">
+            <div class="form-actions">
+              <button class="btn" type="submit">Request a Free Checkup</button>
+            </div>
+            <p class="lrx-error" id="checkup-error" role="alert"></p>
+          </form>
+          <div id="checkup-success" class="success" hidden></div>
         </div>
       </div>
     </section>

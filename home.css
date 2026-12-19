@@ -215,6 +215,44 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 .legal ul { margin: 0.3rem 0 0.7rem; padding-left: 1.1rem; }
 .legal .back { color: var(--pine); }
 .plan-note a, .fine a { color: var(--pine); }
+.bill-toggle { display: flex; gap: 0.4rem; margin-top: 0.8rem; }
+.bill-toggle button {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--pine);
+  font: inherit;
+  font-weight: 500;
+}
+.bill-toggle button.is-on { background: var(--pine); color: #F7F6F2; border-color: var(--pine); }
+.compare { display: grid; gap: 0.7rem; margin-bottom: 0.9rem; align-items: start; }
+.estimate-form {
+  display: grid;
+  gap: 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem;
+}
+.estimate-form .addon-picks { padding: 0; }
+.estimate-readout { display: grid; gap: 0.45rem; margin: 0; }
+.estimate-readout div { display: flex; justify-content: space-between; gap: 1rem; }
+.estimate-readout dt { color: var(--muted); }
+.estimate-readout dd { margin: 0; font-weight: 600; color: var(--pine); }
+#est-hours-wrap { display: grid; gap: 0.25rem; }
+#est-hours-wrap[hidden], #est-note[hidden] { display: none; }
+#checkup .form-card h2 { margin: 0 0 0.35rem; color: var(--pine); font-size: 1.35rem; }
+@media (min-width: 800px) {
+  .compare { grid-template-columns: 1fr 1fr; }
+  .estimate-form { grid-template-columns: 1fr 1fr; }
+  .estimate-form .bill-toggle,
+  .estimate-form .addon-picks,
+  .estimate-form .estimate-readout,
+  .estimate-form #est-note,
+  .estimate-form #estimate-order { grid-column: 1 / -1; }
+}
 
 .folds { border-top: 1px solid var(--line); }
 .fold { border-bottom: 1px solid var(--line); }

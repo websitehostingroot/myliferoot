@@ -65,7 +65,17 @@ Pricing is $99.99 plus $60 for each extra hour above 4.
 Example: 5 hours per month is $159.99. 10 hours per month is $459.99. The full 20 hours is $1,059.99.
 Formula: price = 99.99 + 60 * (hours - 4), for hours from 5 through 20.
 
-Annual prepay: pay for 10 months, get 12. That saves 2 months when a plan is billed once a year.
+Annual prepay: pay for 10 months, get 12. That saves 2 months when a plan is billed once a year. The annual total is 10 times the monthly price. The effective monthly rate is that annual total divided by 12.
+
+Every Hosting and Maintenance plan includes a simple 1-page monthly site health report. It covers uptime, the speed score, and a summary of any fixes or hours used that month.
+
+Every Hosting and Maintenance plan includes a full change history of the site. If someone does not like a change or update, or wants to roll back to an earlier version, Life Root can restore it at any time for free. Rollbacks never count against monthly work hours.
+
+Referral credit: Refer a Friend, Get a Free Month. For every person referred who signs up for a website and a hosting plan, the referrer gets 1 free month of hosting credited to their plan.
+
+The homepage has a Pricing Estimator at https://myliferoot.com/#estimate. A visitor can choose Pay Once or $0 Down, a website tier, a hosting plan, Premium+ hours, monthly or annual billing, and Additional Services. It shows the amount due upfront, the monthly or annual cost, and an estimated first-year total, and it can fill the Place an Order form.
+
+Pay Once means the website price is due up front, then the hosting plan is billed monthly or annually. $0 Down is $119.99 per month for a 12-month minimum and includes the Basic Website plus Standard hosting and care. Storefronts are quoted separately.
 
 Design Only has no monthly plan.
 You pay only for the website design. There is no hosting and no maintenance service with this choice.
@@ -134,4 +144,6 @@ A visitor can select effects on that page. The picks are saved on their device a
 Ask a Question is for questions about websites, plans, or how it works. Fields are name, email, optional phone, and the question.
 Place an Order is the order form: name, optional project name, email, optional phone, website package (including the $0-down Basic Website plus Standard plan), monthly plan, optional current website, features, optional Additional Services, and a message. The more detail the better.
 
-There is no charge from either form. The forms are sent through Formspree. Ask Sprocket messages are processed through Cloudflare Workers AI so the assistant can answer. Life Root does not sell personal data. To ask for deletion, email websitehostingroot@gmail.com. The Privacy Policy is https://myliferoot.com/privacy/ and the Terms of Service are https://myliferoot.com/terms/.
+Free Site Checkup is at https://myliferoot.com/#checkup. Someone who already has a website can send the link, and Life Root reviews it and sends back a free draft showing a new, upgraded look. The form asks for the current website, name, email, and optional notes. There is no charge.
+
+There is no charge from the question form, the order form, or the Free Site Checkup form. The forms are sent through Formspree. Ask Sprocket messages are processed through Cloudflare Workers AI so the assistant can answer. Life Root does not sell personal data. To ask for deletion, email websitehostingroot@gmail.com. The Privacy Policy is https://myliferoot.com/privacy/ and the Terms of Service are https://myliferoot.com/terms/.

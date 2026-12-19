@@ -371,3 +371,170 @@ function armTemplateLink(event) {
 document.addEventListener("pointerdown", armTemplateLink, true);
 document.addEventListener("click", armTemplateLink, true);
 
+function money(value) {
+  return value.toLocaleString("en-US", { style: "currency", currency: "USD" });
+}
+
+let billing = "monthly";
+
+function planMonthly(plan, hours) {
+  if (plan === "basic") return 29.99;
+  if (plan === "standard") return 49.99;
+  if (plan === "premium") return 99.99;
+  if (plan === "premium-plus") return 99.99 + 60 * (hours - 4);
+  return 0;
+}
+
+function paintPlanPrices() {
+  document.querySelectorAll("#care .amount[data-monthly]").forEach((amount) => {
+    const monthly = amount.id === undefined && amount.querySelector("#plus-price")
+      ? Number(document.getElementById("plus-price").dataset.monthly || amount.dataset.monthly)
+      : Number(amount.dataset.monthly);
+    const price = amount.querySelector("#plus-price")
+      ? Number(document.getElementById("plus-price").dataset.monthly || "159.99")
+      : monthly;
+    const span = amount.querySelector("#plus-price") || amount.querySelector("span");
+    const small = amount.querySelector("small");
+    if (billing === "annual") {
+      span.textContent = money(price * 10);
+      if (small) small.textContent = `/ year · ${money((price * 10) / 12)}/mo`;
+    } else {
+      span.textContent = money(price);
+      if (small) small.textContent = "/ month";
+    }
+  });
+  document.querySelectorAll("[data-bill]").forEach((button) => {
+    button.classList.toggle("is-on", button.dataset.bill === billing);
+  });
+}
+
+document.querySelectorAll("[data-bill]").forEach((button) => {
+  button.addEventListener("click", () => {
+    billing = button.dataset.bill;
+    paintPlanPrices();
+    updateEstimate();
+  });
+});
+
+const plusPriceNode = document.getElementById("plus-price");
+if (plusPriceNode) {
+  const syncPlus = () => {
+    plusPriceNode.dataset.monthly = String(99.99 + 60 * (Number(document.getElementById("plus-range").value) - 4));
+    document.querySelector("#care .price-card .amount[data-monthly='159.99'], #care .amount:has(#plus-price)")?.setAttribute("data-monthly", plusPriceNode.dataset.monthly);
+    paintPlanPrices();
+  };
+  document.getElementById("plus-range")?.addEventListener("input", () => {
+    requestAnimationFrame(syncPlus);
+  });
+}
+
+function updateEstimate() {
+  const form = document.getElementById("estimate-form");
+  if (!form) return;
+  const pay = document.getElementById("est-pay").value;
+  const tier = document.getElementById("est-tier");
+  const plan = document.getElementById("est-plan");
+  const hours = Number(document.getElementById("est-hours").value);
+  const zero = pay === "zero";
+  tier.disabled = zero;
+  plan.disabled = zero;
+  document.getElementById("est-note").hidden = !zero;
+  document.getElementById("est-hours-wrap").hidden = zero || plan.value !== "premium-plus";
+  document.getElementById("est-hours-out").textContent = String(hours);
+
+  const addons = [...form.querySelectorAll('input[type="checkbox"]:checked')].map((box) => box.value);
+  const oneTime = (addons.includes("local-seo") ? 249 : 0) + (addons.includes("branded-email") ? 129 : 0);
+  const ai = addons.includes("ai-chat") ? 49 : 0;
+  let upfront = oneTime;
+  let recurring = ai;
+  let quoted = false;
+
+  if (zero) {
+    recurring += 119.99;
+  } else {
+    if (tier.value === "basic") upfront += 499.99;
+    else if (tier.value === "storefront") upfront += 999.99;
+    else quoted = true;
+    recurring += planMonthly(plan.value, hours);
+  }
+
+  const period = billing === "annual" ? 10 : 1;
+  const months = billing === "annual" ? 10 : 12;
+  document.getElementById("est-upfront").textContent = quoted ? (oneTime ? `Quote + ${money(oneTime)}` : "Quote") : money(upfront);
+  document.getElementById("est-recurring-label").textContent = billing === "annual" ? "Annual Cost" : "Monthly Cost";
+  document.getElementById("est-recurring").textContent = money(recurring * period);
+  document.getElementById("est-year").textContent = quoted ? "Quote" : money(upfront + recurring * months);
+}
+
+["est-pay", "est-tier", "est-plan", "est-hours"].forEach((id) => {
+  document.getElementById(id)?.addEventListener("input", updateEstimate);
+  document.getElementById(id)?.addEventListener("change", updateEstimate);
+});
+document.querySelectorAll("#estimate-form input[type=checkbox]").forEach((box) => {
+  box.addEventListener("change", updateEstimate);
+});
+
+document.getElementById("estimate-order")?.addEventListener("click", () => {
+  const pay = document.getElementById("est-pay").value;
+  const website = orderForm?.elements.website_package;
+  const plan = orderForm?.elements.monthly_plan;
+  if (website) website.value = pay === "zero" ? "zero-down" : document.getElementById("est-tier").value;
+  if (plan) plan.value = pay === "zero" ? "standard" : document.getElementById("est-plan").value;
+  const chosen = [...document.querySelectorAll("#estimate-form input[type=checkbox]:checked")].map((box) => box.value);
+  orderForm?.querySelectorAll('input[name="addons"]').forEach((box) => {
+    box.checked = chosen.includes(box.value);
+  });
+  if (chosen.length && addonMenu) addonMenu.open = true;
+  refreshAddons();
+  document.getElementById("order")?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+paintPlanPrices();
+updateEstimate();
+
+const checkupForm = document.getElementById("checkup-form");
+prepareForm(checkupForm, "New Free Site Checkup Request — Life Root");
+
+function validateCheckup() {
+  let ok = true;
+  ["website", "name", "email"].forEach((name) => setError(checkupForm, name, ""));
+  document.getElementById("checkup-error").textContent = "";
+  const required = [
+    ["website", "Please enter your current website."],
+    ["name", "Please enter your name."],
+    ["email", "Please enter your email."],
+  ];
+  for (const [name, message] of required) {
+    if (!String(checkupForm.elements[name].value || "").trim()) {
+      setError(checkupForm, name, message);
+      ok = false;
+    }
+  }
+  const siteValue = String(checkupForm.elements.website.value || "").trim();
+  if (siteValue && !/^(https?:\/\/)?[^\s]+\.[^\s]+$/i.test(siteValue)) {
+    setError(checkupForm, "website", "Enter a website like https://yoursite.com.");
+    ok = false;
+  }
+  ok = checkEmail(checkupForm, ok);
+  if (!ok) checkupForm.querySelector("[aria-invalid='true']")?.focus();
+  return ok;
+}
+
+if (checkupForm) {
+  submitForm(
+    checkupForm,
+    validateCheckup,
+    "New Free Site Checkup Request — Life Root",
+    document.getElementById("checkup-success"),
+    document.getElementById("checkup-error"),
+    (payload) => [
+      `Website: ${payload.get("website")}`,
+      `Name: ${payload.get("name")}`,
+      `Email: ${payload.get("email")}`,
+      "",
+      String(payload.get("notes") || ""),
+    ],
+    "We have your website link. We'll review it and send back a free draft. Nothing is charged from this form.",
+  );
+}
+
