@@ -183,8 +183,6 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 .hours-pick input { width: 100%; min-height: 44px; accent-color: var(--pine); }
 #plus-from { font-family: var(--sans); font-size: 0.85rem; font-weight: 500; color: var(--muted); }
 .plan-note { margin: 0.85rem 0 0; }
-.card-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; }
-.card-actions .btn { margin-top: 0; }
 .addon-menu { border: 1px solid #D9D3C8; border-radius: 8px; background: #fff; }
 .addon-menu summary {
   cursor: pointer;
@@ -216,36 +214,6 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 .legal p, .legal li { max-width: 65ch; }
 .legal ul { margin: 0.3rem 0 0.7rem; padding-left: 1.1rem; }
 .legal .back { color: var(--pine); }
-.seo-modal[hidden] { display: none; }
-.seo-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: grid;
-  place-items: end center;
-  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
-}
-.seo-backdrop {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  background: rgba(28, 36, 32, 0.45);
-}
-.seo-dialog {
-  position: relative;
-  width: min(32rem, 100%);
-  margin: 0;
-  padding: 1.25rem;
-  border-radius: 16px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 18px 40px rgba(31, 58, 46, 0.16);
-}
-.seo-dialog h2 { margin: 0 0 0.5rem; color: var(--pine); font-size: 1.45rem; }
-.seo-dialog p { margin: 0 0 1rem; }
-@media (min-width: 700px) {
-  .seo-modal { place-items: center; }
-}
 .plan-note a, .fine a { color: var(--pine); }
 
 .folds { border-top: 1px solid var(--line); }

@@ -99,27 +99,6 @@ document.querySelectorAll("[data-addon]").forEach((link) => {
   });
 });
 
-const seoModal = document.getElementById("seo-modal");
-let seoReturn = null;
-function closeSeo() {
-  if (!seoModal || seoModal.hidden) return;
-  seoModal.hidden = true;
-  if (seoReturn) seoReturn.focus();
-}
-document.querySelectorAll("[data-seo-open]").forEach((button) => {
-  button.addEventListener("click", () => {
-    seoReturn = button;
-    seoModal.hidden = false;
-    seoModal.querySelector(".seo-dialog")?.focus();
-  });
-});
-seoModal?.addEventListener("click", (event) => {
-  if (event.target.closest("[data-seo-close]")) closeSeo();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeSeo();
-});
-
 function setError(form, name, message) {
   const slot = form.querySelector(`[data-error-for="${name}"]`);
   if (slot) slot.textContent = message || "";
