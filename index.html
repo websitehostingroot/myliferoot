@@ -130,6 +130,7 @@
           </li>
         </ul>
         <p class="fine sample-note">A bar at the top of each demo lets you switch between them.</p>
+        <p class="fine sample-note">None of these template sites are real. They're just for show, to give you a starting point for what you're looking for. If you'd rather send a link to another website as a reference or starting idea, that works too.</p>
       </div>
     </section>
 
@@ -479,9 +480,10 @@
             <a data-bind="phone" href="tel:+16318805003">(631) 880-5003</a></p>
           <p class="fine" id="form-note">Until a form service is connected, sending this opens your email app.</p>
         </div>
-        <div class="contact-split">
-        <div class="form-card" id="question" data-reveal>
-          <h3>Ask a Question</h3>
+        <div class="contact-folds">
+        <details class="contact-fold" id="question" data-reveal>
+          <summary><h3>Ask a Question</h3></summary>
+          <div class="form-card">
           <p class="lede">Have a question about our websites, plans, or how it all works? Ask away.</p>
           <form id="question-form" class="contact-form" novalidate>
             <p class="fine">A star marks a required field.</p>
@@ -517,9 +519,11 @@
             <p class="lrx-error" id="question-error" role="alert"></p>
           </form>
           <div id="question-success" class="success" hidden></div>
-        </div>
-        <div class="form-card" id="order" data-reveal>
-          <h3>Place an Order</h3>
+          </div>
+        </details>
+        <details class="contact-fold" id="order" data-reveal>
+          <summary><h3>Place an Order</h3></summary>
+          <div class="form-card">
           <p class="lede">Before you order, take a look at our <a href="features/">Features page</a> and check off any features you'd like included. If you don't pick any, we'll use our best judgement to choose what fits your site.</p>
           <p class="order-features"><a class="btn secondary" href="features/">Browse Features</a></p>
           <form id="draft-form" class="contact-form" novalidate>
@@ -603,15 +607,11 @@
             <p class="lrx-error" id="form-error" role="alert"></p>
           </form>
           <div id="draft-success" class="success" hidden></div>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section band" id="checkup">
-      <div class="wrap">
-        <div class="form-card">
-          <h2>Free Site Checkup</h2>
+          </div>
+        </details>
+        <details class="contact-fold" id="checkup" data-reveal>
+          <summary><h3>Free Site Checkup</h3></summary>
+          <div class="form-card">
           <p class="lede">Link your current website. We'll review it and send back a free draft showing a new, upgraded look.</p>
           <form id="checkup-form" class="contact-form" novalidate>
             <p class="fine">A star marks a required field.</p>
@@ -647,6 +647,8 @@
             <p class="lrx-error" id="checkup-error" role="alert"></p>
           </form>
           <div id="checkup-success" class="success" hidden></div>
+          </div>
+        </details>
         </div>
       </div>
     </section>

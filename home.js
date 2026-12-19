@@ -62,6 +62,84 @@ prepareForm(questionForm, QUESTION_SUBJECT);
 prepareForm(orderForm, ORDER_SUBJECT);
 if (hasEndpoint && note) note.textContent = "This comes straight to us. Nothing is charged from this form.";
 
+const CONTACT_FOLDS = new Set(["question", "order", "checkup"]);
+
+function contactFold(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  return el.matches("details.contact-fold") ? el : el.closest("details.contact-fold");
+}
+
+function openContactFold(id, scroll) {
+  const fold = contactFold(id);
+  if (!fold) {
+    if (id === "draft" || id === "contact") {
+      const section = document.getElementById("draft");
+      if (section) {
+        const top = section.getBoundingClientRect().top + window.scrollY - 80;
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+      }
+    }
+    return;
+  }
+  fold.open = true;
+  fold.classList.add("is-in");
+  if (window.gsap) {
+    window.gsap.killTweensOf(fold);
+    window.gsap.set(fold, { autoAlpha: 1, y: 0 });
+  }
+  if (!scroll) return;
+  const top = fold.getBoundingClientRect().top + window.scrollY - 80;
+  window.scrollTo({
+    top: Math.max(0, top),
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+  });
+}
+
+function hashTarget() {
+  return decodeURIComponent((location.hash || "").replace(/^#/, ""));
+}
+
+function openFromHash(scroll) {
+  const id = hashTarget();
+  if (CONTACT_FOLDS.has(id) || id === "draft" || id === "contact") openContactFold(id, scroll);
+}
+
+window.addEventListener("hashchange", () => openFromHash(true));
+openFromHash(Boolean(location.hash));
+
+function settleHashOpen() {
+  if (!location.hash) return;
+  openFromHash(true);
+}
+
+window.addEventListener("load", () => {
+  settleHashOpen();
+  requestAnimationFrame(() => requestAnimationFrame(settleHashOpen));
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => requestAnimationFrame(settleHashOpen));
+  }
+  window.setTimeout(settleHashOpen, 300);
+});
+
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link) return;
+  let url;
+  try {
+    url = new URL(link.href, location.href);
+  } catch {
+    return;
+  }
+  if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+  const id = decodeURIComponent((url.hash || "").replace(/^#/, ""));
+  if (!CONTACT_FOLDS.has(id) && id !== "draft" && id !== "contact") return;
+  requestAnimationFrame(() => openContactFold(id, true));
+});
+
 document.querySelectorAll("[data-website], [data-plan]").forEach((link) => {
   link.addEventListener("click", () => {
     const pick = (name, value) => {
@@ -486,7 +564,8 @@ document.getElementById("estimate-order")?.addEventListener("click", () => {
   });
   if (chosen.length && addonMenu) addonMenu.open = true;
   refreshAddons();
-  document.getElementById("order")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (location.hash !== "#order") history.replaceState(null, "", "#order");
+  openContactFold("order", true);
 });
 
 paintPlanPrices();

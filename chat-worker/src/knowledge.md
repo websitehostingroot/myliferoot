@@ -122,7 +122,7 @@ Domain and Branded Email Setup is $129 one time. It is email on the client's own
 
 ## Sample templates
 
-The homepage has six sample templates. The names and photos inside are samples. A bar on each demo lets you switch between them and go back to Life Root.
+The homepage has six sample templates. None of those template sites are real. They are just for show, to give a starting point for what someone is looking for. The names and photos inside are samples. A bar on each demo lets you switch between them and go back to Life Root. If someone would rather send a link to another website as a reference or starting idea, that works too.
 
 - Restaurant: https://myliferoot.com/restaurant/
 - Yard Service: https://myliferoot.com/yards/
@@ -140,6 +140,8 @@ The named effects are: Crossfade, Slide Over, Rise In, Scale In, Wipe, Shared Mo
 A visitor can select effects on that page. The picks are saved on their device and show up in the Place an Order form. If they pick none, Life Root uses its best judgement for what fits the site. Photos are not uploaded on the form. Email photos separately to websitehostingroot@gmail.com.
 
 ## Contact forms
+
+The Contact Us section has three options that start closed: Ask a Question, Place an Order, and Free Site Checkup. Open one to use that form. Links to #question, #order, or #checkup open the matching option.
 
 Ask a Question is for questions about websites, plans, or how it works. Fields are name, email, optional phone, and the question.
 Place an Order is the order form: name, optional project name, email, optional phone, website package (including the $0-down Basic Website plus Standard plan), monthly plan, optional current website, features, optional Additional Services, and a message. The more detail the better.
