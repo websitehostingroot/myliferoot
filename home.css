@@ -133,7 +133,7 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 .thumb-meta { display: flex; justify-content: space-between; gap: 0.4rem; margin-top: 0.35rem; }
 .thumb strong { font-size: 0.9rem; font-weight: 500; }
 .thumb em { font-style: normal; color: var(--muted); font-size: 0.78rem; }
-.sample-note { margin: 0.75rem 0 0; }
+.sample-note { margin: 0.75rem 0 0; max-width: 62ch; }
 .teaser-action { margin: 0.9rem 0 0; }
 
 .price-grid { display: grid; gap: 0.7rem; }
@@ -243,7 +243,56 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 .estimate-readout dd { margin: 0; font-weight: 600; color: var(--pine); }
 #est-hours-wrap { display: grid; gap: 0.25rem; }
 #est-hours-wrap[hidden], #est-note[hidden] { display: none; }
-#checkup .form-card h2 { margin: 0 0 0.35rem; color: var(--pine); font-size: 1.35rem; }
+.contact-folds { display: grid; gap: 0.75rem; }
+.contact-fold {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 1rem;
+}
+.contact-fold summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 52px;
+  padding: 0.85rem 0;
+}
+.contact-fold summary::-webkit-details-marker { display: none; }
+.contact-fold summary::marker { content: ""; }
+.contact-fold summary h3 {
+  margin: 0;
+  color: var(--pine);
+  font-size: 1.2rem;
+}
+.contact-fold summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--pine);
+  font-size: 1.35rem;
+  line-height: 1;
+  font-weight: 500;
+}
+.contact-fold[open] summary::after { content: "–"; }
+.contact-fold[open] { padding-bottom: 1rem; }
+.contact-fold .form-card {
+  border: 0;
+  border-radius: 0;
+  padding: 0 0 0.15rem;
+  background: transparent;
+}
+.contact-fold .form-card .lede { margin-top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-fold[open] .form-card {
+    animation: contact-fold-in 0.22s ease;
+  }
+}
+@keyframes contact-fold-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
 @media (min-width: 800px) {
   .compare { grid-template-columns: 1fr 1fr; }
   .estimate-form { grid-template-columns: 1fr 1fr; }
@@ -272,7 +321,6 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 .fold[open] summary::after { content: "–"; }
 .fold p { margin: 0 0 0.85rem; color: var(--muted); max-width: 62ch; }
 
-.contact-split { display: grid; gap: 1rem; align-items: start; }
 .form-card {
   background: var(--paper);
   border: 1px solid var(--line);
@@ -322,7 +370,6 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
   .price-grid { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
   #care .price-grid { grid-template-columns: 1fr 1fr; }
   #addons .price-grid { grid-template-columns: repeat(3, 1fr); }
-  .contact-split { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 }
 

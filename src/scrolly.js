@@ -82,7 +82,7 @@
   }
 
   function home() {
-    gsap.utils.toArray(".section-head, .thumb, .price-card, .fold, .form-card, .steps li").forEach((el) => {
+    gsap.utils.toArray(".section-head, .thumb, .price-card, .fold, .contact-fold, .steps li").forEach((el) => {
       const box = el.getBoundingClientRect();
       if (box.top < window.innerHeight * 0.95 && box.bottom > 0) return;
       gsap.from(el, {
