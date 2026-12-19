@@ -117,8 +117,8 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
   margin: 0.85rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem 0.65rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
 }
 .thumb a { display: block; text-decoration: none; color: inherit; }
 .thumb img {
@@ -320,10 +320,14 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
   .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; }
 }
 
+@media (min-width: 640px) {
+  .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+}
+
 @media (min-width: 900px) {
   .home-header { padding-inline: 1.4rem; }
   .hero { padding: 3rem 0 0.2rem; }
-  .thumbs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.85rem; }
+  .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
 }
 
 @media (max-width: 859px) {
