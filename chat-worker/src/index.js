@@ -114,9 +114,9 @@ function normalizePath(path) {
 }
 
 const PAGE_COPY = {
-  "/": "The visitor is on Life Root's homepage: custom website design and hosting, How It Works, template previews, one-time build pricing, monthly care plans, Additional Services, and the Ask a Question and Place an Order forms.",
+  "/": "The visitor is on Life Root's homepage: custom website design and hosting, How It Works, template previews, one-time build pricing, monthly care plans, Additional Services, Refer a Friend, and the Ask a Question and Place an Order forms. The live pricing calculator is inside Place an Order.",
   "/features/": "The visitor is on Life Root's Features gallery: 72 interactive demos they can try and check off to include in a website order.",
-  "/restaurant/": "The visitor is on the Restaurant demo template: a sample website Life Root can customize for a restaurant or cafe. The Life Root switcher bar lets them browse the other templates.",
+  "/restaurant/": "The visitor is on the Restaurant demo template: a sample website Life Root can customize for a restaurant or cafe. The Life Root switcher bar lets them browse the other templates and open Customize.",
   "/yards/": "The visitor is on the Yard Service demo template: a sample website for landscaping and lawn care.",
   "/halden/": "The visitor is on the Real Estate demo template: a sample website for real estate and property listings.",
   "/rowe/": "The visitor is on the Family Law demo template: a sample website for a law practice or other professional service.",

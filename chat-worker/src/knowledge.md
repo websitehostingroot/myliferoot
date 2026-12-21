@@ -39,7 +39,7 @@ Includes a free draft first, then up to 10 revisions.
 
 The build is a one-time project: the design, the build, and the revisions that come with the package. It is priced flat so there are no hourly surprises. You know the price up front. After the included revisions, the site is released.
 
-No Upfront Option: $0 down and $119.99 per month, with a 12-month minimum, for a Basic Website plus Standard hosting and care. Storefronts are quoted separately.
+No Upfront Option: $0 Down has a 12-month minimum. Basic Website + Standard Hosting is $119.99 per month. Basic Website + Premium Hosting is $169.99 per month. Advanced Storefront + Standard Hosting is $189.99 per month. Advanced Storefront + Premium Hosting is $239.99 per month. Custom sites are quoted separately.
 
 ## Monthly plans
 
@@ -54,13 +54,13 @@ Standard is $49.99 per month.
 Everything in Basic.
 1 hour of work per month for updates, changes, and improvements.
 
-Premium is $99.99 per month.
+Premium (Recommended) is $99.99 per month.
 Everything in Standard, but with 4 hours of work per month for updates, changes, and improvements instead of 1.
 A custom AI agent on the site, tailored to you, within fair use.
 
 Premium+ starts at $159.99 per month, which is 5 hours.
 Everything in Premium.
-Add extra monthly hours, from 5 up to 20 hours per month in total.
+Add extra monthly hours, from 5 up to 20 (max) hours per month in total.
 Pricing is $99.99 plus $60 for each extra hour above 4.
 Example: 5 hours per month is $159.99. 10 hours per month is $459.99. The full 20 hours is $1,059.99.
 Formula: price = 99.99 + 60 * (hours - 4), for hours from 5 through 20.
@@ -71,11 +71,11 @@ Every Hosting and Maintenance plan includes a simple 1-page monthly site health 
 
 Every Hosting and Maintenance plan includes a full change history of the site. If someone does not like a change or update, or wants to roll back to an earlier version, Life Root can restore it at any time for free. Rollbacks never count against monthly work hours.
 
-Referral credit: Refer a Friend, Get a Free Month. For every person referred who signs up for a website and a hosting plan, the referrer gets 1 free month of hosting credited to their plan.
+Refer a Friend: Get 1 Free Month of Hosting and Give Them 5% Off Sitewide. Anyone using a referral link or code gets 5% off sitewide, and no account is needed to use a link or code. When they sign up, the referrer gets 1 free month of hosting if they pay monthly, or a refund for 1/10th of the annual plan if they pay annually. Sign in at the top right to generate a personal referral link and track referrals. A referral link looks like https://myliferoot.com/?ref=CODE. Sign-in is not needed to place an order.
 
-The homepage has a Pricing Estimator at https://myliferoot.com/#estimate. A visitor can choose Pay Once or $0 Down, a website tier, a hosting plan, Premium+ hours, monthly or annual billing, and Additional Services. It shows the amount due upfront, the monthly or annual cost, and an estimated first-year total, and it can fill the Place an Order form.
+The live pricing calculator is inside Place an Order at https://myliferoot.com/#order. A visitor can choose Pay Once or $0 Down, a website tier, a hosting plan, Premium+ hours, monthly or annual billing when Pay Once is selected, Additional Services, and an optional referral code. It shows Due Now, Monthly or Annual Cost, Estimated First-Year Total, and any 5% referral discount. The submit button is Go to Checkout.
 
-Pay Once means the website price is due up front, then the hosting plan is billed monthly or annually. $0 Down is $119.99 per month for a 12-month minimum and includes the Basic Website plus Standard hosting and care. Storefronts are quoted separately.
+Pay Once means the website price is due up front, then the hosting plan is billed monthly or annually. $0 Down uses the four 12-month plans above. Custom sites are quoted separately.
 
 Design Only has no monthly plan.
 You pay only for the website design. There is no hosting and no maintenance service with this choice.
@@ -122,7 +122,7 @@ Domain and Branded Email Setup is $129 one time. It is email on the client's own
 
 ## Sample templates
 
-The homepage has six sample templates. None of those template sites are real. They are just for show, to give a starting point for what someone is looking for. The names and photos inside are samples. A bar on each demo lets you switch between them and go back to Life Root. If someone would rather send a link to another website as a reference or starting idea, that works too.
+The homepage has six sample templates. None of those template sites are real. They are just for show, to give a starting point for what someone is looking for. The names and photos inside are samples. A bar on each demo lets you switch between them and go back to Life Root. Each template also has a Customize dropdown in that bar. A visitor can change the title font, document text font, 2 to 4 colors, button shapes, card corners, and spacing feel, then reset to the template default or use that style in an order. If someone would rather send a link to another website as a reference or starting idea, that works too.
 
 - Restaurant: https://myliferoot.com/restaurant/
 - Yard Service: https://myliferoot.com/yards/
@@ -144,7 +144,7 @@ A visitor can select effects on that page. The picks are saved on their device a
 The Contact Us section has three options that start closed: Ask a Question, Place an Order, and Free Site Checkup. Open one to use that form. Links to #question, #order, or #checkup open the matching option.
 
 Ask a Question is for questions about websites, plans, or how it works. Fields are name, email, optional phone, and the question.
-Place an Order is the order form: name, optional project name, email, optional phone, website package (including the $0-down Basic Website plus Standard plan), monthly plan, optional current website, features, optional Additional Services, and a message. The more detail the better.
+Place an Order is the order form: name, optional project name, email, optional phone, payment option, website, hosting plan, Premium+ hours when needed, monthly or annual billing for Pay Once, optional current website, features, optional Additional Services, optional referral code, optional Additional Customization, and a message. Additional Customization can set title font, document text font, primary and secondary colors, optional tertiary and quaternary colors, button shape, card corners, and spacing feel. The live summary shows Due Now, Monthly or Annual Cost, and Estimated First-Year Total. The submit button is Go to Checkout. The more detail the better.
 
 Free Site Checkup is at https://myliferoot.com/#checkup. Someone who already has a website can send the link, and Life Root reviews it and sends back a free draft showing a new, upgraded look. The form asks for the current website, name, email, and optional notes. There is no charge.
 
