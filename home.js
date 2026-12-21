@@ -1,4 +1,6 @@
 import { site } from "./site.config.js";
+import { mountOrderCustomizer, readStyle, saveStyle, styleFromSearch, styleSummary } from "./assets/js/customizer.js";
+import { getReferralState, recordReferralUse } from "./assets/js/referrals.js";
 
 const DEFAULT_EMAIL = "websitehostingroot@gmail.com";
 
@@ -148,8 +150,16 @@ document.querySelectorAll("[data-website], [data-plan]").forEach((link) => {
         select.value = value;
       }
     };
-    pick("website_package", link.dataset.website);
-    pick("monthly_plan", link.dataset.plan);
+    if (link.dataset.website === "zero-down") {
+      if (orderForm?.elements.payment_option) orderForm.elements.payment_option.value = "zero";
+      pick("website_package", "basic");
+      pick("monthly_plan", link.dataset.plan || "standard");
+    } else {
+      if (link.dataset.website && orderForm?.elements.payment_option) orderForm.elements.payment_option.value = "once";
+      pick("website_package", link.dataset.website);
+      pick("monthly_plan", link.dataset.plan);
+    }
+    updateOrderTotals();
   });
 });
 
@@ -303,6 +313,25 @@ async function submitForm(form, validate, subject, success, formError, mailtoLin
     const payload = new FormData(form);
     payload.set("email", String(form.elements.email.value || "").trim());
     payload.set("_subject", subject);
+    if (form === orderForm) {
+      updateOrderTotals();
+      payload.set("due_now", document.getElementById("order-due-field").value);
+      payload.set("recurring_cost", document.getElementById("order-recurring-field").value);
+      payload.set("first_year_total", document.getElementById("order-year-field").value);
+      payload.set("billing", document.getElementById("order-billing").value);
+      payload.set("customization", document.getElementById("order-custom-field").value);
+      const referral = getReferralState();
+      if (referral.code) {
+        payload.set("referral_code", referral.code);
+        payload.set("referral_discount", "5% off sitewide");
+        recordReferralUse({
+          code: referral.code,
+          customerEmail: String(form.elements.email.value || "").trim(),
+          customerName: String(form.elements.name.value || "").trim(),
+          orderSummary: `${payload.get("due_now")} due now, ${payload.get("first_year_total")} first year`,
+        });
+      }
+    }
 
     if (!hasEndpoint) {
       const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoLines(payload).join("\n"))}`;
@@ -358,8 +387,16 @@ if (orderForm) {
       `Project: ${payload.get("business")}`,
       `Email: ${payload.get("email")}`,
       `Phone: ${payload.get("phone")}`,
+      `Payment option: ${payload.get("payment_option")}`,
       `Website package: ${payload.get("website_package")}`,
       `Monthly plan: ${payload.get("monthly_plan")}`,
+      `Billing: ${payload.get("billing")}`,
+      `Due now: ${payload.get("due_now")}`,
+      `Recurring cost: ${payload.get("recurring_cost")}`,
+      `First-year total: ${payload.get("first_year_total")}`,
+      `Referral code: ${payload.get("referral_code") || "(none)"}`,
+      `Referral discount: ${payload.get("referral_discount") || "(none)"}`,
+      `Customization: ${payload.get("customization") || "(none)"}`,
       `Current website: ${payload.get("website") || "(none)"}`,
       `Features:\n${payload.get("features") || "(none)"}`,
       `Additional services: ${payload.getAll("addons").join(", ") || "(none)"}`,
@@ -412,7 +449,7 @@ if (plusRange && plusPrice && plusHours) {
   const showPlus = () => {
     const hours = Number(plusRange.value);
     const price = 99.99 + 60 * (hours - 4);
-    plusHours.textContent = String(hours);
+    plusHours.textContent = hours === 20 ? "20 (max)" : String(hours);
     plusPrice.textContent = price.toLocaleString("en-US", { style: "currency", currency: "USD" });
     plusRange.setAttribute("aria-valuenow", String(hours));
     if (plusFrom) plusFrom.hidden = hours !== 5;
@@ -486,13 +523,6 @@ function paintPlanPrices() {
   });
 }
 
-document.querySelectorAll("[data-bill]").forEach((button) => {
-  button.addEventListener("click", () => {
-    billing = button.dataset.bill;
-    paintPlanPrices();
-    updateEstimate();
-  });
-});
 
 const plusPriceNode = document.getElementById("plus-price");
 if (plusPriceNode) {
@@ -506,70 +536,148 @@ if (plusPriceNode) {
   });
 }
 
-function updateEstimate() {
-  const form = document.getElementById("estimate-form");
-  if (!form) return;
-  const pay = document.getElementById("est-pay").value;
-  const tier = document.getElementById("est-tier");
-  const plan = document.getElementById("est-plan");
-  const hours = Number(document.getElementById("est-hours").value);
-  const zero = pay === "zero";
-  tier.disabled = zero;
-  plan.disabled = zero;
-  document.getElementById("est-note").hidden = !zero;
-  document.getElementById("est-hours-wrap").hidden = zero || plan.value !== "premium-plus";
-  document.getElementById("est-hours-out").textContent = String(hours);
+const ZERO_DOWN = {
+  "basic-standard": 119.99,
+  "basic-premium": 169.99,
+  "storefront-standard": 189.99,
+  "storefront-premium": 239.99,
+};
 
-  const addons = [...form.querySelectorAll('input[type="checkbox"]:checked')].map((box) => box.value);
+let orderBilling = "monthly";
+const orderCustomizer = mountOrderCustomizer(document.getElementById("order-custom"));
+
+function hoursLabel(hours) {
+  return Number(hours) === 20 ? "20 (max)" : String(hours);
+}
+
+function syncZeroDownOptions() {
+  if (!orderForm) return;
+  const zero = orderForm.elements.payment_option?.value === "zero";
+  const tier = orderForm.elements.website_package;
+  const plan = orderForm.elements.monthly_plan;
+  [...tier.options].forEach((option) => {
+    if (!option.value) return;
+    option.hidden = zero && option.value === "custom";
+    option.disabled = zero && option.value === "custom";
+  });
+  [...plan.options].forEach((option) => {
+    if (!option.value) return;
+    const allowed = !zero || option.value === "standard" || option.value === "premium";
+    option.hidden = !allowed;
+    option.disabled = !allowed;
+  });
+  if (zero && tier.value === "custom") tier.value = "basic";
+  if (zero && plan.value && plan.value !== "standard" && plan.value !== "premium") plan.value = "standard";
+  if (zero && !tier.value) tier.value = "basic";
+  if (zero && !plan.value) plan.value = "standard";
+  document.getElementById("order-zero-note").hidden = !zero;
+  document.getElementById("order-bill").hidden = zero;
+  document.getElementById("order-hours-wrap").hidden = zero || plan.value !== "premium-plus";
+}
+
+function discounted(value, percent) {
+  return percent ? value * (1 - percent / 100) : value;
+}
+
+function updateOrderTotals() {
+  if (!orderForm) return;
+  syncZeroDownOptions();
+  const pay = orderForm.elements.payment_option?.value || "once";
+  const tier = orderForm.elements.website_package?.value || "";
+  const plan = orderForm.elements.monthly_plan?.value || "";
+  const hours = Number(orderForm.elements.premium_hours?.value || 5);
+  const hoursOut = document.getElementById("order-hours-out");
+  if (hoursOut) hoursOut.textContent = hoursLabel(hours);
+  const zero = pay === "zero";
+  const bill = zero ? "monthly" : orderBilling;
+  document.getElementById("order-billing").value = bill;
+  document.querySelectorAll("[data-order-bill]").forEach((button) => {
+    button.classList.toggle("is-on", button.dataset.orderBill === bill);
+  });
+
+  const addons = [...orderForm.querySelectorAll('input[name="addons"]:checked')].map((box) => box.value);
   const oneTime = (addons.includes("local-seo") ? 249 : 0) + (addons.includes("branded-email") ? 129 : 0);
   const ai = addons.includes("ai-chat") ? 49 : 0;
-  let upfront = oneTime;
+  let due = oneTime;
   let recurring = ai;
   let quoted = false;
 
   if (zero) {
-    recurring += 119.99;
+    recurring += ZERO_DOWN[`${tier}-${plan}`] || 119.99;
   } else {
-    if (tier.value === "basic") upfront += 499.99;
-    else if (tier.value === "storefront") upfront += 999.99;
-    else quoted = true;
-    recurring += planMonthly(plan.value, hours);
+    if (tier === "basic") due += 499.99;
+    else if (tier === "storefront") due += 999.99;
+    else if (tier === "custom") quoted = true;
+    recurring += planMonthly(plan, hours);
   }
 
-  const period = billing === "annual" ? 10 : 1;
-  const months = billing === "annual" ? 10 : 12;
-  document.getElementById("est-upfront").textContent = quoted ? (oneTime ? `Quote + ${money(oneTime)}` : "Quote") : money(upfront);
-  document.getElementById("est-recurring-label").textContent = billing === "annual" ? "Annual Cost" : "Monthly Cost";
-  document.getElementById("est-recurring").textContent = money(recurring * period);
-  document.getElementById("est-year").textContent = quoted ? "Quote" : money(upfront + recurring * months);
+  const referral = getReferralState();
+  const percent = referral.discountPercent || 0;
+  const period = bill === "annual" ? 10 : 1;
+  const months = bill === "annual" ? 10 : 12;
+  const dueNow = discounted(due, percent);
+  const recurringCost = discounted(recurring * period, percent);
+  const year = discounted(due + recurring * months, percent);
+
+  const dueText = quoted ? (dueNow ? `Quote + ${money(dueNow)}` : "Quote") : money(dueNow);
+  const yearText = quoted ? "Quote" : money(year);
+  document.getElementById("order-due").textContent = dueText;
+  document.getElementById("order-recurring-label").textContent = bill === "annual" ? "Annual Cost" : "Monthly Cost";
+  document.getElementById("order-recurring").textContent = money(recurringCost);
+  document.getElementById("order-year").textContent = yearText;
+  document.getElementById("order-discount-row").hidden = !percent;
+  document.getElementById("order-due-field").value = dueText;
+  document.getElementById("order-recurring-field").value = money(recurringCost);
+  document.getElementById("order-year-field").value = yearText;
+  document.getElementById("order-discount-field").value = percent ? "5% off sitewide" : "";
+  const style = orderCustomizer?.read();
+  if (style) document.getElementById("order-custom-field").value = styleSummary(style);
 }
 
-["est-pay", "est-tier", "est-plan", "est-hours"].forEach((id) => {
-  document.getElementById(id)?.addEventListener("input", updateEstimate);
-  document.getElementById(id)?.addEventListener("change", updateEstimate);
+["payment_option", "website_package", "monthly_plan", "premium_hours"].forEach((name) => {
+  orderForm?.elements[name]?.addEventListener("input", updateOrderTotals);
+  orderForm?.elements[name]?.addEventListener("change", updateOrderTotals);
 });
-document.querySelectorAll("#estimate-form input[type=checkbox]").forEach((box) => {
-  box.addEventListener("change", updateEstimate);
+orderForm?.querySelectorAll('input[name="addons"]').forEach((box) => {
+  box.addEventListener("change", updateOrderTotals);
 });
-
-document.getElementById("estimate-order")?.addEventListener("click", () => {
-  const pay = document.getElementById("est-pay").value;
-  const website = orderForm?.elements.website_package;
-  const plan = orderForm?.elements.monthly_plan;
-  if (website) website.value = pay === "zero" ? "zero-down" : document.getElementById("est-tier").value;
-  if (plan) plan.value = pay === "zero" ? "standard" : document.getElementById("est-plan").value;
-  const chosen = [...document.querySelectorAll("#estimate-form input[type=checkbox]:checked")].map((box) => box.value);
-  orderForm?.querySelectorAll('input[name="addons"]').forEach((box) => {
-    box.checked = chosen.includes(box.value);
+document.querySelectorAll("[data-order-bill]").forEach((button) => {
+  button.addEventListener("click", () => {
+    orderBilling = button.dataset.orderBill;
+    updateOrderTotals();
   });
-  if (chosen.length && addonMenu) addonMenu.open = true;
-  refreshAddons();
-  if (location.hash !== "#order") history.replaceState(null, "", "#order");
-  openContactFold("order", true);
+});
+document.getElementById("order-custom")?.addEventListener("input", updateOrderTotals);
+document.getElementById("order-custom")?.addEventListener("change", updateOrderTotals);
+window.addEventListener("lr-referral-change", updateOrderTotals);
+
+function paintPlanPricesAndOrder() {
+  paintPlanPrices();
+  updateOrderTotals();
+}
+
+document.querySelectorAll("#care [data-bill]").forEach((button) => {
+  button.addEventListener("click", () => {
+    billing = button.dataset.bill;
+    paintPlanPrices();
+  });
 });
 
 paintPlanPrices();
-updateEstimate();
+updateOrderTotals();
+
+const incomingStyle = styleFromSearch() || readStyle();
+if (incomingStyle) {
+  saveStyle(incomingStyle);
+  orderCustomizer?.write(incomingStyle);
+  const custom = document.getElementById("order-custom");
+  if (custom) custom.open = true;
+  if (location.hash === "#order" || styleFromSearch()) {
+    if (location.hash !== "#order") history.replaceState(null, "", `${location.pathname}${location.search}#order`);
+    openContactFold("order", true);
+  }
+  updateOrderTotals();
+}
 
 const checkupForm = document.getElementById("checkup-form");
 prepareForm(checkupForm, "New Free Site Checkup Request — Life Root");

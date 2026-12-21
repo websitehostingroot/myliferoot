@@ -1,4 +1,5 @@
 import { rootPrefix, sites } from "./sites.js";
+import { mountTemplateCustomizer } from "../assets/js/customizer.js";
 
 const NAMES = {
   finch: "Restaurant",
@@ -64,5 +65,6 @@ if (!document.documentElement.classList.contains("is-embed") && document.body?.d
 
     nav.append(back, previous, label, following);
     document.body.append(nav);
+    mountTemplateCustomizer();
   }
 }

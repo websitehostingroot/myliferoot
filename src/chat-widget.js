@@ -39,7 +39,7 @@ function mountChat(url) {
   document.head.append(fonts);
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("./chat-widget.css", import.meta.url).href + "?v=3";
+  css.href = new URL("./chat-widget.css", import.meta.url).href + "?v=5";
   document.head.append(css);
 
   const button = document.createElement("button");
@@ -70,7 +70,19 @@ function mountChat(url) {
       <button type="submit">Send</button>
     </form>`;
 
-  document.body.append(button, panel);
+  const bubble = document.createElement("div");
+  bubble.className = "lr-chat-bubble";
+  bubble.innerHTML = `<p>Hi! I'm here to answer any questions you may have.</p><button type="button" class="lr-chat-bubble-close" aria-label="Dismiss">×</button>`;
+  const bubbleKey = "lr-sprocket-bubble";
+  const bubbleDismissed = () => {
+    try { return sessionStorage.getItem(bubbleKey) === "1"; } catch { return false; }
+  };
+  const syncBubble = (open) => {
+    bubble.hidden = Boolean(open) || bubbleDismissed();
+  };
+
+  document.body.append(button, panel, bubble);
+  syncBubble(false);
   const log = panel.querySelector(".lr-chat-log");
   const form = panel.querySelector("form");
   const input = form.querySelector("input");
@@ -145,6 +157,7 @@ function mountChat(url) {
     panel.classList.toggle("is-open", open);
     button.setAttribute("aria-expanded", open ? "true" : "false");
     button.hidden = open;
+    syncBubble(open);
     if (open) input.focus();
   }
 
@@ -181,6 +194,11 @@ function mountChat(url) {
     paint();
   }
 
+  bubble.querySelector(".lr-chat-bubble-close").addEventListener("click", (event) => {
+    event.stopPropagation();
+    try { sessionStorage.setItem(bubbleKey, "1"); } catch (e) {}
+    syncBubble(false);
+  });
   button.addEventListener("click", () => setOpen(true));
   panel.querySelector(".lr-chat-close").addEventListener("click", () => setOpen(false));
   document.addEventListener("keydown", (event) => {

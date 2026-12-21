@@ -1,8 +1,55 @@
 .lr-chat-btn,
 .lr-chat-panel,
 .lr-chat-panel button,
-.lr-chat-panel input {
+.lr-chat-panel input,
+.lr-chat-bubble,
+.lr-chat-bubble button {
   font-family: "DM Sans", "Avenir Next", sans-serif;
+}
+.lr-chat-bubble {
+  position: fixed;
+  z-index: 249;
+  right: max(4.7rem, calc(env(safe-area-inset-right) + 4.7rem));
+  bottom: max(1.15rem, calc(env(safe-area-inset-bottom) + 1.15rem));
+  width: min(240px, calc(100vw - 6.4rem));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.25rem;
+  align-items: start;
+  padding: 0.7rem 0.55rem 0.7rem 0.8rem;
+  background: #FFFdf9;
+  color: #1C2420;
+  border: 1px solid #E4E0D6;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(31, 58, 46, 0.14);
+}
+.lr-chat-bubble[hidden] { display: none; }
+.lr-chat-bubble p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.lr-chat-bubble::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  bottom: 16px;
+  width: 12px;
+  height: 12px;
+  background: #FFFdf9;
+  border-right: 1px solid #E4E0D6;
+  border-top: 1px solid #E4E0D6;
+  transform: rotate(45deg);
+}
+.lr-chat-bubble-close {
+  min-width: 32px;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+  color: #1F3A2E;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
 }
 .lr-chat-btn {
   position: fixed;
@@ -166,11 +213,17 @@
 body[data-site] .lr-chat-btn {
   bottom: calc(var(--lr-bar, 4.75rem) + env(safe-area-inset-bottom) + 0.75rem);
 }
+body[data-site] .lr-chat-bubble {
+  bottom: calc(var(--lr-bar, 4.75rem) + env(safe-area-inset-bottom) + 1.05rem);
+}
 body[data-site] .lr-chat-panel {
   bottom: calc(var(--lr-bar, 4.75rem) + env(safe-area-inset-bottom) + 4.4rem);
 }
 body.features-page .lr-chat-btn {
   bottom: calc(6.5rem + env(safe-area-inset-bottom));
+}
+body.features-page .lr-chat-bubble {
+  bottom: calc(6.5rem + env(safe-area-inset-bottom) + 0.3rem);
 }
 body.features-page .lr-chat-panel {
   bottom: calc(6.5rem + env(safe-area-inset-bottom) + 3.6rem);
@@ -180,12 +233,31 @@ body.features-page .lr-chat-panel {
   body[data-site] .lr-chat-btn {
     bottom: max(0.85rem, env(safe-area-inset-bottom));
   }
+  body[data-site] .lr-chat-bubble {
+    bottom: max(1.15rem, calc(env(safe-area-inset-bottom) + 1.15rem));
+  }
   body[data-site] .lr-chat-panel {
     bottom: calc(4.6rem + env(safe-area-inset-bottom));
   }
 }
 
 @media (max-width: 640px) {
+  .lr-chat-bubble {
+    right: max(0.85rem, env(safe-area-inset-right));
+    bottom: calc(5.1rem + env(safe-area-inset-bottom));
+    width: min(240px, calc(100vw - 1.7rem));
+  }
+  .lr-chat-bubble::after {
+    right: 22px;
+    bottom: -7px;
+    border-right: 1px solid #E4E0D6;
+    border-top: 0;
+    border-bottom: 1px solid #E4E0D6;
+    border-left: 0;
+  }
+  body[data-site] .lr-chat-bubble {
+    bottom: calc(var(--lr-bar, 7.4rem) + env(safe-area-inset-bottom) + 5.1rem);
+  }
   .lr-chat-panel {
     left: 0;
     right: 0;
