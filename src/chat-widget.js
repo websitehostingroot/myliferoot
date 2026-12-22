@@ -39,7 +39,7 @@ function mountChat(url) {
   document.head.append(fonts);
   const css = document.createElement("link");
   css.rel = "stylesheet";
-  css.href = new URL("./chat-widget.css", import.meta.url).href + "?v=5";
+  css.href = new URL("./chat-widget.css", import.meta.url).href + "?v=6";
   document.head.append(css);
 
   const button = document.createElement("button");

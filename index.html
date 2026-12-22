@@ -518,10 +518,10 @@
                 <span>Hosting and Maintenance <abbr class="req" title="required">*</abbr></span>
                 <select name="monthly_plan" id="order-plan" required aria-describedby="err-monthly-plan">
                   <option value="">Choose one</option>
-                  <option value="basic">Basic — $29.99 / month</option>
-                  <option value="standard">Standard — $49.99 / month</option>
-                  <option value="premium">Premium (Recommended) — $99.99 / month</option>
-                  <option value="premium-plus">Premium+ — from $159.99 / month</option>
+                  <option value="basic" data-monthly="29.99">Basic — $29.99 / month</option>
+                  <option value="standard" data-monthly="49.99">Standard — $49.99 / month</option>
+                  <option value="premium" data-monthly="99.99">Premium (Recommended) — $99.99 / month</option>
+                  <option value="premium-plus" data-monthly="159.99">Premium+ — from $159.99 / month</option>
                   <option value="design-only">Design Only — No Plan</option>
                 </select>
                 <small class="lrx-error" id="err-monthly-plan" data-error-for="monthly_plan"></small>
@@ -547,7 +547,7 @@
               <details class="addon-menu field full" id="addon-menu">
                 <summary id="addon-summary">Additional Services (Optional)</summary>
                 <div class="addon-picks">
-                  <label><input type="checkbox" name="addons" value="ai-chat"> Standalone AI Chat Assistant — $49/mo</label>
+                  <label><input type="checkbox" name="addons" value="ai-chat"> <span id="order-ai-label">Standalone AI Chat Assistant — $49/mo</span></label>
                   <label><input type="checkbox" name="addons" value="local-seo"> Google Business Profile — $249</label>
                   <label><input type="checkbox" name="addons" value="branded-email"> Domain &amp; Branded Email Setup — $129</label>
                 </div>
@@ -678,6 +678,6 @@
   <script src="src/scrolly.js" defer></script>
   <script type="module" src="assets/js/referrals.js"></script>
   <script type="module" src="home.js"></script>
-  <script type="module" src="src/chat-widget.js?v=5"></script>
+  <script type="module" src="src/chat-widget.js?v=6"></script>
 </body>
 </html>

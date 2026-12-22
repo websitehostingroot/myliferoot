@@ -201,19 +201,50 @@ export function styleSummary(style) {
   ].join(" · ");
 }
 
-function fontOptions(list) {
-  return [`<option value="default">Template Default</option>`, ...list.map((name) => `<option value="${name}">${name}</option>`)].join("");
+function fontFamily(name, fallback) {
+  return name === "default" ? fallback : `"${name}", ${fallback}`;
+}
+
+function fontPicker(name, list, fallback) {
+  const choices = ["default", ...list];
+  return `
+    <div class="lr-font-pick" data-font-pick="${name}">
+      <input type="hidden" data-style="${name}" value="default">
+      <button type="button" class="lr-font-current" aria-haspopup="listbox" aria-expanded="false">Template Default</button>
+      <div class="lr-font-list" role="listbox" hidden>
+        ${choices.map((font) => {
+          const label = font === "default" ? "Template Default" : font;
+          return `<button type="button" role="option" data-font="${font}" style='font-family:${fontFamily(font, fallback)}'>${label}</button>`;
+        }).join("")}
+      </div>
+    </div>`;
+}
+
+function shapeButtons(name, choices) {
+  return `
+    <div class="lr-shape-row" data-shape-pick="${name}" role="group">
+      <input type="hidden" data-style="${name}" value="${choices[0].value}">
+      ${choices.map((choice) => `
+        <button type="button" class="lr-shape-btn" data-choice="${choice.value}" aria-pressed="false">
+          <span class="lr-shape lr-shape-${choice.value}" aria-hidden="true"></span>
+          <span>${choice.label}</span>
+        </button>`).join("")}
+    </div>`;
+}
+
+export function preloadCustomizerFonts() {
+  [...TITLE_FONTS, ...TEXT_FONTS].forEach((name) => loadFont(name));
 }
 
 export function customizerMarkup(prefix = "custom") {
   return `
     <div class="lr-custom-grid">
-      <label>Title Font
-        <select name="${prefix}-title" data-style="titleFont">${fontOptions(TITLE_FONTS)}</select>
-      </label>
-      <label>Document Text Font
-        <select name="${prefix}-text" data-style="textFont">${fontOptions(TEXT_FONTS)}</select>
-      </label>
+      <div class="lr-choice-field">Title Font
+        ${fontPicker("titleFont", TITLE_FONTS, "Georgia, serif")}
+      </div>
+      <div class="lr-choice-field">Document Text Font
+        ${fontPicker("textFont", TEXT_FONTS, "sans-serif")}
+      </div>
       <div class="lr-color-row">Primary
         <div class="lr-color-line">
           <input type="color" data-style="primary" aria-label="Primary Color">
@@ -244,21 +275,21 @@ export function customizerMarkup(prefix = "custom") {
           <output data-readout="quaternary"></output>
         </div>
       </div>
-      <label>Button Shapes
-        <select data-style="buttonShape">
-          <option value="sharp">Sharp</option>
-          <option value="slight">Slightly Rounded</option>
-          <option value="rounded">Rounded</option>
-          <option value="pill">Pill</option>
-        </select>
-      </label>
-      <label>Card Corners
-        <select data-style="cardCorners">
-          <option value="sharp">Sharp</option>
-          <option value="soft">Soft</option>
-          <option value="rounded">Rounded</option>
-        </select>
-      </label>
+      <div class="lr-choice-field">Button Shapes
+        ${shapeButtons("buttonShape", [
+          { value: "sharp", label: "Sharp" },
+          { value: "slight", label: "Slightly Rounded" },
+          { value: "rounded", label: "Rounded" },
+          { value: "pill", label: "Pill" },
+        ])}
+      </div>
+      <div class="lr-choice-field">Card Corners
+        ${shapeButtons("cardCorners", [
+          { value: "sharp", label: "Sharp" },
+          { value: "soft", label: "Soft" },
+          { value: "rounded", label: "Rounded" },
+        ])}
+      </div>
       <label>Spacing Feel
         <select data-style="spacing">
           <option value="compact">Compact</option>
@@ -315,6 +346,27 @@ export function writeControls(root, style) {
   const quaternary = root.querySelector('[data-optional="quaternary"]');
   if (tertiary) tertiary.hidden = !next.tertiaryOn;
   if (quaternary) quaternary.hidden = !next.quaternaryOn;
+  root.querySelectorAll("[data-font-pick]").forEach((pick) => {
+    const name = pick.dataset.fontPick;
+    const value = next[name];
+    const current = pick.querySelector(".lr-font-current");
+    const label = value === "default" ? "Template Default" : value;
+    if (current) {
+      current.textContent = label;
+      current.style.fontFamily = value === "default" ? "" : `"${value}", sans-serif`;
+    }
+    pick.querySelectorAll("[data-font]").forEach((button) => {
+      button.setAttribute("aria-selected", button.dataset.font === value ? "true" : "false");
+    });
+  });
+  root.querySelectorAll("[data-shape-pick]").forEach((pick) => {
+    const value = next[pick.dataset.shapePick];
+    pick.querySelectorAll("[data-choice]").forEach((button) => {
+      const on = button.dataset.choice === value;
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
 }
 
 export function bindControls(root, onChange) {
@@ -327,17 +379,45 @@ export function bindControls(root, onChange) {
     if (hexField) hexField.value = next;
     if (readout) readout.textContent = next;
   };
+  const emit = () => {
+    const style = readControls(root);
+    writeControls(root, style);
+    onChange(style);
+  };
+  root.addEventListener("click", (event) => {
+    const current = event.target.closest(".lr-font-current");
+    if (current) {
+      const pick = current.closest("[data-font-pick]");
+      const list = pick.querySelector(".lr-font-list");
+      const open = list.hidden;
+      root.querySelectorAll(".lr-font-list").forEach((panel) => { panel.hidden = true; });
+      root.querySelectorAll(".lr-font-current").forEach((button) => button.setAttribute("aria-expanded", "false"));
+      list.hidden = !open;
+      current.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    const fontButton = event.target.closest("[data-font]");
+    if (fontButton) {
+      const pick = fontButton.closest("[data-font-pick]");
+      pick.querySelector("[data-style]").value = fontButton.dataset.font;
+      pick.querySelector(".lr-font-list").hidden = true;
+      pick.querySelector(".lr-font-current").setAttribute("aria-expanded", "false");
+      emit();
+      return;
+    }
+    const shapeButton = event.target.closest("[data-choice]");
+    if (shapeButton) {
+      shapeButton.closest("[data-shape-pick]").querySelector("[data-style]").value = shapeButton.dataset.choice;
+      emit();
+    }
+  });
   root.addEventListener("input", (event) => {
     const hexField = event.target.closest("[data-hex]");
     if (hexField) syncHex(hexField.dataset.hex, hexField.value);
-    const style = readControls(root);
-    writeControls(root, style);
-    onChange(style);
+    emit();
   });
   root.addEventListener("change", () => {
-    const style = readControls(root);
-    writeControls(root, style);
-    onChange(style);
+    emit();
   });
 }
 
@@ -380,6 +460,7 @@ export function mountTemplateCustomizer() {
   else document.body.append(button);
   document.body.append(panel);
 
+  preloadCustomizerFonts();
   const start = readStyle() || defaultStyle();
   writeControls(panel, start);
   if (readStyle()) applyStyle(start);
@@ -410,6 +491,7 @@ export function mountOrderCustomizer(details) {
   const host = details.querySelector("[data-custom-host]");
   if (!host) return null;
   host.innerHTML = customizerMarkup("order");
+  preloadCustomizerFonts();
   const start = styleFromSearch() || readStyle() || defaultStyle();
   writeControls(host, start);
   bindControls(host, (style) => {
