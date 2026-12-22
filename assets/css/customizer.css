@@ -62,12 +62,86 @@
 }
 .lr-custom-grid { display: grid; gap: 0.65rem; }
 .lr-custom-grid label,
-.lr-color-row {
+.lr-color-row,
+.lr-choice-field {
   display: grid;
   gap: 0.25rem;
   font-size: 0.9rem;
   font-weight: 500;
 }
+.lr-font-pick { position: relative; }
+.lr-font-current,
+.lr-font-list button {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #D9D3C8;
+  border-radius: 8px;
+  background: #fff;
+  color: #1C2420;
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.lr-font-list {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.25rem);
+  display: grid;
+  gap: 0.2rem;
+  max-height: 220px;
+  overflow: auto;
+  padding: 0.3rem;
+  background: #fff;
+  border: 1px solid #D9D3C8;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(31, 58, 46, 0.12);
+}
+.lr-font-list[hidden] { display: none; }
+.lr-font-list button { border-color: transparent; }
+.lr-font-list button[aria-selected="true"] {
+  background: #E7EFE4;
+  border-color: #C5CFC6;
+}
+.lr-shape-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.lr-shape-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid #D9D3C8;
+  border-radius: 10px;
+  background: #fff;
+  color: #1C2420;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.lr-shape-btn.is-on {
+  border-color: #1F3A2E;
+  background: #E7EFE4;
+  box-shadow: inset 0 0 0 1px #1F3A2E;
+}
+.lr-shape {
+  width: 28px;
+  height: 18px;
+  border: 1.5px solid #1F3A2E;
+  background: #F7F6F2;
+  flex: none;
+}
+.lr-shape-sharp { border-radius: 0; }
+.lr-shape-slight { border-radius: 6px; }
+.lr-shape-soft { border-radius: 8px; height: 22px; }
+.lr-shape-rounded { border-radius: 12px; }
+.lr-shape-pill { border-radius: 999px; }
+[data-shape-pick="cardCorners"] .lr-shape { height: 22px; width: 28px; }
 .lr-color-row[hidden] { display: none; }
 .lr-custom-grid select,
 .lr-custom-grid input[type="text"] {

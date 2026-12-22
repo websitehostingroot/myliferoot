@@ -70,16 +70,16 @@ export const serviceZips = [
 export const comparisons = [
   {
     before: img("before.jpg"),
-    after: img("house.jpg"),
-    beforeAlt: "An open green meadow under a wide sky",
-    afterAlt: "A finished yard with a lawn, tree, and planted beds beside a house",
+    after: img("after.jpg"),
+    beforeAlt: "A messy yard covered in fallen leaves with overgrown beds along a wooden fence",
+    afterAlt: "The same yard after cleanup: freshly mowed striped lawn, leaf-free, with edged mulch beds and trimmed shrubs",
     caption: "Sample photos for the slider — swap in a client's own before and after.",
   },
   {
     before: img("before2.jpg"),
     after: img("after2.jpg"),
-    beforeAlt: "Hands planting a small seedling in dark soil",
-    afterAlt: "Close green leaves filling a garden bed",
+    beforeAlt: "An overgrown front garden bed full of weeds",
+    afterAlt: "The same bed cleaned up with fresh dark mulch, a crisp edge, and trimmed shrubs",
     caption: "A second sample pair, for planting rather than lawn.",
   },
 ];

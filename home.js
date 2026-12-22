@@ -579,6 +579,29 @@ function discounted(value, percent) {
   return percent ? value * (1 - percent / 100) : value;
 }
 
+function paintOrderPriceLabels(bill, hours) {
+  const annual = bill === "annual";
+  const planNames = {
+    basic: "Basic",
+    standard: "Standard",
+    premium: "Premium (Recommended)",
+    "premium-plus": "Premium+",
+  };
+  orderForm?.querySelectorAll("#order-plan option[data-monthly]").forEach((option) => {
+    const monthly = option.value === "premium-plus" ? planMonthly("premium-plus", hours) : Number(option.dataset.monthly);
+    const amount = annual ? monthly * 10 : monthly;
+    const suffix = annual ? "/ year" : "/ month";
+    const prefix = option.value === "premium-plus" && hours === 5 ? "from " : "";
+    option.textContent = `${planNames[option.value]} — ${prefix}${money(amount)} ${suffix}`;
+  });
+  const aiLabel = document.getElementById("order-ai-label");
+  if (aiLabel) {
+    aiLabel.textContent = annual
+      ? "Standalone AI Chat Assistant — $490 / year"
+      : "Standalone AI Chat Assistant — $49/mo";
+  }
+}
+
 function updateOrderTotals() {
   if (!orderForm) return;
   syncZeroDownOptions();
@@ -594,6 +617,7 @@ function updateOrderTotals() {
   document.querySelectorAll("[data-order-bill]").forEach((button) => {
     button.classList.toggle("is-on", button.dataset.orderBill === bill);
   });
+  paintOrderPriceLabels(bill, hours);
 
   const addons = [...orderForm.querySelectorAll('input[name="addons"]:checked')].map((box) => box.value);
   const oneTime = (addons.includes("local-seo") ? 249 : 0) + (addons.includes("branded-email") ? 129 : 0);
