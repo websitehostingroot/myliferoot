@@ -1,7 +1,7 @@
 const API = "https://myliferoot-referrals.myliferoot.workers.dev";
 const TOKEN_KEY = "lr-referral-token";
 const CODE_KEY = "lr-referral-code";
-const GATE_COPY = "Sign in with your email and a 6-digit verification code to request your free draft (limit 1 free draft per user).";
+const GATE_COPY = "Sign in with your email, password, and a 6-digit verification code to request your free draft (limit 1 free draft per user).";
 
 const state = {
   token: "",
@@ -78,11 +78,22 @@ function setSession(token, user) {
 function authPanelMarkup(id) {
   return `
     <div class="lr-code-auth" data-auth-panel="${id}">
-      <div class="lr-auth-form lr-code-step" data-auth-step="email">
-        <label>Name <input name="auth_name" autocomplete="name" placeholder="Optional"></label>
+      <div class="lr-tabs" role="tablist" aria-label="Account" data-auth-tabs>
+        <button type="button" class="is-on" role="tab" aria-selected="true" data-tab="login">Sign In</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="signup">Create Account</button>
+      </div>
+      <div class="lr-auth-form lr-code-step" data-auth-step="login">
         <label>Email <input name="auth_email" type="email" required autocomplete="email" inputmode="email"></label>
+        <label>Password <input name="auth_password" type="password" required autocomplete="current-password"></label>
         <p class="lrx-error" data-auth-error role="alert"></p>
-        <button class="btn" type="button" data-auth-send>Send Verification Code</button>
+        <button class="btn" type="button" data-auth-login>Sign In</button>
+      </div>
+      <div class="lr-auth-form lr-code-step" data-auth-step="signup" hidden>
+        <label>Name <input name="auth_name" required autocomplete="name"></label>
+        <label>Email <input name="auth_email" type="email" required autocomplete="email" inputmode="email"></label>
+        <label>Password <input name="auth_password" type="password" required autocomplete="new-password" minlength="8"></label>
+        <p class="lrx-error" data-auth-error role="alert"></p>
+        <button class="btn" type="button" data-auth-signup>Create Account</button>
       </div>
       <div class="lr-auth-form lr-code-step" data-auth-step="code" hidden>
         <p class="fine" data-auth-sent></p>
@@ -91,7 +102,7 @@ function authPanelMarkup(id) {
         <button class="btn" type="button" data-auth-verify>Verify &amp; Sign In</button>
         <div class="lr-code-actions">
           <button class="btn secondary" type="button" data-auth-resend>Resend code</button>
-          <button class="btn secondary" type="button" data-auth-reset>Use a different email</button>
+          <button class="btn secondary" type="button" data-auth-back>Back</button>
         </div>
       </div>
     </div>`;
@@ -119,7 +130,7 @@ function ensureUi() {
         <button type="button" class="lr-modal-close" data-close-modal aria-label="Close">×</button>
       </div>
       <div class="lr-auth-view">
-        <p class="fine">Enter your email and we'll send a 6-digit verification code. No password needed.</p>
+        <p class="fine">Sign in or create an account with your email and password. We'll then send a 6-digit verification code.</p>
         ${authPanelMarkup("modal")}
       </div>
       <div class="lr-dash-view" hidden>
@@ -194,7 +205,8 @@ function paintModal() {
   } else {
     auth.hidden = false;
     dash.hidden = true;
-    title.textContent = "Sign In";
+    const modalPanel = authPanels.find((panel) => panel.id === "modal");
+    title.textContent = modalPanel?.mode === "signup" ? "Create Account" : "Sign In";
   }
 }
 
@@ -232,8 +244,28 @@ function panelError(panel, message) {
   if (visible) visible.textContent = message || "";
 }
 
+function credentialsStep(panel) {
+  return panel.root.querySelector(`[data-auth-step="${panel.mode === "signup" ? "signup" : "login"}"]`);
+}
+
+function setPanelTab(panel, name) {
+  panel.mode = name === "signup" ? "signup" : "login";
+  panel.root.querySelectorAll("[data-tab]").forEach((tab) => {
+    const on = tab.dataset.tab === panel.mode;
+    tab.classList.toggle("is-on", on);
+    tab.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  if (panel.step !== "code") showAuthStep(panel, panel.mode);
+  if (panel.id === "modal" && !state.user) {
+    const title = document.getElementById("lr-auth-title");
+    if (title) title.textContent = panel.mode === "signup" ? "Create Account" : "Sign In";
+  }
+}
+
 function showAuthStep(panel, step) {
   panel.step = step;
+  const tabs = panel.root.querySelector("[data-auth-tabs]");
+  if (tabs) tabs.hidden = step === "code";
   panel.root.querySelectorAll("[data-auth-step]").forEach((form) => {
     form.hidden = form.dataset.authStep !== step;
   });
@@ -242,50 +274,91 @@ function showAuthStep(panel, step) {
   focus?.focus();
 }
 
-function readPanelEmail(panel) {
-  return String(panel.emailForm.querySelector('[name="auth_email"]')?.value || "").trim();
+function readStepValue(step, name) {
+  return String(step?.querySelector(`[name="${name}"]`)?.value || "").trim();
 }
 
-function readPanelName(panel) {
-  return String(panel.emailForm.querySelector('[name="auth_name"]')?.value || "").trim();
+function rateLimitMessage(data, fallback) {
+  const wait = data.retryAfterSeconds ? ` Try again in ${data.retryAfterSeconds} seconds.` : "";
+  return (data.error || fallback) + wait;
 }
 
-async function sendVerificationCode(panel) {
-  const email = readPanelEmail(panel);
-  const name = readPanelName(panel);
+async function startPasswordAuth(panel) {
+  const step = credentialsStep(panel);
+  const email = readStepValue(step, "auth_email");
+  const password = String(step?.querySelector('[name="auth_password"]')?.value || "");
+  const name = readStepValue(step, "auth_name");
   if (!email) {
     panelError(panel, "Please enter a valid email address");
-    return false;
+    return;
   }
-  const button = panel.emailForm.querySelector("[data-auth-send]");
+  if (panel.mode === "signup" && !name) {
+    panelError(panel, "Please enter your name.");
+    return;
+  }
+  if (password.length < (panel.mode === "signup" ? 8 : 1)) {
+    panelError(panel, panel.mode === "signup" ? "Password must be at least 8 characters." : "Please enter your password.");
+    return;
+  }
+  const button = step.querySelector(panel.mode === "signup" ? "[data-auth-signup]" : "[data-auth-login]");
   if (button) button.disabled = true;
   try {
-    const { response, data } = await api("/api/auth/send-code", {
+    const path = panel.mode === "signup" ? "/api/signup" : "/api/login";
+    const body = panel.mode === "signup" ? { name, email, password } : { email, password };
+    const { response, data } = await api(path, {
       method: "POST",
-      body: JSON.stringify(name ? { email, name } : { email }),
+      body: JSON.stringify(body),
     });
-    if (response.status === 429) {
-      const wait = data.retryAfterSeconds ? ` Try again in ${data.retryAfterSeconds} seconds.` : "";
-      throw new Error((data.error || "Please wait before requesting another code.") + wait);
+    if (response.status === 429) throw new Error(rateLimitMessage(data, "Please wait before trying again."));
+    if (response.status === 409) throw new Error(data.error || "That email is already registered.");
+    if (response.status === 401) throw new Error(data.error || "Invalid email or password");
+    if (!response.ok || !data.needsVerification || !data.challengeToken) {
+      throw new Error(data.error || (panel.mode === "signup" ? "Could not create the account." : "Could not sign in."));
     }
-    if (!response.ok || !data.ok) throw new Error(data.error || "Could not send the verification code.");
-    panel.pendingEmail = email;
-    panel.pendingName = name;
-    panel.codeForm.querySelector("[data-auth-sent]").textContent = `We sent a 6-digit code to ${email}.`;
+    panel.pendingEmail = data.email || email;
+    panel.challengeToken = data.challengeToken;
+    panel.codeForm.querySelector("[data-auth-sent]").textContent = `We sent a 6-digit verification code to ${panel.pendingEmail}.`;
     showAuthStep(panel, "code");
-    return true;
   } catch (err) {
-    panelError(panel, err.message || "Could not send the verification code.");
-    return false;
+    panelError(panel, err.message || "Could not continue.");
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+async function resendVerificationCode(panel) {
+  if (!panel.pendingEmail || !panel.challengeToken) {
+    showAuthStep(panel, panel.mode);
+    return;
+  }
+  const button = panel.root.querySelector("[data-auth-resend]");
+  if (button) button.disabled = true;
+  try {
+    const { response, data } = await api("/api/auth/resend-code", {
+      method: "POST",
+      body: JSON.stringify({ email: panel.pendingEmail, challengeToken: panel.challengeToken }),
+    });
+    if (response.status === 429) throw new Error(rateLimitMessage(data, "Please wait before requesting another code."));
+    if (!response.ok || !data.ok) throw new Error(data.error || "Could not resend the verification code.");
+    if (data.challengeToken) panel.challengeToken = data.challengeToken;
+    if (data.email) panel.pendingEmail = data.email;
+    panel.codeForm.querySelector("[data-auth-sent]").textContent = `We sent a 6-digit verification code to ${panel.pendingEmail}.`;
+    panelError(panel, "");
+  } catch (err) {
+    panelError(panel, err.message || "Could not resend the verification code.");
   } finally {
     if (button) button.disabled = false;
   }
 }
 
 async function verifyVerificationCode(panel) {
-  const email = panel.pendingEmail || readPanelEmail(panel);
-  const name = panel.pendingName || readPanelName(panel);
+  const email = panel.pendingEmail;
   const code = String(panel.codeForm.querySelector('[name="auth_code"]')?.value || "").replace(/\D/g, "");
+  if (!email || !panel.challengeToken) {
+    panelError(panel, "Start again with your email and password.");
+    showAuthStep(panel, panel.mode);
+    return;
+  }
   if (code.length !== 6) {
     panelError(panel, "Enter the 6-digit code from your email.");
     return;
@@ -293,16 +366,17 @@ async function verifyVerificationCode(panel) {
   const button = panel.codeForm.querySelector("[data-auth-verify]");
   if (button) button.disabled = true;
   try {
-    const body = name ? { email, code, name } : { email, code };
     const { response, data } = await api("/api/auth/verify-code", {
       method: "POST",
-      body: JSON.stringify(body),
+      body: JSON.stringify({ email, code, challengeToken: panel.challengeToken }),
     });
     const user = normalizeUser(data);
     if (!response.ok || !data.token || !user) throw new Error(data.error || "Could not verify that code.");
-    setSession(data.token, user);
+    panel.challengeToken = "";
+    panel.pendingEmail = "";
     panel.codeForm.querySelector('[name="auth_code"]').value = "";
-    showAuthStep(panel, "email");
+    setSession(data.token, user);
+    showAuthStep(panel, panel.mode);
   } catch (err) {
     panelError(panel, err.message || "Could not verify that code.");
   } finally {
@@ -316,24 +390,35 @@ function bindAuthPanel(root, id) {
   const panel = {
     id,
     root,
-    step: "email",
+    mode: "login",
+    step: "login",
     pendingEmail: "",
-    pendingName: "",
-    emailForm: root.querySelector('[data-auth-step="email"]'),
+    challengeToken: "",
     codeForm: root.querySelector('[data-auth-step="code"]'),
   };
   authPanels.push(panel);
-  panel.emailForm.querySelector("[data-auth-send]")?.addEventListener("click", async () => {
-    await sendVerificationCode(panel);
+  panel.root.querySelectorAll("[data-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => setPanelTab(panel, tab.dataset.tab));
+  });
+  panel.root.querySelector("[data-auth-login]")?.addEventListener("click", async () => {
+    panel.mode = "login";
+    await startPasswordAuth(panel);
+  });
+  panel.root.querySelector("[data-auth-signup]")?.addEventListener("click", async () => {
+    panel.mode = "signup";
+    await startPasswordAuth(panel);
+  });
+  panel.root.querySelectorAll('[data-auth-step="login"] input, [data-auth-step="signup"] input').forEach((input) => {
+    input.addEventListener("keydown", async (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        panel.mode = input.closest("[data-auth-step]")?.dataset.authStep === "signup" ? "signup" : "login";
+        await startPasswordAuth(panel);
+      }
+    });
   });
   panel.codeForm.querySelector("[data-auth-verify]")?.addEventListener("click", async () => {
     await verifyVerificationCode(panel);
-  });
-  panel.emailForm.querySelector('[name="auth_email"]')?.addEventListener("keydown", async (event) => {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      await sendVerificationCode(panel);
-    }
   });
   const codeInput = panel.codeForm.querySelector('[name="auth_code"]');
   codeInput?.addEventListener("input", () => {
@@ -346,16 +431,13 @@ function bindAuthPanel(root, id) {
     }
   });
   panel.root.querySelector("[data-auth-resend]")?.addEventListener("click", async () => {
-    panel.emailForm.querySelector('[name="auth_email"]').value = panel.pendingEmail;
-    panel.emailForm.querySelector('[name="auth_name"]').value = panel.pendingName;
-    showAuthStep(panel, "email");
-    await sendVerificationCode(panel);
+    await resendVerificationCode(panel);
   });
-  panel.root.querySelector("[data-auth-reset]")?.addEventListener("click", () => {
+  panel.root.querySelector("[data-auth-back]")?.addEventListener("click", () => {
+    panel.challengeToken = "";
     panel.pendingEmail = "";
-    panel.pendingName = "";
     if (codeInput) codeInput.value = "";
-    showAuthStep(panel, "email");
+    showAuthStep(panel, panel.mode);
   });
 }
 
