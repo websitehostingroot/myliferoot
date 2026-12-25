@@ -1,6 +1,7 @@
 const API = "https://myliferoot-referrals.myliferoot.workers.dev";
 const TOKEN_KEY = "lr-referral-token";
 const CODE_KEY = "lr-referral-code";
+const GATE_COPY = "Sign in with your email and a 6-digit verification code to request your free draft (limit 1 free draft per user).";
 
 const state = {
   token: "",
@@ -9,6 +10,9 @@ const state = {
   discountPercent: 0,
   referrerName: "",
 };
+
+let started = false;
+const authPanels = [];
 
 function readToken() {
   try { return localStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; }
@@ -50,6 +54,49 @@ function referralUrl(code) {
   return `https://myliferoot.com/?ref=${encodeURIComponent(code)}`;
 }
 
+function normalizeUser(data) {
+  if (!data) return null;
+  if (data.user && typeof data.user === "object") return data.user;
+  if (data.email) return data;
+  return null;
+}
+
+function notifyAuth() {
+  window.dispatchEvent(new CustomEvent("lr-auth-change", { detail: getAuthState() }));
+}
+
+function setSession(token, user) {
+  state.token = token || "";
+  state.user = user || null;
+  writeToken(state.token);
+  paintButton();
+  paintModal();
+  paintAuthPanels();
+  notifyAuth();
+}
+
+function authPanelMarkup(id) {
+  return `
+    <div class="lr-code-auth" data-auth-panel="${id}">
+      <div class="lr-auth-form lr-code-step" data-auth-step="email">
+        <label>Name <input name="auth_name" autocomplete="name" placeholder="Optional"></label>
+        <label>Email <input name="auth_email" type="email" required autocomplete="email" inputmode="email"></label>
+        <p class="lrx-error" data-auth-error role="alert"></p>
+        <button class="btn" type="button" data-auth-send>Send Verification Code</button>
+      </div>
+      <div class="lr-auth-form lr-code-step" data-auth-step="code" hidden>
+        <p class="fine" data-auth-sent></p>
+        <label>6-Digit Code <input name="auth_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></label>
+        <p class="lrx-error" data-auth-error role="alert"></p>
+        <button class="btn" type="button" data-auth-verify>Verify &amp; Sign In</button>
+        <div class="lr-code-actions">
+          <button class="btn secondary" type="button" data-auth-resend>Resend code</button>
+          <button class="btn secondary" type="button" data-auth-reset>Use a different email</button>
+        </div>
+      </div>
+    </div>`;
+}
+
 function ensureUi() {
   if (document.getElementById("lr-auth-modal")) return;
 
@@ -72,26 +119,12 @@ function ensureUi() {
         <button type="button" class="lr-modal-close" data-close-modal aria-label="Close">×</button>
       </div>
       <div class="lr-auth-view">
-        <p class="fine">Not needed to place an order — only needed to create and track your referral link.</p>
-        <div class="lr-tabs" role="tablist" aria-label="Account">
-          <button type="button" class="is-on" role="tab" aria-selected="true" data-tab="login">Sign In</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="signup">Create Account</button>
-        </div>
-        <form id="lr-login-form" class="lr-auth-form">
-          <label>Email <input name="email" type="email" required autocomplete="email"></label>
-          <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
-          <p class="lrx-error" id="lr-login-error" role="alert"></p>
-          <button class="btn" type="submit">Sign In</button>
-        </form>
-        <form id="lr-signup-form" class="lr-auth-form" hidden>
-          <label>Name <input name="name" required autocomplete="name"></label>
-          <label>Email <input name="email" type="email" required autocomplete="email"></label>
-          <label>Password <input name="password" type="password" required autocomplete="new-password" minlength="8"></label>
-          <p class="lrx-error" id="lr-signup-error" role="alert"></p>
-          <button class="btn" type="submit">Create Account</button>
-        </form>
+        <p class="fine">Enter your email and we'll send a 6-digit verification code. No password needed.</p>
+        ${authPanelMarkup("modal")}
       </div>
       <div class="lr-dash-view" hidden>
+        <p class="fine">Signed in as <strong id="lr-dash-email"></strong></p>
+        <p id="lr-dash-draft" class="fine"></p>
         <p class="fine">Share this link. Anyone who uses it gets 5% off sitewide, and no account is needed.</p>
         <p><strong>Referral Code</strong><br><span id="lr-dash-code"></span></p>
         <label>Referral Link
@@ -109,6 +142,18 @@ function ensureUi() {
   if (header) header.after(banner);
   else document.body.prepend(banner);
   document.body.append(modal);
+}
+
+function mountDraftGates() {
+  document.querySelectorAll("[data-draft-gate]").forEach((gate) => {
+    if (gate.dataset.ready) return;
+    gate.dataset.ready = "1";
+    const id = gate.dataset.draftGate;
+    gate.innerHTML = `
+      <p class="draft-gate-copy">${GATE_COPY}</p>
+      ${authPanelMarkup(id)}
+      <p class="fine">You can also use Sign In at the top right. Both use the same signed-in session.</p>`;
+  });
 }
 
 function paintButton() {
@@ -132,9 +177,12 @@ function paintModal() {
   if (state.user) {
     auth.hidden = true;
     dash.hidden = false;
-    title.textContent = "Referral Dashboard";
-    document.getElementById("lr-dash-code").textContent = state.user.code || "";
-    document.getElementById("lr-dash-url").value = state.user.referralUrl || referralUrl(state.user.code || "");
+    title.textContent = "Your Account";
+    document.getElementById("lr-dash-email").textContent = state.user.email || "";
+    const draft = document.getElementById("lr-dash-draft");
+    draft.textContent = state.user.draftSubmitted ? "Free draft already used" : "1 free draft available";
+    document.getElementById("lr-dash-code").textContent = state.user.referralCode || state.user.code || "";
+    document.getElementById("lr-dash-url").value = state.user.referralUrl || referralUrl(state.user.referralCode || state.user.code || "");
     document.getElementById("lr-dash-count").textContent = String(state.user.referralCount ?? (state.user.referrals || []).length ?? 0);
     const list = document.getElementById("lr-dash-list");
     const referrals = Array.isArray(state.user.referrals) ? state.user.referrals : [];
@@ -148,6 +196,16 @@ function paintModal() {
     dash.hidden = true;
     title.textContent = "Sign In";
   }
+}
+
+function paintAuthPanels() {
+  const signedIn = Boolean(state.user?.emailVerified);
+  document.querySelectorAll("[data-draft-gate]").forEach((gate) => {
+    gate.hidden = signedIn;
+  });
+  authPanels.forEach((panel) => {
+    if (signedIn && panel.id !== "modal") panel.root.hidden = true;
+  });
 }
 
 function openModal() {
@@ -166,16 +224,139 @@ function closeModal() {
   document.body.classList.remove("lr-modal-open");
 }
 
-function setTab(name) {
-  const modal = document.getElementById("lr-auth-modal");
-  modal.querySelectorAll("[data-tab]").forEach((tab) => {
-    const on = tab.dataset.tab === name;
-    tab.classList.toggle("is-on", on);
-    tab.setAttribute("aria-selected", on ? "true" : "false");
+function panelError(panel, message) {
+  panel.root.querySelectorAll("[data-auth-error]").forEach((node) => {
+    node.textContent = "";
   });
-  document.getElementById("lr-login-form").hidden = name !== "login";
-  document.getElementById("lr-signup-form").hidden = name !== "signup";
-  document.getElementById("lr-auth-title").textContent = name === "signup" ? "Create Account" : "Sign In";
+  const visible = panel.root.querySelector("[data-auth-step]:not([hidden]) [data-auth-error]");
+  if (visible) visible.textContent = message || "";
+}
+
+function showAuthStep(panel, step) {
+  panel.step = step;
+  panel.root.querySelectorAll("[data-auth-step]").forEach((form) => {
+    form.hidden = form.dataset.authStep !== step;
+  });
+  panelError(panel, "");
+  const focus = panel.root.querySelector(`[data-auth-step="${step}"] input`);
+  focus?.focus();
+}
+
+function readPanelEmail(panel) {
+  return String(panel.emailForm.querySelector('[name="auth_email"]')?.value || "").trim();
+}
+
+function readPanelName(panel) {
+  return String(panel.emailForm.querySelector('[name="auth_name"]')?.value || "").trim();
+}
+
+async function sendVerificationCode(panel) {
+  const email = readPanelEmail(panel);
+  const name = readPanelName(panel);
+  if (!email) {
+    panelError(panel, "Please enter a valid email address");
+    return false;
+  }
+  const button = panel.emailForm.querySelector("[data-auth-send]");
+  if (button) button.disabled = true;
+  try {
+    const { response, data } = await api("/api/auth/send-code", {
+      method: "POST",
+      body: JSON.stringify(name ? { email, name } : { email }),
+    });
+    if (response.status === 429) {
+      const wait = data.retryAfterSeconds ? ` Try again in ${data.retryAfterSeconds} seconds.` : "";
+      throw new Error((data.error || "Please wait before requesting another code.") + wait);
+    }
+    if (!response.ok || !data.ok) throw new Error(data.error || "Could not send the verification code.");
+    panel.pendingEmail = email;
+    panel.pendingName = name;
+    panel.codeForm.querySelector("[data-auth-sent]").textContent = `We sent a 6-digit code to ${email}.`;
+    showAuthStep(panel, "code");
+    return true;
+  } catch (err) {
+    panelError(panel, err.message || "Could not send the verification code.");
+    return false;
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+async function verifyVerificationCode(panel) {
+  const email = panel.pendingEmail || readPanelEmail(panel);
+  const name = panel.pendingName || readPanelName(panel);
+  const code = String(panel.codeForm.querySelector('[name="auth_code"]')?.value || "").replace(/\D/g, "");
+  if (code.length !== 6) {
+    panelError(panel, "Enter the 6-digit code from your email.");
+    return;
+  }
+  const button = panel.codeForm.querySelector("[data-auth-verify]");
+  if (button) button.disabled = true;
+  try {
+    const body = name ? { email, code, name } : { email, code };
+    const { response, data } = await api("/api/auth/verify-code", {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+    const user = normalizeUser(data);
+    if (!response.ok || !data.token || !user) throw new Error(data.error || "Could not verify that code.");
+    setSession(data.token, user);
+    panel.codeForm.querySelector('[name="auth_code"]').value = "";
+    showAuthStep(panel, "email");
+  } catch (err) {
+    panelError(panel, err.message || "Could not verify that code.");
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+function bindAuthPanel(root, id) {
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = "1";
+  const panel = {
+    id,
+    root,
+    step: "email",
+    pendingEmail: "",
+    pendingName: "",
+    emailForm: root.querySelector('[data-auth-step="email"]'),
+    codeForm: root.querySelector('[data-auth-step="code"]'),
+  };
+  authPanels.push(panel);
+  panel.emailForm.querySelector("[data-auth-send]")?.addEventListener("click", async () => {
+    await sendVerificationCode(panel);
+  });
+  panel.codeForm.querySelector("[data-auth-verify]")?.addEventListener("click", async () => {
+    await verifyVerificationCode(panel);
+  });
+  panel.emailForm.querySelector('[name="auth_email"]')?.addEventListener("keydown", async (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      await sendVerificationCode(panel);
+    }
+  });
+  const codeInput = panel.codeForm.querySelector('[name="auth_code"]');
+  codeInput?.addEventListener("input", () => {
+    codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
+  });
+  codeInput?.addEventListener("keydown", async (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      await verifyVerificationCode(panel);
+    }
+  });
+  panel.root.querySelector("[data-auth-resend]")?.addEventListener("click", async () => {
+    panel.emailForm.querySelector('[name="auth_email"]').value = panel.pendingEmail;
+    panel.emailForm.querySelector('[name="auth_name"]').value = panel.pendingName;
+    showAuthStep(panel, "email");
+    await sendVerificationCode(panel);
+  });
+  panel.root.querySelector("[data-auth-reset]")?.addEventListener("click", () => {
+    panel.pendingEmail = "";
+    panel.pendingName = "";
+    if (codeInput) codeInput.value = "";
+    showAuthStep(panel, "email");
+  });
 }
 
 async function refreshMe() {
@@ -183,18 +364,61 @@ async function refreshMe() {
   if (!state.token) {
     state.user = null;
     paintButton();
+    paintModal();
+    paintAuthPanels();
+    notifyAuth();
     return;
   }
   try {
     const { response, data } = await api("/api/me");
-    if (!response.ok || !data.user) throw new Error("signed out");
-    state.user = data.user;
+    const user = normalizeUser(data);
+    if (!response.ok || !user) throw new Error("signed out");
+    state.user = user;
   } catch {
     state.token = "";
     state.user = null;
     writeToken("");
   }
   paintButton();
+  paintModal();
+  paintAuthPanels();
+  notifyAuth();
+}
+
+export function getAuthState() {
+  return {
+    token: state.token,
+    user: state.user,
+    signedIn: Boolean(state.user),
+    emailVerified: Boolean(state.user?.emailVerified),
+    draftSubmitted: Boolean(state.user?.draftSubmitted),
+  };
+}
+
+export function markDraftSubmitted(draftSubmittedAt) {
+  if (!state.user) return;
+  state.user = {
+    ...state.user,
+    draftSubmitted: true,
+    draftSubmittedAt: draftSubmittedAt || state.user.draftSubmittedAt || new Date().toISOString(),
+  };
+  paintModal();
+  notifyAuth();
+}
+
+export function markNeedsVerification() {
+  if (!state.user) return;
+  state.user = { ...state.user, emailVerified: false };
+  paintModal();
+  paintAuthPanels();
+  notifyAuth();
+}
+
+export async function submitDraftRequest(payload) {
+  return api("/api/draft/submit", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }
 
 export async function validateReferral(code) {
@@ -256,60 +480,14 @@ function bindUi() {
   const modal = document.getElementById("lr-auth-modal");
   modal.addEventListener("click", (event) => {
     if (event.target.closest("[data-close-modal]")) closeModal();
-    const tab = event.target.closest("[data-tab]");
-    if (tab) setTab(tab.dataset.tab);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !modal.hidden) closeModal();
   });
 
-  document.getElementById("lr-login-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const error = document.getElementById("lr-login-error");
-    error.textContent = "";
-    try {
-      const { response, data } = await api("/api/login", {
-        method: "POST",
-        body: JSON.stringify({
-          email: form.email.value.trim(),
-          password: form.password.value,
-        }),
-      });
-      if (!response.ok || !data.token) throw new Error(data.error || "Could not sign in.");
-      state.token = data.token;
-      state.user = data.user;
-      writeToken(data.token);
-      paintButton();
-      paintModal();
-    } catch (err) {
-      error.textContent = err.message || "Could not sign in.";
-    }
-  });
-
-  document.getElementById("lr-signup-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const error = document.getElementById("lr-signup-error");
-    error.textContent = "";
-    try {
-      const { response, data } = await api("/api/signup", {
-        method: "POST",
-        body: JSON.stringify({
-          email: form.email.value.trim(),
-          password: form.password.value,
-          name: form.name.value.trim(),
-        }),
-      });
-      if (!response.ok || !data.token) throw new Error(data.error || "Could not create the account.");
-      state.token = data.token;
-      state.user = data.user;
-      writeToken(data.token);
-      paintButton();
-      paintModal();
-    } catch (err) {
-      error.textContent = err.message || "Could not create the account.";
-    }
+  bindAuthPanel(modal.querySelector('[data-auth-panel="modal"]'), "modal");
+  document.querySelectorAll("[data-draft-gate]").forEach((gate) => {
+    bindAuthPanel(gate.querySelector("[data-auth-panel]"), gate.dataset.draftGate);
   });
 
   document.getElementById("lr-copy-link").addEventListener("click", async () => {
@@ -324,11 +502,7 @@ function bindUi() {
   });
 
   document.getElementById("lr-sign-out").addEventListener("click", () => {
-    state.token = "";
-    state.user = null;
-    writeToken("");
-    paintButton();
-    paintModal();
+    setSession("", null);
   });
 
   document.getElementById("lr-apply-referral")?.addEventListener("click", async () => {
@@ -340,7 +514,10 @@ function bindUi() {
 }
 
 export async function initReferrals() {
+  if (started) return;
+  started = true;
   ensureUi();
+  mountDraftGates();
   bindUi();
   await refreshMe();
   const params = new URLSearchParams(location.search);
@@ -349,6 +526,6 @@ export async function initReferrals() {
   else paintBanner();
 }
 
-if (document.querySelector("[data-account-btn], [data-open-referral], #draft-form")) {
+if (document.querySelector("[data-account-btn], [data-open-referral], #draft-form, [data-draft-gate]")) {
   initReferrals();
 }

@@ -1,6 +1,6 @@
 import { site } from "./site.config.js";
 import { mountOrderCustomizer, readStyle, saveStyle, styleFromSearch, styleSummary } from "./assets/js/customizer.js";
-import { getReferralState, recordReferralUse } from "./assets/js/referrals.js";
+import { getReferralState, recordReferralUse, getAuthState, markDraftSubmitted, markNeedsVerification, submitDraftRequest } from "./assets/js/referrals.js";
 
 const DEFAULT_EMAIL = "websitehostingroot@gmail.com";
 
@@ -47,6 +47,7 @@ document.querySelectorAll(".section-menu").forEach((menu) => {
 
 const questionForm = document.getElementById("question-form");
 const orderForm = document.getElementById("draft-form");
+const checkupForm = document.getElementById("checkup-form");
 const note = document.getElementById("form-note");
 const hasEndpoint = Boolean(site.formEndpoint && site.formEndpoint.startsWith("http"));
 const QUESTION_SUBJECT = "Question from myliferoot.com";
@@ -304,9 +305,80 @@ function showSendError(formError) {
   );
 }
 
-async function submitForm(form, validate, subject, success, formError, mailtoLines, thanks) {
+function draftUsedCopy(email) {
+  return `You've already submitted your 1 free draft request with ${email}. To follow up or ask a question, use Ask a Question above.`;
+}
+
+function formPayloadObject(form) {
+  const payload = {};
+  new FormData(form).forEach((value, key) => {
+    if (key in payload) {
+      payload[key] = Array.isArray(payload[key]) ? payload[key].concat(value) : [payload[key], value];
+    } else {
+      payload[key] = value;
+    }
+  });
+  return payload;
+}
+
+function paintDraftAccess() {
+  const auth = getAuthState();
+  const verified = Boolean(auth.emailVerified && auth.user?.email);
+  const used = Boolean(verified && auth.draftSubmitted);
+  [
+    { form: orderForm, signed: "order-signed", used: "order-used" },
+    { form: checkupForm, signed: "checkup-signed", used: "checkup-used" },
+  ].forEach(({ form, signed, used: usedId }) => {
+    if (!form) return;
+    const emailField = form.elements.email;
+    const nameField = form.elements.name;
+    const button = form.querySelector(".form-actions button[type=submit]");
+    const signedNote = document.getElementById(signed);
+    const usedNote = document.getElementById(usedId);
+    if (verified) {
+      if (emailField) {
+        emailField.value = auth.user.email;
+        emailField.readOnly = true;
+      }
+      if (nameField && !String(nameField.value || "").trim() && auth.user.name) {
+        nameField.value = auth.user.name;
+      }
+      if (signedNote) {
+        signedNote.hidden = used;
+        signedNote.textContent = used ? "" : `Signed in as ${auth.user.email} · 1 free draft available`;
+      }
+    } else {
+      if (emailField) emailField.readOnly = false;
+      if (signedNote) {
+        signedNote.hidden = true;
+        signedNote.textContent = "";
+      }
+    }
+    if (usedNote) {
+      usedNote.hidden = !used;
+      usedNote.textContent = used ? draftUsedCopy(auth.user.email) : "";
+    }
+    if (button) {
+      button.hidden = used;
+      button.disabled = !verified || used;
+    }
+  });
+}
+
+async function submitForm(form, validate, subject, success, formError, mailtoLines, thanks, options = {}) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (options.draft) {
+      const auth = getAuthState();
+      if (!auth.emailVerified) {
+        form.querySelector("[data-draft-gate] input[name=auth_email]")?.focus();
+        return;
+      }
+      if (auth.draftSubmitted) {
+        paintDraftAccess();
+        return;
+      }
+    }
     if (!validate()) return;
     if (String(form.elements._gotcha.value || "").trim()) return;
 
@@ -324,25 +396,58 @@ async function submitForm(form, validate, subject, success, formError, mailtoLin
       if (referral.code) {
         payload.set("referral_code", referral.code);
         payload.set("referral_discount", "5% off sitewide");
-        recordReferralUse({
-          code: referral.code,
-          customerEmail: String(form.elements.email.value || "").trim(),
-          customerName: String(form.elements.name.value || "").trim(),
-          orderSummary: `${payload.get("due_now")} due now, ${payload.get("first_year_total")} first year`,
-        });
       }
     }
 
-    if (!hasEndpoint) {
+    if (!options.draft && !hasEndpoint) {
       const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailtoLines(payload).join("\n"))}`;
       showSuccess(form, success, false, thanks);
       window.location.href = href;
       return;
     }
 
-    const button = form.querySelector("button[type=submit]");
+    const button = form.querySelector(".form-actions button[type=submit]");
     button.disabled = true;
     try {
+      if (options.draft) {
+        const body = formPayloadObject(form);
+        delete body.auth_name;
+        delete body.auth_email;
+        delete body.auth_code;
+        body.formType = options.formType;
+        body.email = String(form.elements.email.value || "").trim();
+        const referral = getReferralState();
+        if (referral.code) {
+          body.referral_code = referral.code;
+          body.referral_discount = "5% off sitewide";
+        }
+        const { response, data } = await submitDraftRequest(body);
+        if (response.status === 409 || data.alreadySubmitted) {
+          markDraftSubmitted(data.draftSubmittedAt);
+          paintDraftAccess();
+          return;
+        }
+        if (response.status === 403 || data.needsVerification) {
+          markNeedsVerification();
+          paintDraftAccess();
+          form.querySelector("[data-draft-gate] input[name=auth_email]")?.focus();
+          return;
+        }
+        if (!response.ok || !data.ok) throw new Error(data.error || String(response.status));
+        if (form === orderForm && referral.code) {
+          recordReferralUse({
+            code: referral.code,
+            customerEmail: String(form.elements.email.value || "").trim(),
+            customerName: String(form.elements.name.value || "").trim(),
+            orderSummary: `${payload.get("due_now")} due now, ${payload.get("first_year_total")} first year`,
+          });
+        }
+        markDraftSubmitted(data.draftSubmittedAt);
+        showSuccess(form, success, true, thanks);
+        paintDraftAccess();
+        return;
+      }
+
       const response = await fetch(site.formEndpoint, {
         method: "POST",
         body: payload,
@@ -404,6 +509,7 @@ if (orderForm) {
       String(payload.get("message") || ""),
     ],
     "We have your order, and we'll use it to start the free draft. Nothing is charged from this form.",
+    { draft: true, formType: "order" },
   );
 }
 
@@ -725,7 +831,6 @@ if (incomingStyle) {
   updateOrderTotals();
 }
 
-const checkupForm = document.getElementById("checkup-form");
 prepareForm(checkupForm, "New Free Site Checkup Request — Life Root");
 
 function validateCheckup() {
@@ -768,6 +873,10 @@ if (checkupForm) {
       String(payload.get("notes") || ""),
     ],
     "We have your website link. We'll review it and send back a free draft. Nothing is charged from this form.",
+    { draft: true, formType: "checkup" },
   );
 }
+
+window.addEventListener("lr-auth-change", paintDraftAccess);
+paintDraftAccess();
 

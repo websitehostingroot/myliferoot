@@ -475,6 +475,8 @@
           <p class="lede">Before you order, take a look at our <a href="features/">Features page</a> and check off any features you'd like included. If you don't pick any, we'll use our best judgement to choose what fits your site.</p>
           <p class="order-features"><a class="btn secondary" href="features/">Browse Features</a></p>
           <form id="draft-form" class="contact-form" novalidate>
+            <div class="draft-gate" data-draft-gate="order"></div>
+            <p class="fine draft-signed" id="order-signed" hidden></p>
             <p class="fine">A star marks a required field.</p>
             <div class="form-grid two">
               <label class="field">
@@ -591,6 +593,7 @@
             <div class="form-actions">
               <button class="btn" type="submit">Go to Checkout</button>
             </div>
+            <p class="draft-used" id="order-used" hidden></p>
             <p class="lrx-error" id="form-error" role="alert"></p>
           </form>
           <div id="draft-success" class="success" hidden></div>
@@ -601,6 +604,8 @@
           <div class="form-card">
           <p class="lede">Link your current website. We'll review it and send back a free draft showing a new, upgraded look.</p>
           <form id="checkup-form" class="contact-form" novalidate>
+            <div class="draft-gate" data-draft-gate="checkup"></div>
+            <p class="fine draft-signed" id="checkup-signed" hidden></p>
             <p class="fine">A star marks a required field.</p>
             <div class="form-grid">
               <label class="field">
@@ -631,6 +636,7 @@
             <div class="form-actions">
               <button class="btn" type="submit">Request a Free Checkup</button>
             </div>
+            <p class="draft-used" id="checkup-used" hidden></p>
             <p class="lrx-error" id="checkup-error" role="alert"></p>
           </form>
           <div id="checkup-success" class="success" hidden></div>
