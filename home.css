@@ -313,6 +313,37 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
   font: inherit;
 }
 .lr-dash-list { margin: 0; padding-left: 1.1rem; }
+.lr-code-auth { display: grid; gap: 0.65rem; }
+.lr-code-step[hidden] { display: none; }
+.lr-code-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.lr-code-auth input[name="code"] {
+  letter-spacing: 0.28em;
+  font-variant-numeric: tabular-nums;
+}
+.draft-gate {
+  margin: 0 0 0.85rem;
+  padding: 0.9rem 0.95rem;
+  border: 1px solid #D5E0D4;
+  border-radius: 12px;
+  background: #F3F6F1;
+}
+.draft-gate[hidden],
+.draft-signed[hidden],
+.draft-used[hidden] { display: none; }
+.draft-gate-copy { margin: 0 0 0.7rem; color: var(--pine); font-weight: 500; }
+.draft-signed { margin: 0 0 0.7rem; color: var(--pine); }
+.draft-used {
+  margin: 0.7rem 0 0;
+  padding: 0.8rem 0.9rem;
+  border-radius: 10px;
+  background: #F3F6F1;
+  color: var(--pine);
+}
+.contact-form input[readonly] {
+  background: #F7F4EE;
+  color: var(--muted);
+}
+.form-actions button[hidden] { display: none; }
 .refer-fold { margin-top: 0.4rem; }
 .bill-toggle { display: flex; gap: 0.4rem; margin-top: 0.8rem; }
 .bill-toggle button {
