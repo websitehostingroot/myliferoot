@@ -205,14 +205,14 @@
           <h2>Hosting and Maintenance</h2>
           <p class="lede">Hosting and maintenance is what keeps the website online and looked after. <span data-policy="plansIntro">Plans renew monthly on your signup date.</span> A plan is not a new website.</p>
           <div class="bill-toggle" role="group" aria-label="Billing Period">
-            <button type="button" class="is-on" data-bill="monthly">Monthly</button>
-            <button type="button" data-bill="annual">Annual</button>
+            <button type="button" data-bill="monthly">Monthly</button>
+            <button type="button" class="is-on" data-bill="annual">Annual</button>
           </div>
         </div>
         <div class="price-grid">
           <article class="price-card" data-reveal>
             <h3>Basic</h3>
-            <p class="amount" data-monthly="29.99"><span>$29.99</span> <small>/ month</small></p>
+            <p class="amount" data-monthly="29.99"><span>$24.99</span> <small>/ month</small><small class="amount-year">$299.90 / year</small></p>
             <ul>
               <li>Your domain name and the server that hosts your website</li>
               <li>Bug fixes any time, for problems in our design or our work</li>
@@ -224,7 +224,7 @@
           </article>
           <article class="price-card is-quiet" data-reveal>
             <h3>Standard</h3>
-            <p class="amount" data-monthly="49.99"><span>$49.99</span> <small>/ month</small></p>
+            <p class="amount" data-monthly="49.99"><span>$41.66</span> <small>/ month</small><small class="amount-year">$499.90 / year</small></p>
             <ul>
               <li>Everything in Basic</li>
               <li>1 hour of work per month for updates, changes, and improvements</li>
@@ -233,7 +233,7 @@
           </article>
           <article class="price-card is-featured" data-reveal>
             <h3>Premium (Recommended)</h3>
-            <p class="amount" data-monthly="99.99"><span>$99.99</span> <small>/ month</small></p>
+            <p class="amount" data-monthly="99.99"><span>$83.33</span> <small>/ month</small><small class="amount-year">$999.90 / year</small></p>
             <ul>
               <li>Everything in Standard</li>
               <li>4 hours of work per month for updates, changes, and improvements</li>
@@ -243,7 +243,7 @@
           </article>
           <article class="price-card" data-reveal>
             <h3>Premium+</h3>
-            <p class="amount" data-monthly="159.99"><span id="plus-from">From </span><span id="plus-price">$159.99</span> <small>/ month</small></p>
+            <p class="amount" data-monthly="159.99"><span id="plus-from">From </span><span id="plus-price">$133.33</span> <small>/ month</small><small class="amount-year" id="plus-year">$1,599.90 / year</small></p>
             <ul>
               <li>Everything in Premium</li>
               <li>Add extra monthly hours, from 5 up to 20 hours per month</li>
@@ -518,10 +518,10 @@
                 <span>Hosting and Maintenance <abbr class="req" title="required">*</abbr></span>
                 <select name="monthly_plan" id="order-plan" required aria-describedby="err-monthly-plan">
                   <option value="">Choose one</option>
-                  <option value="basic" data-monthly="29.99">Basic — $29.99 / month</option>
-                  <option value="standard" data-monthly="49.99">Standard — $49.99 / month</option>
-                  <option value="premium" data-monthly="99.99">Premium (Recommended) — $99.99 / month</option>
-                  <option value="premium-plus" data-monthly="159.99">Premium+ — from $159.99 / month</option>
+                  <option value="basic" data-monthly="29.99">Basic — $24.99 / month · $299.90 / year</option>
+                  <option value="standard" data-monthly="49.99">Standard — $41.66 / month · $499.90 / year</option>
+                  <option value="premium" data-monthly="99.99">Premium (Recommended) — $83.33 / month · $999.90 / year</option>
+                  <option value="premium-plus" data-monthly="159.99">Premium+ — from $133.33 / month · $1,599.90 / year</option>
                   <option value="design-only">Design Only — No Plan</option>
                 </select>
                 <small class="lrx-error" id="err-monthly-plan" data-error-for="monthly_plan"></small>
@@ -531,8 +531,8 @@
                 <input name="premium_hours" id="order-hours" type="range" min="5" max="20" step="1" value="5" aria-label="Premium+ Hours">
               </label>
               <div class="bill-toggle field" id="order-bill" role="group" aria-label="Billing Period">
-                <button type="button" class="is-on" data-order-bill="monthly">Monthly</button>
-                <button type="button" data-order-bill="annual">Annual</button>
+                <button type="button" data-order-bill="monthly">Monthly</button>
+                <button type="button" class="is-on" data-order-bill="annual">Annual</button>
               </div>
               <p class="fine full" id="order-zero-note" hidden>$0 Down has a 12-month minimum. Custom sites are quoted separately.</p>
               <label class="field full">
@@ -547,7 +547,7 @@
               <details class="addon-menu field full" id="addon-menu">
                 <summary id="addon-summary">Additional Services (Optional)</summary>
                 <div class="addon-picks">
-                  <label><input type="checkbox" name="addons" value="ai-chat"> <span id="order-ai-label">Standalone AI Chat Assistant — $49/mo</span></label>
+                  <label><input type="checkbox" name="addons" value="ai-chat"> <span id="order-ai-label">Standalone AI Chat Assistant — $40.83 / month · $490 / year</span></label>
                   <label><input type="checkbox" name="addons" value="local-seo"> Google Business Profile — $249</label>
                   <label><input type="checkbox" name="addons" value="branded-email"> Domain &amp; Branded Email Setup — $129</label>
                 </div>
@@ -582,7 +582,7 @@
               <label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
             </p>
             <input type="hidden" name="_subject" value="New Order from myliferoot.com">
-            <input type="hidden" name="billing" id="order-billing" value="monthly">
+            <input type="hidden" name="billing" id="order-billing" value="annual">
             <input type="hidden" name="due_now" id="order-due-field">
             <input type="hidden" name="recurring_cost" id="order-recurring-field">
             <input type="hidden" name="first_year_total" id="order-year-field">

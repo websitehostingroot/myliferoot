@@ -450,7 +450,7 @@ if (plusRange && plusPrice && plusHours) {
     const hours = Number(plusRange.value);
     const price = 99.99 + 60 * (hours - 4);
     plusHours.textContent = hours === 20 ? "20 (max)" : String(hours);
-    plusPrice.textContent = price.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    plusPrice.textContent = money(price);
     plusRange.setAttribute("aria-valuenow", String(hours));
     if (plusFrom) plusFrom.hidden = hours !== 5;
   };
@@ -487,10 +487,20 @@ document.addEventListener("pointerdown", armTemplateLink, true);
 document.addEventListener("click", armTemplateLink, true);
 
 function money(value) {
-  return value.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  const cents = Math.round(Number(value) * 100 + 1e-6) / 100;
+  return cents.toLocaleString("en-US", { style: "currency", currency: "USD" });
 }
 
-let billing = "monthly";
+function annualTotal(monthly) {
+  return (Math.round(Number(monthly) * 100) * 10) / 100;
+}
+
+function monthlyEquivalent(monthly) {
+  const annualCents = Math.round(Number(monthly) * 100) * 10;
+  return Math.round(annualCents / 12) / 100;
+}
+
+let billing = "annual";
 
 function planMonthly(plan, hours) {
   if (plan === "basic") return 29.99;
@@ -510,17 +520,29 @@ function paintPlanPrices() {
       : monthly;
     const span = amount.querySelector("#plus-price") || amount.querySelector("span");
     const small = amount.querySelector("small");
+    let year = amount.querySelector(".amount-year");
+    if (!year) {
+      year = document.createElement("small");
+      year.className = "amount-year";
+      amount.append(year);
+    }
     if (billing === "annual") {
-      span.textContent = money(price * 10);
-      if (small) small.textContent = `/ year · ${money((price * 10) / 12)}/mo`;
+      span.textContent = money(monthlyEquivalent(price));
+      if (small) small.textContent = "/ month";
+      year.hidden = false;
+      year.textContent = `${money(annualTotal(price))} / year`;
     } else {
       span.textContent = money(price);
       if (small) small.textContent = "/ month";
+      year.hidden = true;
+      year.textContent = "";
     }
   });
   document.querySelectorAll("[data-bill]").forEach((button) => {
     button.classList.toggle("is-on", button.dataset.bill === billing);
   });
+  const annualNote = document.getElementById("annual-note");
+  if (annualNote) annualNote.hidden = billing !== "annual";
 }
 
 
@@ -543,7 +565,7 @@ const ZERO_DOWN = {
   "storefront-premium": 239.99,
 };
 
-let orderBilling = "monthly";
+let orderBilling = "annual";
 const orderCustomizer = mountOrderCustomizer(document.getElementById("order-custom"));
 
 function hoursLabel(hours) {
@@ -589,15 +611,15 @@ function paintOrderPriceLabels(bill, hours) {
   };
   orderForm?.querySelectorAll("#order-plan option[data-monthly]").forEach((option) => {
     const monthly = option.value === "premium-plus" ? planMonthly("premium-plus", hours) : Number(option.dataset.monthly);
-    const amount = annual ? monthly * 10 : monthly;
-    const suffix = annual ? "/ year" : "/ month";
     const prefix = option.value === "premium-plus" && hours === 5 ? "from " : "";
-    option.textContent = `${planNames[option.value]} — ${prefix}${money(amount)} ${suffix}`;
+    option.textContent = annual
+      ? `${planNames[option.value]} — ${prefix}${money(monthlyEquivalent(monthly))} / month · ${money(annualTotal(monthly))} / year`
+      : `${planNames[option.value]} — ${prefix}${money(monthly)} / month`;
   });
   const aiLabel = document.getElementById("order-ai-label");
   if (aiLabel) {
     aiLabel.textContent = annual
-      ? "Standalone AI Chat Assistant — $490 / year"
+      ? "Standalone AI Chat Assistant — $40.83 / month · $490 / year"
       : "Standalone AI Chat Assistant — $49/mo";
   }
 }
