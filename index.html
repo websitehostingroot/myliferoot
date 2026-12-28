@@ -475,9 +475,7 @@
           <p class="lede">Before you order, take a look at our <a href="features/">Features page</a> and check off any features you'd like included. If you don't pick any, we'll use our best judgement to choose what fits your site.</p>
           <p class="order-features"><a class="btn secondary" href="features/">Browse Features</a></p>
           <form id="draft-form" class="contact-form" novalidate>
-            <div class="draft-gate" data-draft-gate="order"></div>
-            <p class="fine draft-signed" id="order-signed" hidden></p>
-            <p class="fine">A star marks a required field.</p>
+            <p class="fine">A star marks a required field. Sign-in is not required to check out.</p>
             <div class="form-grid two">
               <label class="field">
                 <span>Your name <abbr class="req" title="required">*</abbr></span>
@@ -580,6 +578,7 @@
               <div><dt>Estimated First-Year Total</dt><dd id="order-year">$0.00</dd></div>
               <div id="order-discount-row" hidden><dt>5% Referral Discount</dt><dd id="order-discount">Applied</dd></div>
             </dl>
+            <p class="fine order-checkout-notes" id="order-checkout-notes" hidden></p>
             <p class="visually-hidden" aria-hidden="true">
               <label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label>
             </p>
@@ -593,7 +592,7 @@
             <div class="form-actions">
               <button class="btn" type="submit">Go to Checkout</button>
             </div>
-            <p class="draft-used" id="order-used" hidden></p>
+            <p class="fine checkout-status" id="order-checkout-status" hidden></p>
             <p class="lrx-error" id="form-error" role="alert"></p>
           </form>
           <div id="draft-success" class="success" hidden></div>
