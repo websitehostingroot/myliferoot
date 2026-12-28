@@ -368,6 +368,11 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
   border-radius: 12px;
   padding: 0.85rem 1rem;
 }
+.order-checkout-notes,
+.checkout-status { margin: 0.55rem 0 0; }
+.order-checkout-notes[hidden],
+.checkout-status[hidden] { display: none; }
+.checkout-status a { font-weight: 600; }
 .referral-apply {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

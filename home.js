@@ -63,7 +63,7 @@ function prepareForm(form, subject) {
 
 prepareForm(questionForm, QUESTION_SUBJECT);
 prepareForm(orderForm, ORDER_SUBJECT);
-if (hasEndpoint && note) note.textContent = "This comes straight to us. Nothing is charged from this form.";
+if (hasEndpoint && note) note.textContent = "Ask a Question comes straight to us. Place an Order sends your project details, then continues to Stripe Checkout for Basic Website and Advanced Storefront.";
 
 const CONTACT_FOLDS = new Set(["question", "order", "checkup"]);
 
@@ -322,47 +322,42 @@ function formPayloadObject(form) {
 }
 
 function paintDraftAccess() {
+  if (!checkupForm) return;
   const auth = getAuthState();
   const verified = Boolean(auth.emailVerified && auth.user?.email);
   const used = Boolean(verified && auth.draftSubmitted);
-  [
-    { form: orderForm, signed: "order-signed", used: "order-used" },
-    { form: checkupForm, signed: "checkup-signed", used: "checkup-used" },
-  ].forEach(({ form, signed, used: usedId }) => {
-    if (!form) return;
-    const emailField = form.elements.email;
-    const nameField = form.elements.name;
-    const button = form.querySelector(".form-actions button[type=submit]");
-    const signedNote = document.getElementById(signed);
-    const usedNote = document.getElementById(usedId);
-    if (verified) {
-      if (emailField) {
-        emailField.value = auth.user.email;
-        emailField.readOnly = true;
-      }
-      if (nameField && !String(nameField.value || "").trim() && auth.user.name) {
-        nameField.value = auth.user.name;
-      }
-      if (signedNote) {
-        signedNote.hidden = used;
-        signedNote.textContent = used ? "" : `Signed in as ${auth.user.email} · 1 free draft available`;
-      }
-    } else {
-      if (emailField) emailField.readOnly = false;
-      if (signedNote) {
-        signedNote.hidden = true;
-        signedNote.textContent = "";
-      }
+  const emailField = checkupForm.elements.email;
+  const nameField = checkupForm.elements.name;
+  const button = checkupForm.querySelector(".form-actions button[type=submit]");
+  const signedNote = document.getElementById("checkup-signed");
+  const usedNote = document.getElementById("checkup-used");
+  if (verified) {
+    if (emailField) {
+      emailField.value = auth.user.email;
+      emailField.readOnly = true;
     }
-    if (usedNote) {
-      usedNote.hidden = !used;
-      usedNote.textContent = used ? draftUsedCopy(auth.user.email) : "";
+    if (nameField && !String(nameField.value || "").trim() && auth.user.name) {
+      nameField.value = auth.user.name;
     }
-    if (button) {
-      button.hidden = used;
-      button.disabled = !verified || used;
+    if (signedNote) {
+      signedNote.hidden = used;
+      signedNote.textContent = used ? "" : `Signed in as ${auth.user.email} · 1 free draft available`;
     }
-  });
+  } else {
+    if (emailField) emailField.readOnly = false;
+    if (signedNote) {
+      signedNote.hidden = true;
+      signedNote.textContent = "";
+    }
+  }
+  if (usedNote) {
+    usedNote.hidden = !used;
+    usedNote.textContent = used ? draftUsedCopy(auth.user.email) : "";
+  }
+  if (button) {
+    button.hidden = used;
+    button.disabled = !verified || used;
+  }
 }
 
 async function submitForm(form, validate, subject, success, formError, mailtoLines, thanks, options = {}) {
@@ -480,37 +475,220 @@ if (questionForm) {
   );
 }
 
+const STRIPE_LINKS = {
+  basic_design_only: "https://buy.stripe.com/cNi9AT7hogUcfZIh2L8so01",
+  advanced_design_only: "https://buy.stripe.com/5kQ28rcBI0Ve4h04fZ8so02",
+  basic_basic_monthly: "https://buy.stripe.com/9B67sL59gavOeVEbIr8so03",
+  basic_basic_annual: "https://buy.stripe.com/cNi6oH59g9rK9Bk4fZ8so04",
+  basic_standard_monthly: "https://buy.stripe.com/14A14ncBIcDWfZIbIr8so05",
+  basic_standard_annual: "https://buy.stripe.com/28EaEX59gfQ85l4eUD8so06",
+  basic_premium_monthly: "https://buy.stripe.com/cNi3cv59g8nGbJs6o78so07",
+  basic_premium_annual: "https://buy.stripe.com/7sY3cvfNUbzS5l47sb8so08",
+  basic_premium_plus_monthly: "https://buy.stripe.com/14AfZh1X41Zi3cW5k38so09",
+  basic_premium_plus_annual: "https://buy.stripe.com/dRm6oHdFM9rK7tc13N8so00",
+  advanced_basic_monthly: "https://buy.stripe.com/4gMfZhatA7jC28S7sb8so0a",
+  advanced_basic_annual: "https://buy.stripe.com/28E3cv9pw6fybJseUD8so0b",
+  advanced_standard_monthly: "https://buy.stripe.com/14A6oH3188nG9Bk5k38so0c",
+  advanced_standard_annual: "https://buy.stripe.com/cNi8wPbxE0Ve5l4dQz8so0d",
+  advanced_premium_monthly: "https://buy.stripe.com/6oU5kD45c9rK6p83bV8so0e",
+  advanced_premium_annual: "https://buy.stripe.com/5kQ3cvgRY9rK7tc3bV8so0f",
+  advanced_premium_plus_monthly: "https://buy.stripe.com/00w00j0T0bzS7tc9Aj8so0g",
+  advanced_premium_plus_annual: "https://buy.stripe.com/6oU5kD3186fy28S9Aj8so0h",
+  zero_down_basic_standard: "https://buy.stripe.com/9B614n7ho5buaFocMv8so0i",
+  zero_down_basic_premium: "https://buy.stripe.com/00w8wPbxE9rK6p8aEn8so0j",
+  zero_down_advanced_standard: "https://buy.stripe.com/3cI28rgRY6fy7tc8wf8so0k",
+  zero_down_advanced_premium: "https://buy.stripe.com/aFa00jfNUgUc7tc9Aj8so0l",
+};
+
+function sanitizeReferralCode(code) {
+  return String(code || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 200);
+}
+
+function stripeLinkKey(pay, website, hosting, billing) {
+  const site = website === "storefront" ? "advanced" : "basic";
+  if (pay === "zero") {
+    if (hosting === "standard" || hosting === "premium") return `zero_down_${site}_${hosting}`;
+    return "";
+  }
+  if (hosting === "design-only") return `${site}_design_only`;
+  const plan = hosting === "premium-plus" ? "premium_plus" : hosting;
+  const bill = billing === "monthly" ? "monthly" : "annual";
+  if (!["basic", "standard", "premium", "premium_plus"].includes(plan)) return "";
+  return `${site}_${plan}_${bill}`;
+}
+
+function buildStripeCheckoutUrl({ email, referralCode }) {
+  if (!orderForm) return "";
+  const pay = orderForm.elements.payment_option?.value || "once";
+  const website = orderForm.elements.website_package?.value || "";
+  const hosting = orderForm.elements.monthly_plan?.value || "";
+  const billing = document.getElementById("order-billing")?.value || "annual";
+  const key = stripeLinkKey(pay, website, hosting, billing);
+  const base = STRIPE_LINKS[key];
+  if (!base) return "";
+  const url = new URL(base);
+  if (email) url.searchParams.set("prefilled_email", email);
+  const cleanCode = sanitizeReferralCode(referralCode);
+  if (cleanCode) {
+    url.searchParams.set("prefilled_promo_code", "LIFEROOT5");
+    url.searchParams.set("client_reference_id", cleanCode);
+  }
+  return url.toString();
+}
+
+function selectedAddons() {
+  return [...(orderForm?.querySelectorAll('input[name="addons"]:checked') || [])].map((box) => box.value);
+}
+
+function paintCheckoutNotes() {
+  const notesEl = document.getElementById("order-checkout-notes");
+  if (!notesEl || !orderForm) return;
+  const website = orderForm.elements.website_package?.value || "";
+  const plan = orderForm.elements.monthly_plan?.value || "";
+  const hours = Number(orderForm.elements.premium_hours?.value || 5);
+  const addons = selectedAddons();
+  const notes = [];
+  if (website === "custom") {
+    notes.push("Custom websites are sent as a quote request. Life Root will follow up with a custom quote.");
+  } else {
+    if (plan === "premium-plus") {
+      notes.push(`You can confirm your extra hours (${Math.max(0, hours - 4)}) on Stripe Checkout.`);
+    }
+    if (addons.includes("local-seo") || addons.includes("branded-email")) {
+      const names = [
+        addons.includes("local-seo") ? "Google Business Profile" : "",
+        addons.includes("branded-email") ? "Domain & Branded Email Setup" : "",
+      ].filter(Boolean);
+      notes.push(`You can toggle ${names.join(" and ")} on Stripe Checkout.`);
+    }
+    if (addons.includes("ai-chat") && plan !== "premium" && plan !== "premium-plus") {
+      notes.push("Standalone AI Chat Assistant is billed separately via its own link or invoiced after signup.");
+    }
+  }
+  notesEl.hidden = !notes.length;
+  notesEl.textContent = notes.join(" ");
+}
+
+function showCheckoutFallback(url) {
+  const status = document.getElementById("order-checkout-status");
+  if (!status) return;
+  status.hidden = false;
+  status.replaceChildren("Redirecting to Stripe Checkout. ");
+  const link = document.createElement("a");
+  link.href = url;
+  link.textContent = "Continue to Stripe Checkout";
+  status.append(link);
+}
+
+function orderMailtoLines(payload) {
+  return [
+    `Name: ${payload.get("name")}`,
+    `Project: ${payload.get("business")}`,
+    `Email: ${payload.get("email")}`,
+    `Phone: ${payload.get("phone")}`,
+    `Payment option: ${payload.get("payment_option")}`,
+    `Website package: ${payload.get("website_package")}`,
+    `Monthly plan: ${payload.get("monthly_plan")}`,
+    `Billing: ${payload.get("billing")}`,
+    `Due now: ${payload.get("due_now")}`,
+    `Recurring cost: ${payload.get("recurring_cost")}`,
+    `First-year total: ${payload.get("first_year_total")}`,
+    `Referral code: ${payload.get("referral_code") || "(none)"}`,
+    `Referral discount: ${payload.get("referral_discount") || "(none)"}`,
+    `Customization: ${payload.get("customization") || "(none)"}`,
+    `Current website: ${payload.get("website") || "(none)"}`,
+    `Features:\n${payload.get("features") || "(none)"}`,
+    `Additional services: ${payload.getAll("addons").join(", ") || "(none)"}`,
+    "",
+    String(payload.get("message") || ""),
+  ];
+}
+
+function fillOrderPayload(payload) {
+  updateOrderTotals();
+  payload.set("email", String(orderForm.elements.email.value || "").trim());
+  payload.set("_subject", ORDER_SUBJECT);
+  payload.set("due_now", document.getElementById("order-due-field").value);
+  payload.set("recurring_cost", document.getElementById("order-recurring-field").value);
+  payload.set("first_year_total", document.getElementById("order-year-field").value);
+  payload.set("billing", document.getElementById("order-billing").value);
+  payload.set("customization", document.getElementById("order-custom-field").value);
+  const referral = getReferralState();
+  if (referral.code) {
+    payload.set("referral_code", referral.code);
+    payload.set("referral_discount", "5% off sitewide");
+  }
+  return referral;
+}
+
 if (orderForm) {
-  submitForm(
-    orderForm,
-    validateOrder,
-    ORDER_SUBJECT,
-    document.getElementById("draft-success"),
-    document.getElementById("form-error"),
-    (payload) => [
-      `Name: ${payload.get("name")}`,
-      `Project: ${payload.get("business")}`,
-      `Email: ${payload.get("email")}`,
-      `Phone: ${payload.get("phone")}`,
-      `Payment option: ${payload.get("payment_option")}`,
-      `Website package: ${payload.get("website_package")}`,
-      `Monthly plan: ${payload.get("monthly_plan")}`,
-      `Billing: ${payload.get("billing")}`,
-      `Due now: ${payload.get("due_now")}`,
-      `Recurring cost: ${payload.get("recurring_cost")}`,
-      `First-year total: ${payload.get("first_year_total")}`,
-      `Referral code: ${payload.get("referral_code") || "(none)"}`,
-      `Referral discount: ${payload.get("referral_discount") || "(none)"}`,
-      `Customization: ${payload.get("customization") || "(none)"}`,
-      `Current website: ${payload.get("website") || "(none)"}`,
-      `Features:\n${payload.get("features") || "(none)"}`,
-      `Additional services: ${payload.getAll("addons").join(", ") || "(none)"}`,
-      "",
-      String(payload.get("message") || ""),
-    ],
-    "We have your order, and we'll use it to start the free draft. Nothing is charged from this form.",
-    { draft: true, formType: "order" },
-  );
+  orderForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!validateOrder()) return;
+    if (String(orderForm.elements._gotcha.value || "").trim()) return;
+
+    const payload = new FormData(orderForm);
+    const referral = fillOrderPayload(payload);
+    const website = String(orderForm.elements.website_package.value || "");
+    const pay = String(orderForm.elements.payment_option.value || "once");
+    const customQuote = website === "custom" || (pay === "zero" && website === "custom");
+    const visitorEmail = String(orderForm.elements.email.value || "").trim();
+    const visitorName = String(orderForm.elements.name.value || "").trim();
+    const checkoutUrl = customQuote ? "" : buildStripeCheckoutUrl({
+      email: visitorEmail,
+      referralCode: referral.code,
+    });
+    if (!customQuote && !checkoutUrl) {
+      document.getElementById("form-error").textContent = "Please choose a website and hosting plan that can continue to checkout.";
+      return;
+    }
+    if (customQuote) payload.set("_subject", "Custom Quote Request from myliferoot.com");
+    else payload.set("checkout_url", checkoutUrl);
+
+    const button = orderForm.querySelector(".form-actions button[type=submit]");
+    const formError = document.getElementById("form-error");
+    const success = document.getElementById("draft-success");
+    button.disabled = true;
+    formError.textContent = "";
+
+    if (!hasEndpoint) {
+      const href = `mailto:${email}?subject=${encodeURIComponent(payload.get("_subject"))}&body=${encodeURIComponent(orderMailtoLines(payload).join("\n"))}`;
+      showSuccess(orderForm, success, false, "");
+      window.location.href = href;
+      return;
+    }
+
+    try {
+      const response = await fetch(site.formEndpoint, {
+        method: "POST",
+        body: payload,
+        headers: { Accept: "application/json" },
+      });
+      if (!response.ok) throw new Error(String(response.status));
+      if (referral.code) {
+        recordReferralUse({
+          code: referral.code,
+          customerEmail: visitorEmail,
+          customerName: visitorName,
+          orderSummary: `${payload.get("due_now")} due now, ${payload.get("first_year_total")} first year`,
+        });
+      }
+      if (customQuote) {
+        showSuccess(
+          orderForm,
+          success,
+          true,
+          "We have your custom quote request. Life Root will follow up with a custom quote. Nothing is charged from this form.",
+        );
+        return;
+      }
+      showCheckoutFallback(checkoutUrl);
+      window.location.href = checkoutUrl;
+    } catch {
+      showSendError(formError);
+      button.disabled = false;
+    }
+  });
 }
 
 function watchHeader() {
@@ -784,6 +962,7 @@ function updateOrderTotals() {
   document.getElementById("order-discount-field").value = percent ? "5% off sitewide" : "";
   const style = orderCustomizer?.read();
   if (style) document.getElementById("order-custom-field").value = styleSummary(style);
+  paintCheckoutNotes();
 }
 
 ["payment_option", "website_package", "monthly_plan", "premium_hours"].forEach((name) => {
